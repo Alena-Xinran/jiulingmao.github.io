@@ -167,6 +167,14 @@ p { margin: 0; }
 .hero .lead { font-size: 18px; margin-top: 18px; max-width: 30em; }
 .hero .hint { margin-top: 18px; font-family: var(--hand); color: var(--ink-soft); font-size: 17px; }
 .hero .hint b { color: var(--orange-deep); font-weight: 400; }
+.hero-visual { display: flex; align-items: center; justify-content: center; }
+.hero-visual img {
+  width: min(380px, 82vw);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 12px 24px rgba(74, 52, 38, 0.14));
+}
 @media (max-width: 860px) {
   .hero { padding-top: 28px; }
   .hero-grid { grid-template-columns: 1fr; }
