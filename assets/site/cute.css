@@ -427,7 +427,10 @@ html[lang="en"] .bubble.os::before { --os-label: "thinking"; }
 .footer-grid a { display: block; text-decoration: none; color: var(--ink-soft); padding: 3px 0; }
 .footer-grid a:hover { color: var(--orange-deep); }
 .footer-grid p { color: var(--ink-soft); margin-top: 10px; font-size: 14px; }
-.footer-bottom { margin-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+.footer-bottom { margin-top: 32px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px 24px; font-size: 13px; color: var(--ink-soft); }
+.footer-legal { line-height: 1.65; }
+.footer-legal a { text-decoration: none; }
+.footer-legal a:hover { color: var(--orange-deep); text-decoration: underline; }
 .footer-cat { position: absolute; right: 6%; top: -62px; width: 96px; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-cat { right: 16px; width: 80px; top: -52px; } }
 

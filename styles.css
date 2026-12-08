@@ -1339,9 +1339,14 @@ section {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 0.5rem 1.5rem;
   font-size: 0.78rem;
   color: var(--text-light);
+}
+
+.footer-legal {
+  line-height: 1.65;
 }
 
 /* ── Legal pages ── */
