@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="rdd family" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>rdd family · ROSYDOEDIAN 波点甜酷私域树洞 &amp; 需求雷达</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-theme="pink">
+  <div class="app-stage">
+    <!-- Top Boutique Polka-Dot Bar -->
+    <header class="top-demo-bar">
+      <div class="brand-cluster">
+        <span class="brand-logo-pill">
+          <span class="brand-logo-dot"></span>
+          <span>ROSYDOEDIAN · family</span>
+        </span>
+        <div class="brand-subtitle">
+          <span>多一点点温柔树洞</span>
+          <span class="beta-sticker">✨ 波点限定内测版</span>
+        </div>
+      </div>
+
+      <nav class="view-tabs" role="tablist">
+        <button class="view-tab-btn active" data-view="chat" id="tabBtnChat">
+          <span>💬 私域小狗聊天窗</span>
+        </button>
+        <button class="view-tab-btn" data-view="loyalty" id="tabBtnLoyalty">
+          <span>🏷️ 拆袋验真 &amp; 骨头屋</span>
+        </button>
+        <button class="view-tab-btn" data-view="dashboard" id="tabBtnDashboard">
+          <span>📊 品牌需求雷达</span>
+          <span class="live-pulse-badge" id="dashNewCount">4</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <!-- RDD Iconic Polka-Dot Colorway Switcher -->
+        <div class="polka-theme-switcher" title="切换 RDD 标志性波点配色">
+          <span style="font-size:11px;font-weight:800;color:var(--ink-muted);padding:0 3px;">波点换肤</span>
+          <button class="theme-dot-btn t-pink active" data-theme-pick="pink" title="经典棕粉波点（Hobo包同款）"></button>
+          <button class="theme-dot-btn t-butter" data-theme-pick="butter" title="元气奶黄波点"></button>
+          <button class="theme-dot-btn t-sky" data-theme-pick="sky" title="蓝粉快闪店波点墙"></button>
+          <button class="theme-dot-btn t-mono" data-theme-pick="mono" title="甜酷黑白波点"></button>
+        </div>
+
+        <button class="top-action-btn" id="btnDemoGuide" title="查看向品牌方演示的黄金动线">
+          🎀 演示导览
+        </button>
+        <button class="top-action-btn" id="btnAiSettings" title="切换仿真引擎或填入真实大模型 API Key">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiModeLabel">高拟真引擎</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Floating Boutique Window -->
+    <main class="workspace-shell">
+      <!-- ==================== VIEW 1: POLKA WECHAT BOUTIQUE CHAT ==================== -->
+      <section class="view-panel active" id="viewChat">
+        <div class="wechat-layout" id="wechatLayout">
+          <!-- Left Polka Espresso Icon Rail -->
+          <aside class="wechat-rail">
+            <div class="rail-top">
+              <div class="user-me-avatar" id="railMeAvatar" title="点我撒花！当前粉丝：露思的小腊肠">
+                🎀
+                <span class="user-vip-dot">真粉</span>
+              </div>
+              <button class="rail-icon-btn active" data-rail="chat" title="私域聊天会话">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span class="rail-badge" id="totalUnreadBadge">3</span>
+              </button>
+              <button class="rail-icon-btn" data-rail="loyalty" title="正品拆袋防伪与优先购">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </button>
+              <button class="rail-icon-btn" data-rail="dashboard" title="RDD 团队舆情与需求雷达">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="3" width="7" height="9" rx="2"/>
+                  <rect x="14" y="3" width="7" height="5" rx="2"/>
+                  <rect x="14" y="12" width="7" height="9" rx="2"/>
+                  <rect x="3" y="16" width="7" height="5" rx="2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="rail-bottom">
+              <button class="rail-icon-btn" id="railSettingsBtn" title="AI 接口设置">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Session List Column -->
+          <section class="session-column">
+            <div class="session-search-header">
+              <div class="search-box-row">
+                <div class="search-input-wrap">
+                  <span>🔍</span>
+                  <input type="text" id="sessionSearchInput" placeholder="搜小狗 / 潮玩 / 服饰窗..." />
+                </div>
+                <button class="quick-verify-mini-btn" id="quickVerifyBtn" title="输入吊牌防伪码解锁隐藏剧情">
+                  🏷️ 验真码
+                </button>
+              </div>
+            </div>
+            <div class="session-list" id="sessionListContainer">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Center Polka Chat Window -->
+          <section class="chat-main">
+            <header class="chat-header">
+              <div class="chat-header-left">
+                <button class="mobile-back-btn" id="mobileBackBtn" title="返回会话列表">‹ 列表</button>
+                <div class="header-pet-avatar" id="headerPetAvatar" title="点我摸摸头！"></div>
+                <div>
+                  <div class="chat-header-title" id="activeChatTitle">Doe（姐姐）</div>
+                  <div class="chat-mood-pill" id="activeChatStatus">🐾 正在沙发打滚听你说话</div>
+                </div>
+              </div>
+              <div class="chat-header-right">
+                <button class="pat-puppy-btn" id="patPuppyBtn" title="摸摸小狗顺顺毛，触发治愈互动">
+                  ✋ 摸摸头
+                </button>
+                <div class="points-pill" id="headerPointsPill" title="点击兑换限量款优先购买权">
+                  🦴 骨头积分 <strong id="userPointsVal">260</strong>
+                </div>
+                <button class="drawer-toggle-btn" id="toggleInspectorBtn">
+                  📡 实时雷达侧栏
+                </button>
+              </div>
+            </header>
+
+            <div class="chat-messages" id="chatMessagesContainer">
+              <!-- Populated dynamically -->
+            </div>
+
+            <footer class="chat-composer">
+              <!-- RDD Polka Puppy Sticker Popover -->
+              <div class="sticker-popover" id="stickerPopover">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
+                  <span>🐾 RDD 限定波点小狗贴纸（点击即发）</span>
+                  <span style="font-size:11px;color:var(--ink-muted);">高亲和互动</span>
+                </div>
+                <div class="sticker-grid" id="stickerGrid"></div>
+              </div>
+
+              <div class="scenario-chips-row" id="scenarioChipsContainer">
+                <!-- Quick test prompt chips -->
+              </div>
+
+              <div class="composer-input-row">
+                <button class="sticker-trigger-btn" id="stickerTriggerBtn" title="发送 RDD 限定波点小狗表情贴纸">
+                  🐶
+                </button>
+                <textarea
+                  id="chatInputTextarea"
+                  class="composer-textarea"
+                  rows="1"
+                  placeholder="跟小狗吐槽抢不到盲盒、物流慢，或者发个波点贴纸贴贴吧（Enter 发送）..."
+                ></textarea>
+                <button class="send-msg-btn" id="sendMsgBtn">发送 ✨</button>
+              </div>
+            </footer>
+          </section>
+
+          <!-- Right Side Editorial Inspector Drawer -->
+          <aside class="inspector-drawer" id="inspectorDrawer">
+            <div class="persona-profile-card" id="personaProfileCard"></div>
+
+            <div>
+              <div class="inspector-section-title">
+                <span>⚡ 私域缓冲实时入库流</span>
+                <a href="#" id="jumpToDashLink" style="font-size:11.5px;color:var(--accent-primary);font-weight:800;text-decoration:none;">看完整报表 →</a>
+              </div>
+              <p style="font-size:11.5px;color:var(--ink-muted);margin-bottom:10px;line-height:1.48;">
+                每句粉丝吐槽在被小狗温柔化解的同时，自动脱敏聚类至团队雷达，把原本外溢小红书的差评变成产品改进燃料。
+              </p>
+              <div class="live-sync-feed" id="liveSyncFeed"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: UNBOXING ANTI-FAKE & BONE SHOP ==================== -->
+      <section class="view-panel" id="viewLoyalty">
+        <div class="loyalty-view">
+          <div class="loyalty-container">
+            <div class="verify-hero-card">
+              <div class="verify-hero-left">
+                <h2>🏷️ 波点礼袋拆箱验真 · 解锁 Doe &amp; 点点秘密手账</h2>
+                <p>
+                  延续 RDD 标志性的「拆箱仪式感」：每件正品周边吊牌内置唯一波点暗码。扫码或输入口令即可撕开电子波点封条，解锁对应单品的「小狗幕后彩蛋日记」并领 +80 骨头积分，用情感陪伴天然防山寨！
+                </p>
+                <div class="verify-input-group">
+                  <input
+                    type="text"
+                    id="antiFakeCodeInput"
+                    class="verify-input"
+                    placeholder="输入吊牌防伪暗码，如 RDD-2026-EARPHONE"
+                  />
+                  <button class="verify-submit-btn" id="verifyCodeSubmitBtn">✨ 撕开封条验真</button>
+                </div>
+                <div class="sample-codes-row">
+                  <span>一键体验拆箱码：</span>
+                  <span class="sample-code-pill" data-code="RDD-2026-EARPHONE">🎧 耳机盲盒正品码</span>
+                  <span class="sample-code-pill" data-code="RDD-2026-HOODIE">👚 波点卫衣正品码</span>
+                  <span class="sample-code-pill" data-code="RDD-FAKE-9999">🚨 模拟山寨预警码</span>
+                </div>
+              </div>
+
+              <div class="wallet-summary-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12.5px;font-weight:800;">🎀 露思的小腊肠 · 私域手账卡</span>
+                  <span class="cat-pill">NO.00520</span>
+                </div>
+                <div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);font-weight:700;">当前可用骨头积分</div>
+                  <div class="wallet-points-big">🦴 <span id="loyaltyPointsBig">260</span></div>
+                </div>
+                <div style="display:flex;gap:16px;font-size:12px;font-weight:700;color:var(--ink-body);">
+                  <span>已点亮正品：<strong id="verifiedCountLabel">2</strong> 件</span>
+                  <span>已收集手账：<strong id="unlockedStoryCountLabel">2 / 4</strong> 篇</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="loyalty-two-col">
+              <div class="section-panel">
+                <h3>
+                  <span>📖 Doe &amp; 点点 波点秘密手账册</span>
+                  <span class="role-tag pet">买正品独家解锁</span>
+                </h3>
+                <p class="section-sub">把冷冰冰的防伪查询变成让人想晒小红书的拆箱彩蛋，高仿山寨永远抄不走的灵魂。</p>
+                <div class="story-grid" id="storyGridContainer"></div>
+              </div>
+
+              <div class="section-panel">
+                <h3>
+                  <span>🎟️ 骨头积分 · 限量款防黄牛优先购</span>
+                  <span class="role-tag official">宠真粉白名单</span>
+                </h3>
+                <p class="section-sub">日常跟小狗聊天吐槽、买正品验真都能攒骨头，优先锁定下批断货王购买资格！</p>
+                <div class="reward-list" id="rewardListContainer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: BRAND DEMAND & SENTIMENT RADAR ==================== -->
+      <section class="view-panel" id="viewDashboard">
+        <div class="dashboard-view">
+          <div class="dashboard-container">
+            <div class="dash-header-banner">
+              <div>
+                <h2>📊 RDD 团队后台 · 私域情绪缓冲与真实需求雷达</h2>
+                <p>AI Agent 自动把私域海量碎碎念整理为可视化报表，一眼看清补货呼声、尺码建议与品控预警</p>
+              </div>
+              <button class="generate-report-btn" id="btnRefreshAiBrief">
+                ✨ 刷新《粉丝心声决策周报》
+              </button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label"><span>今日私域承接对话</span><span>💬</span></div>
+                <div class="kpi-value" id="kpiTotalChats">1,428</div>
+                <div class="kpi-trend" id="kpiChatsSub">78% 由 Doe &amp; 点点高亲和承接</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>负面情绪私域消化率</span><span>🛡️</span></div>
+                <div class="kpi-value" id="kpiBufferRate">91.4%</div>
+                <div class="kpi-trend">拦截潜在公域吐槽贴约 <span id="kpiInterceptCount">86</span> 篇</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>求补货断货呼声 TOP 1</span><span>🔥</span></div>
+                <div class="kpi-value" style="font-size:21px;line-height:1.35;" id="kpiTopSku">有线耳机盲盒</div>
+                <div class="kpi-trend warn">本周累计 <span id="kpiRestockVotes">412</span> 票求加印 · 防黄牛呼声高</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>品控与版型重点预警</span><span>🔍</span></div>
+                <div class="kpi-value" id="kpiQcAlerts">14</div>
+                <div class="kpi-trend warn">集中在外盒压损(8) &amp; 卫衣尺码偏小(6)</div>
+              </div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h3>
+                  <span>📉 粉丝需求与痛点自动聚类</span>
+                  <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">随聊天实时跳动</span>
+                </h3>
+                <p class="chart-sub">自动剥离情绪词，定位可落地的供应链与产品打版动作</p>
+                <div id="categoryBarChart"></div>
+              </div>
+
+              <div class="chart-card">
+                <h3>
+                  <span>🌡️ 近 7 日私域情绪回暖 vs 外溢风险</span>
+                  <span style="font-size:11.5px;font-weight:800;color:#1f824e;">● 温柔缓冲显著生效</span>
+                </h3>
+                <p class="chart-sub">进窗初始焦躁情绪经小狗 3 轮互动后的软化曲线</p>
+                <div id="sentimentTrendSvgWrap"></div>
+              </div>
+            </div>
+
+            <div class="bottom-dash-grid">
+              <div class="ai-brief-card">
+                <h3 style="font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;">
+                  <span>🤖 Agent 自动整理 · 管理层决策简报</span>
+                  <span class="cat-pill" id="briefTimestamp">刚刚更新</span>
+                </h3>
+                <p style="font-size:12px;color:var(--ink-body);margin-top:5px;">
+                  不用人工爬上千条评论，本周最值得 RDD 团队拍板的 3 件事：
+                </p>
+                <div class="ai-brief-list" id="aiBriefList"></div>
+              </div>
+
+              <div class="chart-card">
+                <h3>
+                  <span>📡 实时脱敏对话提炼流（最新在前）</span>
+                  <span style="font-size:11.5px;color:var(--accent-primary);font-weight:800;">去聊天窗发一句吐槽立刻入库</span>
+                </h3>
+                <p class="chart-sub">自动标记涉及单品、情绪前后变化与 AI 处置动作</p>
+                <div class="ticket-stream-list" id="dashboardTicketStream"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal 1: AI Engine Settings -->
+  <div class="modal-backdrop" id="aiSettingsModal">
+    <div class="modal-card">
+      <h3>⚙️ AI Agent 引擎设置</h3>
+      <p>
+        默认开启<strong>零配置高拟真本地引擎</strong>（内置 Doe/点点人设词库与实时情绪聚类，直接发给品牌方也能开箱即玩）。如需接入真实大模型自由对话，可填入兼容 OpenAI 格式的 API Key：
+      </p>
+      <div class="form-field">
+        <label>运行模式</label>
+        <select id="selectAiMode">
+          <option value="local">内置高拟真拟人引擎（免配置 · 推荐演示用）</option>
+          <option value="api">接入真实大模型 API（DeepSeek / OpenAI / Moonshot 等）</option>
+        </select>
+      </div>
+      <div id="apiConfigFields" style="display:none;">
+        <div class="form-field">
+          <label>API Base URL</label>
+          <input type="text" id="inputApiBase" value="https://api.deepseek.com/v1" />
+        </div>
+        <div class="form-field">
+          <label>API Key（仅保存在当前浏览器内存）</label>
+          <input type="password" id="inputApiKey" placeholder="sk-..." />
+        </div>
+        <div class="form-field">
+          <label>Model 名称</label>
+          <input type="text" id="inputApiModel" value="deepseek-chat" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="closeAiModalBtn">取消</button>
+        <button class="btn-primary" id="saveAiModalBtn">保存生效 ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Demo Script Guide -->
+  <div class="modal-backdrop" id="demoGuideModal">
+    <div class="modal-card">
+      <h3>🎀 向 RDD 团队演示的 60 秒黄金动线</h3>
+      <p>结合右上角<strong>「波点换肤」</strong>，分三步展现颜值与商业闭环：</p>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.58;color:var(--ink-dark);">
+        <div style="background:#fff5f8;padding:11px 14px;border-radius:14px;border:1.5px solid var(--ink-dark);">
+          <strong>① 演「高颜值情绪树洞」：</strong>点一下聊天顶部的 <b>✋ 摸摸头</b> 或左下角 <b>🐶 波点贴纸</b> 展示 IP 灵动感；再点快捷槽点<em>“耳机盲盒抢不到全是黄牛”</em>，看 Doe 如何撒娇顺毛、在私域接住怒火。
+        </div>
+        <div style="background:#fffbee;padding:11px 14px;border-radius:14px;border:1.5px solid var(--ink-dark);">
+          <strong>② 演「需求与品控雷达」：</strong>切到 <b>📊 品牌需求雷达</b>，指出刚才那句吐槽已实时转化为「补货投票 +1 &amp; 情绪转暖」，管理层一眼看清痛点。
+        </div>
+        <div style="background:#f2faff;padding:11px 14px;border-radius:14px;border:1.5px solid var(--ink-dark);">
+          <strong>③ 演「拆袋验真防黄牛」：</strong>切到 <b>🏷️ 拆袋验真 &amp; 骨头屋</b>，点一下演示码撕开封条解锁小狗秘密手账 + 兑换下批限量款优先购 Pass。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="closeGuideModalBtn">开始惊艳演示 ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Unboxed Story Reader Modal -->
+  <div class="modal-backdrop" id="storyReaderModal">
+    <div class="modal-card">
+      <div style="display:inline-block;background:var(--accent-butter);border:1.5px solid var(--ink-dark);padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:8px;">
+        ✨ 正品拆箱限定手账
+      </div>
+      <h3 id="storyModalTitle">📖 小狗专属剧场</h3>
+      <p id="storyModalSubtitle" style="color:var(--accent-primary);font-weight:800;margin-bottom:10px;"></p>
+      <div id="storyModalBody" style="background:#fffdf9;border:1.5px dashed var(--border-crisp);padding:15px 16px;border-radius:16px;font-size:13.5px;line-height:1.72;color:var(--ink-dark);"></div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="closeStoryModalBtn">太治愈啦（收入手账）💗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/agent.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
