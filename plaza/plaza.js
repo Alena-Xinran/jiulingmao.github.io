@@ -40,11 +40,16 @@
     try { localStorage.removeItem('wx:' + k) } catch (e) {}
   }
 
-  // ── 3. 简洁频道定义 ──
-  const CHANNELS = [
-    { id: '', label: '推荐' },
-    { id: '__recovered', label: '已康复' },
-    { id: '__help', label: '求助中' },
+  // ── 3. 一级状态 Tab + 二级病种子列表（可组合筛选） ──
+  const STATUS_TABS = [
+    { id: '', label: '全部' },
+    { id: 'help', label: '求助中' },
+    { id: 'recovered', label: '已康复' },
+    { id: 'treating', label: '治疗中' },
+  ]
+
+  const DISEASE_SUBTAGS = [
+    { id: '', label: '全部病种' },
     { id: '传腹', label: '传腹' },
     { id: '慢性肾衰', label: '肾衰' },
     { id: '口炎', label: '口炎' },
@@ -53,6 +58,8 @@
     { id: '肝胆/胰腺炎', label: '肝胆胰腺' },
     { id: '猫鼻支/呼吸道', label: '鼻支' },
     { id: '皮肤/猫藓', label: '猫藓' },
+    { id: '糖尿病/内分泌', label: '糖尿病' },
+    { id: '体检/其他', label: '体检/其他' },
   ]
 
   const PUB_TAGS = [
@@ -64,11 +71,13 @@
     { id: '肝胆/胰腺炎', label: '肝胆胰腺' },
     { id: '猫鼻支/呼吸道', label: '鼻支呼吸' },
     { id: '皮肤/猫藓', label: '猫藓皮肤' },
+    { id: '糖尿病/内分泌', label: '糖尿病' },
     { id: '体检/其他', label: '体检/其他' },
   ]
 
   const state = {
-    channel: '',
+    filterStatus: '', // '' | 'help' | 'recovered' | 'treating' | 'mine'
+    filterTag: '',    // '' | '传腹' | '慢性肾衰' | ...
     query: '',
     posts: [],
     offset: 0,
@@ -199,11 +208,10 @@
           wxRemove('user_info')
           wxRemove('refresh_token')
           renderAuth()
-          renderChannels()
-          if (state.channel === '__mine') {
-            state.channel = ''
-            renderChannels()
+          if (state.filterStatus === 'mine') {
+            state.filterStatus = ''
           }
+          renderChannels()
           loadFeed(true)
           toast('已退出登录')
         }
@@ -218,14 +226,26 @@
   }
 
   function renderChannels() {
-    const bar = document.getElementById('channelBar')
-    const list = token() ? CHANNELS.concat([{ id: '__mine', label: '我的' }]) : CHANNELS
-    bar.innerHTML = list.map((c) => `
-      <button type="button" class="x-chan ${state.channel === c.id ? 'active' : ''}" data-c="${esc(c.id)}">${esc(c.label)}</button>
+    const sBar = document.getElementById('statusBar')
+    const list = token() ? STATUS_TABS.concat([{ id: 'mine', label: '我的' }]) : STATUS_TABS
+    sBar.innerHTML = list.map((c) => `
+      <button type="button" class="x-chan ${state.filterStatus === c.id ? 'active' : ''}" data-st="${esc(c.id)}">${esc(c.label)}</button>
     `).join('')
-    bar.querySelectorAll('.x-chan').forEach((btn) => {
+    sBar.querySelectorAll('.x-chan').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.channel = btn.getAttribute('data-c') || ''
+        state.filterStatus = btn.getAttribute('data-st') || ''
+        renderChannels()
+        loadFeed(true)
+      })
+    })
+
+    const dBar = document.getElementById('diseaseBar')
+    dBar.innerHTML = DISEASE_SUBTAGS.map((t) => `
+      <button type="button" class="x-subtag ${state.filterTag === t.id ? 'active' : ''}" data-tg="${esc(t.id)}">${t.id ? '#' + esc(t.label) : esc(t.label)}</button>
+    `).join('')
+    dBar.querySelectorAll('.x-subtag').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filterTag = btn.getAttribute('data-tg') || ''
         renderChannels()
         loadFeed(true)
       })
@@ -252,10 +272,10 @@
 
     try {
       const qs = new URLSearchParams()
-      if (state.channel === '__recovered') qs.set('status', 'recovered')
-      else if (state.channel === '__help') qs.set('status', 'help')
-      else if (state.channel === '__mine') qs.set('mine', 'true')
-      else if (state.channel) qs.set('disease_tag', state.channel)
+      if (state.filterStatus === 'mine') qs.set('mine', 'true')
+      else if (state.filterStatus) qs.set('status', state.filterStatus)
+
+      if (state.filterTag) qs.set('disease_tag', state.filterTag)
 
       if (state.query) qs.set('q', state.query)
       qs.set('limit', String(state.limit))

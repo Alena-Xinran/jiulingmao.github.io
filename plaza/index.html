@@ -6,7 +6,7 @@
   <title>九龄广场｜猫咪治病经验与化验单互助</title>
   <meta name="description" content="晒化验单求支招，看同病猫咪怎么治好、花了多少钱。九龄管家 AI 置顶解读。" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=2" />
+  <link rel="stylesheet" href="./plaza.css?v=3" />
 </head>
 <body>
   <!-- 极简顶栏 -->
@@ -29,8 +29,11 @@
       </div>
     </div>
 
-    <!-- 单行极简频道栏（像小红书顶部频道一样清爽） -->
-    <nav class="x-channels" id="channelBar" aria-label="病种分类"></nav>
+    <!-- 一级状态栏 + 二级病种子列表 -->
+    <nav class="x-channels" id="statusBar" aria-label="帖子状态"></nav>
+    <div class="x-subtags-wrap">
+      <nav class="x-subtags" id="diseaseBar" aria-label="病种子列表"></nav>
+    </div>
   </header>
 
   <!-- 笔记瀑布网格 -->
@@ -187,6 +190,6 @@
 
   <div id="toast" class="x-toast hidden"></div>
 
-  <script src="./plaza.js?v=2"></script>
+  <script src="./plaza.js?v=3"></script>
 </body>
 </html>
