@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>九龄广场｜猫咪治病经验与化验单互助</title>
-  <meta name="description" content="晒化验单求支招，看同病猫咪怎么治好、花了多少钱。九龄管家 AI 置顶解读。" />
+  <title>九龄广场｜猫咪治病经验与日常社区</title>
+  <meta name="description" content="晒化验单、发猫咪视频与日常经验，九龄管家 AI 置顶解读。" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=3" />
+  <link rel="stylesheet" href="./plaza.css?v=4" />
 </head>
 <body>
-  <!-- 极简顶栏 -->
+  <!-- 顶部小红书风极简导航 -->
   <header class="x-header">
     <div class="x-header-inner">
       <a class="x-brand" href="#top" id="brandHome">
@@ -24,119 +24,160 @@
       </div>
 
       <div class="x-actions">
-        <button type="button" class="x-publish-btn" id="topPublishBtn">+ 发笔记</button>
+        <button type="button" class="x-publish-btn" id="topPublishBtn">+ 发布笔记</button>
         <div id="authArea"></div>
       </div>
     </div>
 
     <!-- 一级状态栏 + 二级病种子列表 -->
-    <nav class="x-channels" id="statusBar" aria-label="帖子状态"></nav>
+    <nav class="x-channels" id="statusBar" aria-label="状态筛选"></nav>
     <div class="x-subtags-wrap">
       <nav class="x-subtags" id="diseaseBar" aria-label="病种子列表"></nav>
     </div>
   </header>
 
-  <!-- 笔记瀑布网格 -->
+  <!-- 瀑布流主区 -->
   <main class="x-main" id="top">
     <div id="feedLoading" class="x-state">
       <div class="x-spinner"></div>
     </div>
 
     <div id="feedEmpty" class="x-state hidden">
-      <p>还没有相关笔记</p>
-      <button type="button" class="x-publish-btn" id="emptyPublishBtn">发第一篇</button>
+      <p>还没有相关笔记，快来发第一篇吧</p>
+      <button type="button" class="x-publish-btn" id="emptyPublishBtn">+ 发布笔记</button>
     </div>
 
-    <div id="feedGrid" class="x-grid"></div>
+    <div id="feedGrid" class="x-waterfall"></div>
 
     <div class="x-more-wrap">
       <button type="button" id="loadMoreBtn" class="x-ghost-btn hidden">加载更多</button>
     </div>
   </main>
 
-  <!-- 手机底部单颗悬浮发帖按钮 -->
+  <!-- 手机底部小红书红/焦糖发帖按钮 -->
   <button type="button" class="x-fab" id="mobileFabBtn" aria-label="发笔记">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    <span>晒单 / 求助</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
-  <!-- 极简笔记详情弹窗 -->
+  <!-- 小红书同款：桌面「左媒体舞台 + 右正文评论」分栏详情 / 手机上下全屏详情 -->
   <div id="detailModal" class="x-overlay hidden" role="dialog" aria-modal="true">
-    <div class="x-detail-sheet">
-      <div class="x-sheet-top">
-        <button type="button" class="x-icon-btn" id="detailCloseBtn" aria-label="返回">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="x-sheet-author" id="detailAuthorTop"></div>
-        <div class="x-sheet-top-right">
-          <button type="button" class="x-text-btn" id="detailShareBtn">分享</button>
-          <button type="button" class="x-text-btn danger hidden" id="detailDeleteBtn">删除</button>
+    <div class="x-note-modal">
+      <!-- 左侧：图片轮播 / 视频播放器 / 文字大字报舞台 -->
+      <div class="x-note-media-stage" id="detailMediaStage"></div>
+
+      <!-- 右侧：作者栏 + 正文 + 九龄管家置顶 + 评论 + 底部互动框 -->
+      <div class="x-note-right">
+        <div class="x-sheet-top">
+          <button type="button" class="x-icon-btn" id="detailCloseBtn" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="x-sheet-author" id="detailAuthorTop"></div>
+          <div class="x-sheet-top-right">
+            <button type="button" class="x-text-btn" id="detailShareBtn">分享</button>
+            <button type="button" class="x-text-btn danger hidden" id="detailDeleteBtn">删除</button>
+          </div>
         </div>
+
+        <div class="x-detail-scroll" id="detailBody"></div>
+
+        <form id="commentBarForm" class="x-comment-bar">
+          <input type="text" id="commentBarInput" maxlength="800" placeholder="说点什么…" />
+          <button type="button" class="x-bar-action" id="barLikeBtn">
+            <span id="barLikeIcon">♡</span>
+            <span id="barLikeCount">0</span>
+          </button>
+          <button type="submit" class="x-send-btn" id="barSendBtn">发送</button>
+        </form>
       </div>
-
-      <div class="x-detail-scroll" id="detailBody"></div>
-
-      <!-- 底部固定一句评论栏（小红书同款） -->
-      <form id="commentBarForm" class="x-comment-bar">
-        <input type="text" id="commentBarInput" maxlength="800" placeholder="说点什么，分享同病经验…" />
-        <button type="button" class="x-bar-action" id="barLikeBtn">
-          <span id="barLikeIcon">♡</span>
-          <span id="barLikeCount">0</span>
-        </button>
-        <button type="submit" class="x-send-btn" id="barSendBtn">发送</button>
-      </form>
     </div>
   </div>
 
-  <!-- 极简发帖弹窗（传图 + 标题 + 正文，零负担！） -->
+  <!-- 小红书三合一发布器：🖼️ 图文 | 🎬 视频 | ✍️ 文字配图 -->
   <div id="publishModal" class="x-overlay hidden" role="dialog" aria-modal="true">
     <div class="x-pub-sheet">
       <div class="x-sheet-top">
         <button type="button" class="x-text-btn" id="publishCloseBtn">取消</button>
-        <strong>发布笔记</strong>
+        <div class="x-pub-modes" id="pubModeTabs">
+          <button type="button" class="x-pmode active" data-mode="image">🖼️ 图文</button>
+          <button type="button" class="x-pmode" data-mode="video">🎬 视频</button>
+          <button type="button" class="x-pmode" data-mode="text">✍️ 文字</button>
+        </div>
         <button type="button" class="x-publish-btn sm" id="publishSubmitTopBtn">发布</button>
       </div>
 
       <form id="publishForm" class="x-pub-body">
-        <!-- 1. 照片/化验单九宫格 -->
-        <div class="x-uploader-row" id="pubImageList">
-          <label class="x-add-photo" id="pubUploadTrigger">
-            <input type="file" id="pubFileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            <span>传化验单/照片</span>
-          </label>
+        <!-- 模式 A：图文九宫格（最多9张） -->
+        <div id="pubPaneImage" class="x-pub-pane">
+          <div class="x-uploader-row" id="pubImageList">
+            <label class="x-add-photo" id="pubUploadTrigger">
+              <input type="file" id="pubFileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>添加图片(最多9张)</span>
+            </label>
+          </div>
+          <div id="pubAiHint" class="x-ai-hint hidden"></div>
         </div>
-        <div id="pubAiHint" class="x-ai-hint hidden"></div>
 
-        <!-- 2. 极简标题 + 正文（无边框输入，像写备忘录/小红书一样清爽） -->
-        <input type="text" id="pubTitle" class="x-clean-title" required minlength="4" maxlength="80" placeholder="填写标题（如：传腹84天停针 / 尿闭报价5000求避坑）" />
-        <textarea id="pubStory" class="x-clean-story" rows="6" required minlength="10" maxlength="4000" placeholder="聊聊猫咪的症状、怎么治的、花了多少钱，或者上传化验单让九龄管家和猫友帮你看…"></textarea>
+        <!-- 模式 B：短视频上传与预览 -->
+        <div id="pubPaneVideo" class="x-pub-pane hidden">
+          <div id="videoEmptyBox">
+            <label class="x-video-drop">
+              <input type="file" id="pubVideoInput" accept="video/mp4,video/quicktime,video/webm,video/*" hidden />
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></svg>
+              <strong>上传猫咪视频</strong>
+              <span>支持手机实拍 MP4 / MOV（60MB 以内，自动截取封面）</span>
+            </label>
+          </div>
+          <div id="videoPreviewBox" class="x-video-preview hidden">
+            <video id="pubVideoPlayer" controls playsinline></video>
+            <button type="button" class="x-video-remove" id="removeVideoBtn">更换 / 移除视频</button>
+          </div>
+        </div>
 
-        <!-- 3. 轻点选标签 -->
+        <!-- 模式 C：小红书同款「写文字」大字报配图 -->
+        <div id="pubPaneText" class="x-pub-pane hidden">
+          <div class="x-poster-stage mint" id="posterPreview">
+            <textarea id="pubCoverText" maxlength="80" rows="3" placeholder="点击输入封面大字…&#10;例：传腹84天安全下岸！&#10;这3个坑千万别踩"></textarea>
+          </div>
+          <div class="x-color-dots" id="posterColorDots">
+            <button type="button" class="x-cdot mint active" data-style="mint" title="薄荷绿"></button>
+            <button type="button" class="x-cdot peach" data-style="peach" title="蜜桃粉"></button>
+            <button type="button" class="x-cdot cream" data-style="cream" title="奶油白"></button>
+            <button type="button" class="x-cdot oat" data-style="oat" title="燕麦暖"></button>
+            <button type="button" class="x-cdot sky" data-style="sky" title="晴空蓝"></button>
+            <button type="button" class="x-cdot berry" data-style="berry" title="莓果紫"></button>
+          </div>
+        </div>
+
+        <!-- 通用标题 + 正文（像小红书一样零字数门槛，写标题或正文都能发） -->
+        <input type="text" id="pubTitle" class="x-clean-title" maxlength="80" placeholder="填写标题会有更多猫友看到哦~" />
+        <textarea id="pubStory" class="x-clean-story" rows="5" maxlength="4000" placeholder="添加正文（聊聊猫咪症状、怎么治的、花了多少钱，九龄管家会自动在置顶帮你分析）"></textarea>
+
+        <!-- 状态 + 病种话题胶囊 -->
         <div class="x-pick-block">
           <div class="x-status-pills" id="pubStatusPills">
             <button type="button" class="x-pill active" data-val="help">🆘 求支招</button>
             <button type="button" class="x-pill" data-val="recovered">🎉 已康复</button>
-            <button type="button" class="x-pill" data-val="treating">💊 治疗中</button>
+            <button type="button" class="x-pill" data-val="treating">💊 治疗日常</button>
           </div>
           <div class="x-tag-pills" id="pubTagPills"></div>
         </div>
 
-        <!-- 选填信息默认收起，绝不干扰视线 -->
+        <!-- 选填折叠抽屉 -->
         <details class="x-more-details">
-          <summary>补充花费 / 用药 / 猫咪信息（选填）</summary>
+          <summary>补充花费 / 用药 / 猫咪昵称（选填）</summary>
           <div class="x-opt-grid">
             <input type="number" id="pubCost" min="0" placeholder="花费金额 (元)" />
-            <input type="text" id="pubCity" maxlength="20" placeholder="所在城市 (如杭州)" />
-            <input type="text" id="pubCatInfo" maxlength="32" placeholder="猫咪昵称/品种/年龄" />
-            <input type="text" id="pubMeds" maxlength="500" placeholder="核心用药或处方粮" />
+            <input type="text" id="pubCity" maxlength="20" placeholder="所在城市" />
+            <input type="text" id="pubCatInfo" maxlength="32" placeholder="猫咪昵称/品种" />
+            <input type="text" id="pubMeds" maxlength="500" placeholder="用药或处方粮" />
           </div>
         </details>
       </form>
     </div>
   </div>
 
-  <!-- 隐私涂抹打码画板 -->
+  <!-- 化验单隐私涂抹打码画板 -->
   <div id="maskModal" class="x-overlay hidden" role="dialog" aria-modal="true">
     <div class="x-mask-sheet">
       <div class="x-sheet-top">
@@ -148,13 +189,13 @@
         <canvas id="maskCanvas"></canvas>
       </div>
       <div class="x-mask-bottom">
-        <span>用手指或鼠标在姓名/手机号上滑动即可涂黑遮挡</span>
+        <span>在姓名/手机号处滑动即可涂黑打码</span>
         <button type="button" class="x-text-btn" id="maskResetBtn">重涂</button>
       </div>
     </div>
   </div>
 
-  <!-- 极简登录弹窗 -->
+  <!-- 登录弹窗 -->
   <div id="loginModal" class="x-overlay hidden" role="dialog" aria-modal="true">
     <div class="x-login-box">
       <div class="x-login-head">
@@ -190,6 +231,6 @@
 
   <div id="toast" class="x-toast hidden"></div>
 
-  <script src="./plaza.js?v=3"></script>
+  <script src="./plaza.js?v=4"></script>
 </body>
 </html>
