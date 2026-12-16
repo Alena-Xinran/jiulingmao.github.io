@@ -3,397 +3,190 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>九龄广场｜猫咪真实化验单与病友治疗互助库</title>
-  <meta name="description" content="猫生病别慌，先看同指标的猫怎么治好、花了多少钱。上传化验单，九龄管家 AI 一楼人话解读避坑，真实猫主分享治疗方案与花费。" />
-  <meta property="og:title" content="九龄广场｜猫咪真实化验单与病友治疗互助库" />
-  <meta property="og:description" content="晒化验单求支招 · 九龄管家一楼解读避坑 · 同病猫友真实花费与康复作业" />
-  <meta property="og:image" content="https://www.jiulingmao.com/logo.png" />
-  <meta property="og:type" content="website" />
+  <title>九龄广场｜猫咪治病经验与化验单互助</title>
+  <meta name="description" content="晒化验单求支招，看同病猫咪怎么治好、花了多少钱。九龄管家 AI 置顶解读。" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=1" />
+  <link rel="stylesheet" href="./plaza.css?v=2" />
 </head>
 <body>
-  <!-- 顶部导航 -->
-  <header class="pz-header">
-    <div class="pz-header-inner">
-      <a class="pz-brand" href="#top" id="brandHomeLink">
-        <img class="pz-logo" src="../logo.png" alt="九龄猫" />
-        <div class="pz-brand-text">
-          <div class="pz-brand-row">
-            <span class="pz-brand-title" data-i18n="brand_title">九龄广场</span>
-            <span class="pz-brand-badge" data-i18n="brand_badge">病友互助beta</span>
-          </div>
-          <span class="pz-brand-sub" data-i18n="brand_sub">真实化验单 · 治疗方案 · 花费避坑</span>
-        </div>
+  <!-- 极简顶栏 -->
+  <header class="x-header">
+    <div class="x-header-inner">
+      <a class="x-brand" href="#top" id="brandHome">
+        <img src="../logo.png" alt="九龄猫" />
+        <span>九龄广场</span>
       </a>
 
-      <div class="pz-header-actions">
-        <a class="pz-ghost-link hide-xs" href="../web/" data-i18n="nav_ai_scan">AI 检测工具</a>
-        <button type="button" class="pz-lang-btn" id="langToggleBtn" title="切换语言 / Switch Language">EN</button>
-        <div id="authArea" class="pz-auth-area"></div>
-        <button type="button" class="pz-btn primary pz-post-cta hide-xs" id="topPublishBtn">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span data-i18n="cta_publish">晒报告 / 求支招</span>
-        </button>
+      <div class="x-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="搜传腹、肌酐、口炎、尿闭…" />
+        <button type="button" id="searchClearBtn" class="x-clear hidden" aria-label="清除">×</button>
+      </div>
+
+      <div class="x-actions">
+        <button type="button" class="x-publish-btn" id="topPublishBtn">+ 发笔记</button>
+        <div id="authArea"></div>
       </div>
     </div>
+
+    <!-- 单行极简频道栏（像小红书顶部频道一样清爽） -->
+    <nav class="x-channels" id="channelBar" aria-label="病种分类"></nav>
   </header>
 
-  <!-- 主内容区 -->
-  <main class="pz-main" id="top">
-    <!-- 首屏价值横幅 -->
-    <section class="pz-hero">
-      <div class="pz-hero-content">
-        <div class="pz-hero-eyebrow">
-          <span class="pz-pulse-dot"></span>
-          <span data-i18n="hero_eyebrow">九龄管家 AI 全天候驻场一楼解读 · 免登录直接查病例</span>
-        </div>
-        <h1 class="pz-hero-title" data-i18n="hero_title">猫生病别慌，先看同指标的猫怎么治好、花了多少钱</h1>
-        <p class="pz-hero-desc" data-i18n="hero_desc">
-          上传医院化验单，自动提取核心异常指标，<b>九龄管家</b>秒级翻译人话 + 给出去医院追问避坑清单；也可以把你家猫的康复经验晒出来，帮更多焦虑猫主少走弯路。
-        </p>
-        <div class="pz-hero-stats" id="heroStats">
-          <div class="pz-stat-pill">
-            <strong id="statTotal">--</strong>
-            <span data-i18n="stat_total">归档真实病例</span>
-          </div>
-          <div class="pz-stat-pill good">
-            <strong id="statRecovered">--</strong>
-            <span data-i18n="stat_recovered">已康复可抄作业</span>
-          </div>
-          <div class="pz-stat-pill urgent">
-            <strong id="statHelp">--</strong>
-            <span data-i18n="stat_help">正在求支招</span>
-          </div>
-        </div>
-      </div>
-      <div class="pz-hero-card">
-        <div class="pz-hero-card-title" data-i18n="quick_box_title">遇到什么情况了？</div>
-        <button type="button" class="pz-quick-action urgent" data-publish-mode="help">
-          <span class="pz-qa-ico">🆘</span>
-          <div class="pz-qa-body">
-            <strong data-i18n="qa_help_title">刚拿到化验单 / 医院报价求避坑</strong>
-            <span data-i18n="qa_help_sub">九龄管家一楼秒读异常指标 + 猫友支招</span>
-          </div>
-          <span class="pz-qa-arrow">›</span>
-        </button>
-        <button type="button" class="pz-quick-action good" data-publish-mode="recovered">
-          <span class="pz-qa-ico">🎉</span>
-          <div class="pz-qa-body">
-            <strong data-i18n="qa_rec_title">我家猫治好了！来交康复作业</strong>
-            <span data-i18n="qa_rec_sub">记录前后指标对比与真实花费，造福病友</span>
-          </div>
-          <span class="pz-qa-arrow">›</span>
-        </button>
-      </div>
-    </section>
+  <!-- 笔记瀑布网格 -->
+  <main class="x-main" id="top">
+    <div id="feedLoading" class="x-state">
+      <div class="x-spinner"></div>
+    </div>
 
-    <!-- 搜索与筛选栏 -->
-    <section class="pz-filter-panel">
-      <div class="pz-search-row">
-        <div class="pz-search-box">
-          <svg class="pz-search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
-          <input type="search" id="searchInput" class="pz-search-input" placeholder="搜病种、指标(如 肌酐 / 白球比 / SAA)、药名(441 / 罗硝唑)、城市…" />
-          <button type="button" id="searchClearBtn" class="pz-search-clear hidden" aria-label="清除">×</button>
-        </div>
-        <select id="sortSelect" class="pz-sort-select" aria-label="排序方式">
-          <option value="latest" data-i18n="sort_latest">最新发布</option>
-          <option value="helpful" data-i18n="sort_helpful">最多有用/抄作业</option>
-          <option value="urgent" data-i18n="sort_urgent">优先看求助帖</option>
-        </select>
-      </div>
+    <div id="feedEmpty" class="x-state hidden">
+      <p>还没有相关笔记</p>
+      <button type="button" class="x-publish-btn" id="emptyPublishBtn">发第一篇</button>
+    </div>
 
-      <!-- 状态 Tab -->
-      <div class="pz-status-tabs" id="statusTabs">
-        <button type="button" class="pz-status-tab active" data-status="" data-i18n="tab_all">全部病例</button>
-        <button type="button" class="pz-status-tab" data-status="help" data-i18n="tab_help">🆘 求助避坑</button>
-        <button type="button" class="pz-status-tab" data-status="recovered" data-i18n="tab_recovered">🎉 已康复作业</button>
-        <button type="button" class="pz-status-tab" data-status="treating" data-i18n="tab_treating">💊 治疗记录</button>
-        <button type="button" class="pz-status-tab" data-status="mine" id="mineTabBtn" data-i18n="tab_mine">👤 我的发布</button>
-      </div>
+    <div id="feedGrid" class="x-grid"></div>
 
-      <!-- 病种胶囊滚动条 -->
-      <div class="pz-tag-bar" id="diseaseTagBar"></div>
-    </section>
-
-    <!-- 病例瀑布/列表 -->
-    <section class="pz-feed-section">
-      <div id="feedLoading" class="pz-loading-state">
-        <div class="pz-spinner"></div>
-        <p data-i18n="loading_cases">正在加载真实病例库…</p>
-      </div>
-      <div id="feedEmpty" class="pz-empty-state hidden">
-        <div class="pz-empty-emoji">🐾</div>
-        <h3 data-i18n="empty_title">还没有匹配的病例记录</h3>
-        <p data-i18n="empty_desc">换个关键词试试，或者成为第一个分享该情况的猫主，九龄管家会在一楼为你详细解读！</p>
-        <button type="button" class="pz-btn primary" id="emptyPublishBtn" data-i18n="cta_publish_first">发布首篇求助/经验</button>
-      </div>
-      <div id="feedGrid" class="pz-feed-grid"></div>
-      <div class="pz-load-more-wrap">
-        <button type="button" id="loadMoreBtn" class="pz-btn soft hidden" data-i18n="load_more">加载更多病例</button>
-      </div>
-    </section>
+    <div class="x-more-wrap">
+      <button type="button" id="loadMoreBtn" class="x-ghost-btn hidden">加载更多</button>
+    </div>
   </main>
 
-  <!-- 手机端悬浮发帖底栏（微信群点开单手秒发） -->
-  <div class="pz-mobile-fab-bar">
-    <button type="button" class="pz-fab-btn urgent" data-publish-mode="help">
-      <span>🆘</span>
-      <span data-i18n="fab_help">晒单求支招</span>
-    </button>
-    <button type="button" class="pz-fab-btn primary" data-publish-mode="recovered">
-      <span>🎉</span>
-      <span data-i18n="fab_share">分享治病经验</span>
-    </button>
-  </div>
+  <!-- 手机底部单颗悬浮发帖按钮 -->
+  <button type="button" class="x-fab" id="mobileFabBtn" aria-label="发笔记">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span>晒单 / 求助</span>
+  </button>
 
-  <!-- 病例详情抽屉 / 弹窗 -->
-  <div id="detailModal" class="pz-modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="pz-modal pz-detail-modal">
-      <div class="pz-modal-header">
-        <button type="button" class="pz-icon-btn" id="detailBackBtn" aria-label="关闭">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-          <span data-i18n="back_list">返回广场</span>
+  <!-- 极简笔记详情弹窗 -->
+  <div id="detailModal" class="x-overlay hidden" role="dialog" aria-modal="true">
+    <div class="x-detail-sheet">
+      <div class="x-sheet-top">
+        <button type="button" class="x-icon-btn" id="detailCloseBtn" aria-label="返回">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <div class="pz-modal-header-right">
-          <button type="button" class="pz-btn ghost sm" id="detailShareBtn">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-i18n="share_case">复制分享链接</span>
-          </button>
-          <button type="button" class="pz-btn danger-ghost sm hidden" id="detailDeleteBtn" data-i18n="delete_post">删除</button>
+        <div class="x-sheet-author" id="detailAuthorTop"></div>
+        <div class="x-sheet-top-right">
+          <button type="button" class="x-text-btn" id="detailShareBtn">分享</button>
+          <button type="button" class="x-text-btn danger hidden" id="detailDeleteBtn">删除</button>
         </div>
       </div>
-      <div class="pz-modal-body" id="detailBody"></div>
-    </div>
-  </div>
 
-  <!-- 发布病例 / 上传化验单弹窗 -->
-  <div id="publishModal" class="pz-modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="pz-modal pz-publish-modal">
-      <div class="pz-modal-header">
-        <h2 class="pz-modal-title" data-i18n="pub_modal_title">晒化验单 / 分享治病经验</h2>
-        <button type="button" class="pz-close-x" id="publishCloseBtn" aria-label="关闭">×</button>
-      </div>
-      <form id="publishForm" class="pz-modal-body pz-form">
-        <!-- 1. 帖子类型 -->
-        <div class="pz-field">
-          <label class="pz-label" data-i18n="pub_status_label">你现在处于哪个阶段？</label>
-          <div class="pz-mode-grid" id="pubStatusChoices">
-            <button type="button" class="pz-mode-choice active" data-val="help">
-              <strong>🆘 求助避坑</strong>
-              <span>刚检查完/求看报告报价</span>
-            </button>
-            <button type="button" class="pz-mode-choice" data-val="recovered">
-              <strong>🎉 已康复交作业</strong>
-              <span>分享怎么治好与总花费</span>
-            </button>
-            <button type="button" class="pz-mode-choice" data-val="treating">
-              <strong>💊 治疗记录中</strong>
-              <span>记录复查指标变化与心得</span>
-            </button>
-          </div>
-        </div>
+      <div class="x-detail-scroll" id="detailBody"></div>
 
-        <!-- 2. 化验单上传 + 隐私涂抹 + AI 提取 -->
-        <div class="pz-field pz-upload-card">
-          <div class="pz-field-head">
-            <label class="pz-label" data-i18n="pub_img_label">上传化验单 / 病历 / 账单照片（选填，最多4张）</label>
-            <span class="pz-badge-ai">✨ AI 自动提指标</span>
-          </div>
-          <p class="pz-hint" data-i18n="pub_img_hint">上传后九龄管家会自动识别异常指标，也支持点击照片「涂抹遮挡」顶部个人姓名电话。</p>
-
-          <div class="pz-img-list" id="pubImageList">
-            <label class="pz-upload-trigger" id="pubUploadTrigger">
-              <input type="file" id="pubFileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
-              <span data-i18n="add_report_photo">添加报告图</span>
-            </label>
-          </div>
-
-          <div class="pz-ai-bar hidden" id="pubAiBar">
-            <div class="pz-ai-status" id="pubAiStatusText">已上传报告图，可一键用 AI 提取关键异常指标</div>
-            <button type="button" class="pz-btn primary sm" id="pubRunOcrBtn">✨ AI 识别提取指标</button>
-          </div>
-          <div class="pz-privacy-alert hidden" id="pubPrivacyAlert"></div>
-        </div>
-
-        <!-- 3. 结构化核心指标表（可 AI 填入，也可手填前后对比） -->
-        <div class="pz-field">
-          <div class="pz-field-head">
-            <label class="pz-label" data-i18n="pub_ind_label">核心异常 / 好转指标卡（展示在封面，极易吸引同病猫友）</label>
-            <button type="button" class="pz-link-btn" id="addIndicatorRowBtn">+ 手动加一项</button>
-          </div>
-          <div id="indicatorRowsWrap" class="pz-ind-editor-list"></div>
-        </div>
-
-        <!-- 4. 病种分类 -->
-        <div class="pz-field">
-          <label class="pz-label" data-i18n="pub_tag_label">属于哪类猫咪问题？ *</label>
-          <div class="pz-tag-choices" id="pubDiseaseChoices"></div>
-          <input type="text" id="pubSubTags" class="pz-input mt-8" maxlength="60" placeholder="细分补充标签（选填，空格或逗号分隔，如：湿性传腹 满84天 居家皮下）" />
-        </div>
-
-        <!-- 5. 标题与病情经过 -->
-        <div class="pz-field">
-          <label class="pz-label" for="pubTitle" data-i18n="pub_title_label">一句话标题 *</label>
-          <input type="text" id="pubTitle" class="pz-input" required minlength="4" maxlength="90" placeholder="例：公猫尿闭血钾6.3医院报价5000合理吗？ / 传腹84天安全停针白球比0.36→0.78" />
-        </div>
-
-        <div class="pz-field">
-          <label class="pz-label" for="pubStory" data-i18n="pub_story_label">症状经过 / 踩坑提醒 / 康复心得 *</label>
-          <textarea id="pubStory" class="pz-textarea" rows="5" required minlength="10" maxlength="4000" placeholder="说说猫咪最初出现了什么症状、医院怎么诊断的、治疗过程中有哪些经验或想请大家帮忙看的地方…"></textarea>
-        </div>
-
-        <!-- 6. 治疗用药方案与花费 -->
-        <div class="pz-field">
-          <label class="pz-label" for="pubMeds" data-i18n="pub_meds_label">用药 / 处方粮 / 护理方案（或医院拟定方案）</label>
-          <textarea id="pubMeds" class="pz-textarea" rows="2" maxlength="1500" placeholder="例：GS-441524按体重注射 + 水飞蓟宾护肝片 / 乳酸林格氏液隔天皮下100ml + 碳酸镧随餐"></textarea>
-        </div>
-
-        <div class="pz-grid-2">
-          <div class="pz-field">
-            <label class="pz-label" for="pubCost" data-i18n="pub_cost_label">目前已花 / 医院报价（元）</label>
-            <input type="number" id="pubCost" class="pz-input" min="0" max="500000" placeholder="如 3800（选填）" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label" for="pubDays" data-i18n="pub_days_label">治疗周期（天）</label>
-            <input type="number" id="pubDays" class="pz-input" min="0" max="5000" placeholder="如 14 或 84（选填）" />
-          </div>
-        </div>
-
-        <!-- 7. 猫咪档案与城市 -->
-        <div class="pz-grid-3">
-          <div class="pz-field">
-            <label class="pz-label" for="pubCatName">猫咪昵称</label>
-            <input type="text" id="pubCatName" class="pz-input" maxlength="24" placeholder="如 汤圆" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label" for="pubCatBreed">品种</label>
-            <input type="text" id="pubCatBreed" class="pz-input" maxlength="24" placeholder="如 英短/狸花" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label" for="pubCatAge">年龄/体重</label>
-            <input type="text" id="pubCatAge" class="pz-input" maxlength="24" placeholder="如 3岁 · 4.5kg" />
-          </div>
-        </div>
-
-        <div class="pz-grid-2">
-          <div class="pz-field">
-            <label class="pz-label" for="pubCity">所在城市</label>
-            <input type="text" id="pubCity" class="pz-input" maxlength="20" placeholder="如 杭州 / 上海（方便同城参考价格）" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label" for="pubHospital">就诊医院类型（建议脱敏）</label>
-            <input type="text" id="pubHospital" class="pz-input" maxlength="50" placeholder="如 城西某猫专科 / 24h转诊医院" />
-          </div>
-        </div>
-
-        <div class="pz-form-footer">
-          <span class="pz-disclaimer-mini">发布后九龄管家 AI 将自动在一楼生成解读（仅供参考，急症请及时线下面诊）</span>
-          <div class="pz-form-btns">
-            <button type="button" class="pz-btn ghost" id="publishCancelBtn">取消</button>
-            <button type="submit" class="pz-btn primary lg" id="publishSubmitBtn">发布并召唤九龄管家解读</button>
-          </div>
-        </div>
+      <!-- 底部固定一句评论栏（小红书同款） -->
+      <form id="commentBarForm" class="x-comment-bar">
+        <input type="text" id="commentBarInput" maxlength="800" placeholder="说点什么，分享同病经验…" />
+        <button type="button" class="x-bar-action" id="barLikeBtn">
+          <span id="barLikeIcon">♡</span>
+          <span id="barLikeCount">0</span>
+        </button>
+        <button type="submit" class="x-send-btn" id="barSendBtn">发送</button>
       </form>
     </div>
   </div>
 
-  <!-- 化验单隐私涂抹打码画板弹窗 -->
-  <div id="maskModal" class="pz-modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="pz-modal pz-mask-modal">
-      <div class="pz-modal-header">
-        <h3 class="pz-modal-title">🛡️ 涂抹遮挡化验单上的姓名与手机号</h3>
-        <button type="button" class="pz-close-x" id="maskCloseBtn">×</button>
+  <!-- 极简发帖弹窗（传图 + 标题 + 正文，零负担！） -->
+  <div id="publishModal" class="x-overlay hidden" role="dialog" aria-modal="true">
+    <div class="x-pub-sheet">
+      <div class="x-sheet-top">
+        <button type="button" class="x-text-btn" id="publishCloseBtn">取消</button>
+        <strong>发布笔记</strong>
+        <button type="button" class="x-publish-btn sm" id="publishSubmitTopBtn">发布</button>
       </div>
-      <div class="pz-mask-body">
-        <p class="pz-hint">用手指或鼠标在照片上的「主人姓名 / 电话 / 详细地址」处滑动即可打码遮挡：</p>
-        <div class="pz-canvas-wrap">
-          <canvas id="maskCanvas"></canvas>
+
+      <form id="publishForm" class="x-pub-body">
+        <!-- 1. 照片/化验单九宫格 -->
+        <div class="x-uploader-row" id="pubImageList">
+          <label class="x-add-photo" id="pubUploadTrigger">
+            <input type="file" id="pubFileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>传化验单/照片</span>
+          </label>
         </div>
+        <div id="pubAiHint" class="x-ai-hint hidden"></div>
+
+        <!-- 2. 极简标题 + 正文（无边框输入，像写备忘录/小红书一样清爽） -->
+        <input type="text" id="pubTitle" class="x-clean-title" required minlength="4" maxlength="80" placeholder="填写标题（如：传腹84天停针 / 尿闭报价5000求避坑）" />
+        <textarea id="pubStory" class="x-clean-story" rows="6" required minlength="10" maxlength="4000" placeholder="聊聊猫咪的症状、怎么治的、花了多少钱，或者上传化验单让九龄管家和猫友帮你看…"></textarea>
+
+        <!-- 3. 轻点选标签 -->
+        <div class="x-pick-block">
+          <div class="x-status-pills" id="pubStatusPills">
+            <button type="button" class="x-pill active" data-val="help">🆘 求支招</button>
+            <button type="button" class="x-pill" data-val="recovered">🎉 已康复</button>
+            <button type="button" class="x-pill" data-val="treating">💊 治疗中</button>
+          </div>
+          <div class="x-tag-pills" id="pubTagPills"></div>
+        </div>
+
+        <!-- 选填信息默认收起，绝不干扰视线 -->
+        <details class="x-more-details">
+          <summary>补充花费 / 用药 / 猫咪信息（选填）</summary>
+          <div class="x-opt-grid">
+            <input type="number" id="pubCost" min="0" placeholder="花费金额 (元)" />
+            <input type="text" id="pubCity" maxlength="20" placeholder="所在城市 (如杭州)" />
+            <input type="text" id="pubCatInfo" maxlength="32" placeholder="猫咪昵称/品种/年龄" />
+            <input type="text" id="pubMeds" maxlength="500" placeholder="核心用药或处方粮" />
+          </div>
+        </details>
+      </form>
+    </div>
+  </div>
+
+  <!-- 隐私涂抹打码画板 -->
+  <div id="maskModal" class="x-overlay hidden" role="dialog" aria-modal="true">
+    <div class="x-mask-sheet">
+      <div class="x-sheet-top">
+        <button type="button" class="x-text-btn" id="maskCancelBtn">取消</button>
+        <strong>涂抹遮挡姓名电话</strong>
+        <button type="button" class="x-publish-btn sm" id="maskSaveBtn">完成</button>
       </div>
-      <div class="pz-mask-footer">
-        <button type="button" class="pz-btn ghost sm" id="maskResetBtn">撤销重涂</button>
-        <div class="pz-spacer"></div>
-        <button type="button" class="pz-btn ghost sm" id="maskCancelBtn">取消</button>
-        <button type="button" class="pz-btn primary sm" id="maskSaveBtn">完成打码并保存</button>
+      <div class="x-canvas-box">
+        <canvas id="maskCanvas"></canvas>
+      </div>
+      <div class="x-mask-bottom">
+        <span>用手指或鼠标在姓名/手机号上滑动即可涂黑遮挡</span>
+        <button type="button" class="x-text-btn" id="maskResetBtn">重涂</button>
       </div>
     </div>
   </div>
 
-  <!-- 登录弹窗（与九龄猫 cat_server / web 账号互通） -->
-  <div id="loginModal" class="pz-modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="pz-modal pz-login-modal">
-      <div class="pz-modal-header">
-        <h3 class="pz-modal-title">登录九龄猫账号</h3>
-        <button type="button" class="pz-close-x" id="loginCloseBtn">×</button>
+  <!-- 极简登录弹窗 -->
+  <div id="loginModal" class="x-overlay hidden" role="dialog" aria-modal="true">
+    <div class="x-login-box">
+      <div class="x-login-head">
+        <strong>登录九龄猫</strong>
+        <button type="button" class="x-close" id="loginCloseBtn">×</button>
       </div>
-      <div class="pz-modal-body">
-        <p class="pz-login-sub">免登录可浏览全部病例；发帖晒单、评论支招或点赞时登录即可（新邮箱自动注册，与九龄猫 App/网页互通）。</p>
-        <div class="pz-login-tabs" id="loginModeTabs">
-          <button type="button" class="pz-login-tab active" data-mode="email_otp">邮箱验证码</button>
-          <button type="button" class="pz-login-tab" data-mode="email_pwd">邮箱密码</button>
-          <button type="button" class="pz-login-tab" data-mode="phone_pwd">手机号密码</button>
+      <div class="x-login-tabs" id="loginTabs">
+        <button type="button" class="active" data-mode="otp">邮箱免密</button>
+        <button type="button" data-mode="pwd">密码登录</button>
+      </div>
+
+      <form id="loginOtpForm" class="x-login-form">
+        <input type="email" id="otpEmail" required placeholder="输入邮箱（新邮箱自动注册）" />
+        <div class="x-code-row">
+          <input type="text" id="otpCode" inputmode="numeric" maxlength="6" required placeholder="6位验证码" />
+          <button type="button" id="sendOtpBtn">发验证码</button>
         </div>
+        <button type="submit" class="x-publish-btn block" id="otpSubmitBtn">登录</button>
+      </form>
 
-        <!-- 邮箱验证码免密登录 -->
-        <form id="loginOtpForm" class="pz-login-form">
-          <div class="pz-field">
-            <label class="pz-label">邮箱地址</label>
-            <input type="email" id="otpEmail" class="pz-input" required placeholder="输入常用邮箱（QQ/163/Gmail均可）" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label">6位验证码</label>
-            <div class="pz-code-row">
-              <input type="text" id="otpCode" class="pz-input" inputmode="numeric" maxlength="6" required placeholder="输入验证码" />
-              <button type="button" class="pz-btn soft" id="sendOtpBtn">获取验证码</button>
-            </div>
-          </div>
-          <div class="pz-field">
-            <label class="pz-label">社区昵称（新用户选填）</label>
-            <input type="text" id="otpNickname" class="pz-input" maxlength="20" placeholder="如：橘座铲屎官" />
-          </div>
-          <button type="submit" class="pz-btn primary block lg" id="otpSubmitBtn">登录 / 一键注册</button>
-        </form>
-
-        <!-- 邮箱密码登录 -->
-        <form id="loginEmailPwdForm" class="pz-login-form hidden">
-          <div class="pz-field">
-            <label class="pz-label">邮箱地址</label>
-            <input type="email" id="pwdEmail" class="pz-input" required placeholder="已注册的邮箱" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label">密码</label>
-            <input type="password" id="pwdEmailPass" class="pz-input" required placeholder="输入登录密码" />
-          </div>
-          <button type="submit" class="pz-btn primary block lg">登录</button>
-        </form>
-
-        <!-- 手机号密码登录 -->
-        <form id="loginPhonePwdForm" class="pz-login-form hidden">
-          <div class="pz-field">
-            <label class="pz-label">手机号</label>
-            <input type="tel" id="pwdPhone" class="pz-input" required placeholder="App/小程序已绑定的11位手机号" />
-          </div>
-          <div class="pz-field">
-            <label class="pz-label">密码</label>
-            <input type="password" id="pwdPhonePass" class="pz-input" required placeholder="在App设置的登录密码" />
-          </div>
-          <button type="submit" class="pz-btn primary block lg">登录</button>
-        </form>
-      </div>
+      <form id="loginPwdForm" class="x-login-form hidden">
+        <input type="text" id="pwdAccount" required placeholder="已注册的手机号或邮箱" />
+        <input type="password" id="pwdPass" required placeholder="登录密码" />
+        <button type="submit" class="x-publish-btn block">登录</button>
+      </form>
     </div>
   </div>
 
-  <!-- 原图放大预览 Lightbox -->
-  <div id="lightboxModal" class="pz-lightbox hidden">
-    <button type="button" class="pz-lightbox-close" id="lightboxCloseBtn">×</button>
-    <img id="lightboxImg" src="" alt="化验单原图" />
+  <!-- 原图放大 -->
+  <div id="lightbox" class="x-lightbox hidden">
+    <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <!-- Toast 轻提示 -->
-  <div id="toastBox" class="pz-toast hidden"></div>
+  <div id="toast" class="x-toast hidden"></div>
 
-  <script src="./plaza.js?v=1"></script>
+  <script src="./plaza.js?v=2"></script>
 </body>
 </html>
