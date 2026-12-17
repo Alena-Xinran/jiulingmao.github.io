@@ -1308,3 +1308,358 @@ html, body {
   max-width: 88vw;
   text-align: center;
 }
+
+/* ── 二级栏右侧九龄猫 AI 检测 & AIGC 短剧快捷胶囊 ── */
+.x-ext-pill {
+  margin-left: auto;
+  text-decoration: none;
+  border: 1px solid #e4d4c3;
+  background: #fdf9f4;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3.5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.x-ext-pill:hover {
+  background: var(--primary-soft);
+}
+
+/* ── 发布器分区切换 & ✨ AIGC 帮写故事栏 ── */
+.x-zone-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.x-zpill {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.x-zpill.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.x-aigc-bar {
+  background: linear-gradient(135deg, #fdf8f1 0%, #f7ecde 100%);
+  border: 1px solid #ead6be;
+  border-radius: 13px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.x-aigc-styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.x-astyle {
+  border: 0;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.x-astyle.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+.x-aigc-btn {
+  border: 0;
+  background: var(--text);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.x-aigc-btn:disabled {
+  opacity: 0.55;
+}
+
+/* ── 🎁 领粮 & 上剧大厅 + 《九龄真猫身价证》 ── */
+.x-passport-invite {
+  background: linear-gradient(135deg, #fffcf7 0%, #f5e8d7 100%);
+  border: 1px solid #e5ceb2;
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.x-pi-text h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.x-pi-text p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+  max-width: 620px;
+}
+
+.x-passport-idcard {
+  background: linear-gradient(135deg, #2b231d 0%, #463527 100%);
+  color: #fdf8f2;
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 30px rgba(43, 35, 29, 0.18);
+}
+.x-pid-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.x-pid-photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+.x-pid-no {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: #e8c396;
+  font-weight: 700;
+}
+.x-pid-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 2px 0;
+}
+.x-pid-persona {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.x-pid-meta {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.x-pid-chip {
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f7e6d0;
+}
+.x-pid-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.x-pid-earn span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+}
+.x-pid-earn strong {
+  font-size: 24px;
+  color: #ffd59e;
+  font-weight: 850;
+}
+@media (max-width: 640px) {
+  .x-pid-right {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+}
+
+.x-camp-head {
+  margin-bottom: 14px;
+}
+.x-camp-head h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.x-camp-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-dark);
+  margin-left: 8px;
+}
+.x-camp-head p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+
+.x-camp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .x-camp-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.x-camp-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.x-camp-badge {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.x-camp-card.aigc_drama .x-camp-badge {
+  background: #f3eafc;
+  color: #6b2fa0;
+}
+.x-camp-card.medical_care .x-camp-badge {
+  background: #e8f6ee;
+  color: var(--good);
+}
+.x-camp-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.38;
+}
+.x-camp-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.x-camp-reward {
+  background: #faf7f3;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+  color: var(--text);
+}
+.x-camp-req {
+  font-size: 12px;
+  color: var(--muted);
+}
+.x-camp-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.x-camp-slots {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+/* 真猫身价证填写弹窗 */
+.x-pass-intro {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+  background: #faf7f3;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.x-pass-photo-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#passPhotoTrigger {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#passPhotoPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.x-pass-inputs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x-pass-inputs input, .x-pass-field input, .x-std-inp {
+  width: 100%;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  background: #fff;
+}
+.x-pass-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.x-pass-field label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.x-hw-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  background: #f5faf7;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.x-hw-check input {
+  margin-top: 3px;
+}

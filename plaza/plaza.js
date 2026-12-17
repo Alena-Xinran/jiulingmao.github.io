@@ -1,4 +1,4 @@
-/* 九龄广场 · 小红书全功能前端（图文9宫格 + 短视频自动截帧 + 文字大字报 + 瀑布流 + 左图右文详情） */
+/* 九龄广场 · 真猫病友互助 + 晒娃故事(AIGC代写) + 0粉领粮&短剧《合租的猫》选角生态版 */
 (function () {
   'use strict'
 
@@ -24,7 +24,7 @@
 
   const API_BASE = resolveApiBase()
 
-  // ── 2. 与 cat_web 互通的存储 ──
+  // ── 2. 与 cat_web 互通存储 ──
   function wxGet(k) {
     try {
       const s = localStorage.getItem('wx:' + k)
@@ -40,29 +40,38 @@
     try { localStorage.removeItem('wx:' + k) } catch (e) {}
   }
 
-  // ── 3. 一级状态栏 + 二级病种子列表 ──
-  const STATUS_TABS = [
-    { id: '', label: '全部' },
-    { id: 'help', label: '求助中' },
-    { id: 'recovered', label: '已康复' },
-    { id: 'treating', label: '治疗日常' },
+  // ── 3. 三大主分区 & 对应二级话题子列表 ──
+  const ZONES = [
+    { id: 'medical', label: '🏥 病友互助' },
+    { id: 'daily', label: '📸 晒娃故事' },
+    { id: 'campaigns', label: '🎁 领粮 & 上剧' },
   ]
 
-  const DISEASE_SUBTAGS = [
-    { id: '', label: '全部话题' },
-    { id: '传腹', label: '传腹' },
-    { id: '慢性肾衰', label: '肾衰' },
-    { id: '口炎', label: '口炎' },
-    { id: '尿闭/泌尿', label: '尿闭' },
-    { id: '软便/肠胃', label: '软便肠胃' },
-    { id: '肝胆/胰腺炎', label: '肝胆胰腺' },
-    { id: '猫鼻支/呼吸道', label: '鼻支' },
-    { id: '皮肤/猫藓', label: '猫藓' },
-    { id: '糖尿病/内分泌', label: '糖尿病' },
-    { id: '体检/其他', label: '日常/其他' },
+  const MEDICAL_SUBTAGS = [
+    { id: '', label: '全部病例', kind: 'tag' },
+    { id: '__help', label: '🆘 求助中', kind: 'status', val: 'help' },
+    { id: '__recovered', label: '🎉 已康复', kind: 'status', val: 'recovered' },
+    { id: '传腹', label: '#传腹', kind: 'tag' },
+    { id: '慢性肾衰', label: '#肾衰', kind: 'tag' },
+    { id: '口炎', label: '#口炎', kind: 'tag' },
+    { id: '尿闭/泌尿', label: '#尿闭', kind: 'tag' },
+    { id: '软便/肠胃', label: '#软便肠胃', kind: 'tag' },
+    { id: '肝胆/胰腺炎', label: '#肝胆胰腺', kind: 'tag' },
+    { id: '猫鼻支/呼吸道', label: '#鼻支', kind: 'tag' },
+    { id: '皮肤/猫藓', label: '#猫藓', kind: 'tag' },
+    { id: '糖尿病/内分泌', label: '#糖尿病', kind: 'tag' },
   ]
 
-  const PUB_TAGS = [
+  const DAILY_SUBTAGS = [
+    { id: '', label: '全部故事', kind: 'tag' },
+    { id: '干饭日常', label: '#干饭日常', kind: 'tag' },
+    { id: '书店小剧场', label: '#书店小剧场', kind: 'tag' },
+    { id: '真粮实测', label: '#真粮实测', kind: 'tag' },
+    { id: '搞笑翻车', label: '#搞笑翻车', kind: 'tag' },
+    { id: '成长对比', label: '#成长对比', kind: 'tag' },
+  ]
+
+  const PUB_MEDICAL_TAGS = [
     { id: '传腹', label: '传腹' },
     { id: '慢性肾衰', label: '慢性肾衰' },
     { id: '口炎', label: '口炎牙科' },
@@ -71,14 +80,24 @@
     { id: '肝胆/胰腺炎', label: '肝胆胰腺' },
     { id: '猫鼻支/呼吸道', label: '鼻支呼吸' },
     { id: '皮肤/猫藓', label: '猫藓皮肤' },
-    { id: '糖尿病/内分泌', label: '糖尿病' },
-    { id: '体检/其他', label: '日常/其他' },
+    { id: '体检/其他', label: '体检/其他' },
+  ]
+
+  const PUB_DAILY_TAGS = [
+    { id: '干饭日常', label: '干饭日常' },
+    { id: '书店小剧场', label: '书店小剧场' },
+    { id: '真粮实测', label: '真粮实测' },
+    { id: '搞笑翻车', label: '搞笑翻车' },
+    { id: '成长对比', label: '成长对比' },
   ]
 
   const state = {
+    zone: 'medical', // 'medical' | 'daily' | 'campaigns' | 'mine'
+    subKey: '',
     filterStatus: '',
     filterTag: '',
     query: '',
+
     posts: [],
     offset: 0,
     limit: 24,
@@ -86,22 +105,34 @@
     loading: false,
     colCount: getColCount(),
 
+    // 领粮&上剧数据
+    passport: null,
+    campaigns: [],
+    certifiedCount: 108,
+    pendingApplyCampaignId: '',
+    passPhotoUrl: '',
+    passHealthSet: new Set(['全健康干饭王']),
+
+    // 详情
     activePost: null,
     activeComments: [],
     slideIdx: 0,
     replyTo: null,
     butlerTimer: null,
 
-    // 三合一发布器状态
-    pubMode: 'image', // 'image' | 'video' | 'text'
-    pubStatus: 'help',
-    pubTag: '体检/其他',
-    pubImages: [],       // [{ url, preview }] 最多9张
-    pubVideoUrl: '',     // '/uploads/plaza/xxx.mp4'
-    pubVideoPoster: '',  // '/uploads/plaza/xxx.jpg'
-    pubVideoPreview: '', // blob url
+    // 发布器
+    pubSection: 'daily', // 'daily' | 'medical'
+    pubMode: 'image',    // 'image' | 'video' | 'text'
+    pubStatus: 'treating',
+    pubTag: '干饭日常',
+    pubImages: [],
+    pubVideoUrl: '',
+    pubVideoPoster: '',
+    pubVideoPreview: '',
     pubCoverStyle: 'mint',
+    aigcStyle: 'cat_diary',
     autoIndicators: [],
+    extractedSignals: {},
 
     pendingAction: null,
     otpSec: 0,
@@ -150,7 +181,7 @@
     el.textContent = msg
     el.classList.remove('hidden')
     clearTimeout(toastT)
-    toastT = setTimeout(() => el.classList.add('hidden'), 2500)
+    toastT = setTimeout(() => el.classList.add('hidden'), 2600)
   }
 
   function token() { return wxGet('auth_token') || '' }
@@ -195,7 +226,9 @@
     let data = {}
     try { data = await resp.json() } catch (e) {}
     if (!resp.ok) {
-      throw new Error((data && (data.detail || data.message)) || `请求失败 (${resp.status})`)
+      const err = new Error((data && (data.detail || data.message)) || `请求失败 (${resp.status})`)
+      err.status = resp.status
+      throw err
     }
     return data
   }
@@ -206,7 +239,7 @@
     document.getElementById('loginModal').classList.remove('hidden')
   }
 
-  // ── 4. 顶栏与两级导航 ──
+  // ── 4. 顶栏与三大主分区 + 子列表 ──
   function renderAuth() {
     const box = document.getElementById('authArea')
     if (token()) {
@@ -218,10 +251,11 @@
           wxRemove('auth_token')
           wxRemove('user_info')
           wxRemove('refresh_token')
-          if (state.filterStatus === 'mine') state.filterStatus = ''
+          state.passport = null
+          if (state.zone === 'mine') state.zone = 'medical'
           renderAuth()
-          renderChannels()
-          loadFeed(true)
+          renderNav()
+          switchZoneView()
           toast('已退出登录')
         }
       })
@@ -234,34 +268,75 @@
     }
   }
 
-  function renderChannels() {
-    const sBar = document.getElementById('statusBar')
-    const list = token() ? STATUS_TABS.concat([{ id: 'mine', label: '我的' }]) : STATUS_TABS
-    sBar.innerHTML = list.map((c) => `
-      <button type="button" class="x-chan ${state.filterStatus === c.id ? 'active' : ''}" data-st="${esc(c.id)}">${esc(c.label)}</button>
+  function renderNav() {
+    const zBar = document.getElementById('zoneBar')
+    const zList = token() ? ZONES.concat([{ id: 'mine', label: '我的' }]) : ZONES
+    zBar.innerHTML = zList.map((z) => `
+      <button type="button" class="x-chan ${state.zone === z.id ? 'active' : ''}" data-z="${esc(z.id)}">${esc(z.label)}</button>
     `).join('')
-    sBar.querySelectorAll('.x-chan').forEach((btn) => {
+    zBar.querySelectorAll('.x-chan').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.filterStatus = btn.getAttribute('data-st') || ''
-        renderChannels()
-        loadFeed(true)
+        state.zone = btn.getAttribute('data-z')
+        state.subKey = ''
+        state.filterStatus = ''
+        state.filterTag = ''
+        renderNav()
+        switchZoneView()
       })
     })
 
-    const dBar = document.getElementById('diseaseBar')
-    dBar.innerHTML = DISEASE_SUBTAGS.map((t) => `
-      <button type="button" class="x-subtag ${state.filterTag === t.id ? 'active' : ''}" data-tg="${esc(t.id)}">${t.id ? '#' + esc(t.label) : esc(t.label)}</button>
-    `).join('')
-    dBar.querySelectorAll('.x-subtag').forEach((btn) => {
+    const subWrap = document.getElementById('subtagWrap')
+    const subBar = document.getElementById('subtagBar')
+    if (state.zone === 'campaigns' || state.zone === 'mine') {
+      subWrap.classList.add('hidden')
+      return
+    }
+    subWrap.classList.remove('hidden')
+    const items = state.zone === 'daily' ? DAILY_SUBTAGS : MEDICAL_SUBTAGS
+    const extLink = state.zone === 'daily'
+      ? `<a class="x-ext-pill" href="../hezu/" target="_blank">🎬 看短剧《合租的猫》↗</a>`
+      : `<a class="x-ext-pill" href="../web/?lang=zh#/pages/scan/scan" target="_blank">🔬 免费AI测痛/看便便 ↗</a>`
+
+    subBar.innerHTML = items.map((t) => `
+      <button type="button" class="x-subtag ${state.subKey === t.id ? 'active' : ''}" data-sk="${esc(t.id)}">${esc(t.label)}</button>
+    `).join('') + extLink
+
+    subBar.querySelectorAll('.x-subtag').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.filterTag = btn.getAttribute('data-tg') || ''
-        renderChannels()
+        const sk = btn.getAttribute('data-sk') || ''
+        state.subKey = sk
+        const found = items.find((x) => x.id === sk)
+        if (!found || !sk) {
+          state.filterStatus = ''
+          state.filterTag = ''
+        } else if (found.kind === 'status') {
+          state.filterStatus = found.val
+          state.filterTag = ''
+        } else {
+          state.filterTag = found.id
+          state.filterStatus = ''
+        }
+        renderNav()
         loadFeed(true)
       })
     })
   }
 
-  // ── 5. 瀑布流渲染（支持图片 / 视频 / 文字大字报 / 硬件管家标） ──
+  function switchZoneView() {
+    const feedView = document.getElementById('feedView')
+    const campView = document.getElementById('campaignsView')
+    if (state.zone === 'campaigns') {
+      feedView.classList.add('hidden')
+      campView.classList.remove('hidden')
+      loadCampaignsHall()
+    } else {
+      campView.classList.add('hidden')
+      feedView.classList.remove('hidden')
+      loadFeed(true)
+    }
+  }
+
+  // ── 5. 瀑布流加载与渲染 ──
   async function loadFeed(reset = true) {
     if (state.loading) return
     state.loading = true
@@ -281,8 +356,12 @@
 
     try {
       const qs = new URLSearchParams()
-      if (state.filterStatus === 'mine') qs.set('mine', 'true')
-      else if (state.filterStatus) qs.set('status', state.filterStatus)
+      if (state.zone === 'mine') {
+        qs.set('mine', 'true')
+      } else if (state.zone === 'medical' || state.zone === 'daily') {
+        qs.set('section', state.zone)
+      }
+      if (state.filterStatus) qs.set('status', state.filterStatus)
       if (state.filterTag) qs.set('disease_tag', state.filterTag)
       if (state.query) qs.set('q', state.query)
       qs.set('limit', String(state.limit))
@@ -308,15 +387,19 @@
 
   function posterStyleForPost(p) {
     if (p.cover_style) return p.cover_style
+    if (p.section === 'daily') return 'oat'
     if (p.treatment_status === 'recovered') return 'mint'
     if (p.treatment_status === 'help') return 'peach'
-    return 'oat'
+    return 'sky'
   }
 
   function buildPosterCardHtml(p) {
     const style = posterStyleForPost(p)
+    const isDaily = p.section === 'daily'
     const st = p.treatment_status || 'help'
-    const badgeTxt = st === 'recovered' ? '已康复' : (st === 'treating' ? '治疗日常' : '求支招')
+    const badgeTxt = isDaily
+      ? '真猫故事'
+      : (st === 'recovered' ? '已康复' : (st === 'treating' ? '治疗中' : '求支招'))
     const firstInd = Array.isArray(p.indicators) && p.indicators.length ? p.indicators[0] : null
 
     let subHtml = ''
@@ -338,7 +421,7 @@
 
     return `
       <div class="x-poster-card ${esc(style)}">
-        <div class="x-pc-top">#${esc(p.disease_tag || '猫咪日常')}</div>
+        <div class="x-pc-top">#${esc(p.disease_tag || '真猫日常')}</div>
         <div class="x-pc-center">
           ${subHtml}
           <div class="x-pc-big">${esc(bigText)}</div>
@@ -351,19 +434,21 @@
   function buildCardCoverHtml(p) {
     const st = p.treatment_status || 'help'
     const isHw = p.source_type === 'hw_butler'
-    const leftBadge = isHw
-      ? `<span class="x-corner-badge hw">📡 管家记录</span>`
-      : `<span class="x-corner-badge ${esc(st)}">${st === 'recovered' ? '已康复' : (st === 'treating' ? '日常' : '求支招')}</span>`
+    const isDaily = p.section === 'daily'
+    let leftBadge = ''
+    if (isHw) {
+      leftBadge = `<span class="x-corner-badge hw">📡 管家抓拍</span>`
+    } else if (isDaily) {
+      leftBadge = `<span class="x-corner-badge">${esc(p.disease_tag || '晒娃')}</span>`
+    } else {
+      leftBadge = `<span class="x-corner-badge ${esc(st)}">${st === 'recovered' ? '已康复' : (st === 'treating' ? '治疗中' : '求支招')}</span>`
+    }
 
     const imgs = Array.isArray(p.report_images) ? p.report_images : []
     const isVideo = Boolean(p.video_url)
 
     if (isVideo) {
-      const playBadge = `
-        <span class="x-media-badge" aria-label="视频">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </span>
-      `
+      const playBadge = `<span class="x-media-badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>`
       if (imgs.length > 0) {
         return `<div class="x-cover"><img src="${esc(mediaUrl(imgs[0]))}" alt="" loading="lazy" />${leftBadge}${playBadge}</div>`
       }
@@ -372,7 +457,7 @@
 
     if (imgs.length > 0 && p.media_type !== 'text') {
       const multiBadge = imgs.length > 1
-        ? `<span class="x-media-badge" title="多图"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></span>`
+        ? `<span class="x-media-badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></span>`
         : ''
       return `<div class="x-cover"><img src="${esc(mediaUrl(imgs[0]))}" alt="" loading="lazy" />${leftBadge}${multiBadge}</div>`
     }
@@ -412,9 +497,7 @@
     const colsNum = getColCount()
     state.colCount = colsNum
     const cols = Array.from({ length: colsNum }, () => [])
-    state.posts.forEach((p, idx) => {
-      cols[idx % colsNum].push(buildCardHtml(p))
-    })
+    state.posts.forEach((p, idx) => cols[idx % colsNum].push(buildCardHtml(p)))
     wrap.innerHTML = cols.map((c) => `<div class="x-wf-col">${c.join('')}</div>`).join('')
 
     wrap.querySelectorAll('.x-card').forEach((card) => {
@@ -456,7 +539,178 @@
     })
   }
 
-  // ── 6. 小红书左媒体舞台 + 右正文分栏详情 ──
+  // ── 6. 🎁 领粮 & 上剧大厅 + 《九龄真猫身价证》 ──
+  async function loadCampaignsHall() {
+    try {
+      const data = await api('/api/v1/plaza/campaigns')
+      state.passport = data.passport || null
+      state.campaigns = data.campaigns || []
+      state.certifiedCount = data.certified_cats_count || 108
+      document.getElementById('certCatCounter').textContent = `（已有 ${state.certifiedCount} 只真猫认证入驻）`
+      renderPassportSlot()
+      renderCampaignCards()
+    } catch (err) {
+      toast(err.message || '加载活动失败')
+    }
+  }
+
+  function renderPassportSlot() {
+    const slot = document.getElementById('passportCardSlot')
+    const pp = state.passport
+    if (!pp) {
+      slot.innerHTML = `
+        <div class="x-passport-invite">
+          <div class="x-pi-text">
+            <h2>🐾 15秒领《九龄真猫身价证》· 让自家猫赚猫粮钱 & 上短剧</h2>
+            <p>只欢迎家里真有猫的主人入驻！登记猫咪品种与正在吃的口粮，立刻测算接广身价，0粉丝报名正装试吃与百万播放 AIGC 短剧《合租的猫》真猫选角。</p>
+          </div>
+          <button type="button" class="x-publish-btn" id="openPassportCreateBtn">立即领真猫证</button>
+        </div>
+      `
+      document.getElementById('openPassportCreateBtn').addEventListener('click', () => openPassportModal())
+      return
+    }
+
+    const avatarHtml = pp.cat_photo
+      ? `<img class="x-pid-photo" src="${esc(mediaUrl(pp.cat_photo))}" alt="" />`
+      : `<div class="x-pid-photo">🐱</div>`
+    const tags = [
+      `${pp.cat_breed} · ${pp.cat_age}`,
+      `在吃：${pp.current_food_brand}`,
+      ...(pp.health_tags || []).slice(0, 2),
+      pp.has_hardware ? '📡 硬件原住民' : '',
+    ].filter(Boolean)
+
+    slot.innerHTML = `
+      <div class="x-passport-idcard">
+        <div class="x-pid-left">
+          ${avatarHtml}
+          <div>
+            <div class="x-pid-no">九龄真猫身价证 · ${esc(pp.passport_no)}</div>
+            <div class="x-pid-name">${esc(pp.cat_name)}</div>
+            <div class="x-pid-persona">✨ ${esc(pp.persona_title)}</div>
+            <div class="x-pid-meta">${tags.map((t) => `<span class="x-pid-chip">${esc(t)}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="x-pid-right">
+          <div class="x-pid-earn">
+            <span>预估可接商单月赚猫粮</span>
+            <strong>¥${pp.est_monthly_earn}+ /月</strong>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="x-ghost-btn" style="height:30px;font-size:12px;padding:0 12px" id="editPassportBtn">更新档案</button>
+            <button type="button" class="x-publish-btn sm" id="sharePassportBtn">炫耀身价卡</button>
+          </div>
+        </div>
+      </div>
+    `
+    document.getElementById('editPassportBtn').addEventListener('click', () => openPassportModal())
+    document.getElementById('sharePassportBtn').addEventListener('click', async () => {
+      const txt = `🐾 我家「${pp.cat_name}」刚领到九龄真猫身价证（${pp.passport_no}）！\n星探评级：${pp.persona_title}，预估月赚猫粮 ¥${pp.est_monthly_earn}+\n0粉也能带猫领试吃、报名短剧《合租的猫》小演员 👉 ${window.location.origin}${window.location.pathname}`
+      try {
+        await navigator.clipboard.writeText(txt)
+        toast('真猫身价炫耀文案已复制，快发到猫友群吧！')
+      } catch (e) {
+        window.prompt('复制分享到微信群：', txt)
+      }
+    })
+  }
+
+  function renderCampaignCards() {
+    const box = document.getElementById('campaignList')
+    box.innerHTML = state.campaigns.map((c) => {
+      const btnHtml = c.my_applied
+        ? `<button type="button" class="x-ghost-btn" style="height:34px;font-size:13px" disabled>✅ 已报名待入选</button>`
+        : `<button type="button" class="x-publish-btn sm" data-apply-camp="${esc(c.id)}">一键报名</button>`
+      return `
+        <article class="x-camp-card ${esc(c.kind)}">
+          <span class="x-camp-badge">${esc(c.badge)}</span>
+          <h4 class="x-camp-title">${esc(c.title)}</h4>
+          <p class="x-camp-desc">${esc(c.subtitle)}</p>
+          <div class="x-camp-reward">🎁 <b>福利：</b>${esc(c.reward_desc)}</div>
+          <div class="x-camp-req">📋 条件：${esc(c.requirement_desc)}</div>
+          <div class="x-camp-foot">
+            <span class="x-camp-slots">已报名 <b>${c.applied_count}</b> / ${c.total_slots} 只真猫</span>
+            ${btnHtml}
+          </div>
+        </article>
+      `
+    }).join('')
+
+    box.querySelectorAll('[data-apply-camp]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cid = btn.getAttribute('data-apply-camp')
+        handleApplyCampaign(cid)
+      })
+    })
+  }
+
+  function handleApplyCampaign(campaignId) {
+    needLogin(async () => {
+      if (!state.passport) {
+        state.pendingApplyCampaignId = campaignId
+        toast('先花 15 秒领张真猫证，马上自动为你完成报名！')
+        openPassportModal()
+        return
+      }
+      try {
+        await api(`/api/v1/plaza/campaigns/${encodeURIComponent(campaignId)}/apply`, {
+          method: 'POST',
+          body: JSON.stringify({ note: '' }),
+        })
+        toast('🎉 报名成功！入选通知将通过站内与邮箱发送')
+        loadCampaignsHall()
+      } catch (err) {
+        if (err.status === 428) {
+          state.pendingApplyCampaignId = campaignId
+          openPassportModal()
+        } else {
+          toast(err.message || '报名失败')
+        }
+      }
+    })
+  }
+
+  function openPassportModal() {
+    needLogin(() => {
+      const pp = state.passport
+      if (pp) {
+        document.getElementById('passCatName').value = pp.cat_name || ''
+        document.getElementById('passCatBreed').value = pp.cat_breed || ''
+        document.getElementById('passCatAge').value = pp.cat_age || ''
+        document.getElementById('passFoodBrand').value = pp.current_food_brand || ''
+        document.getElementById('passCity').value = pp.city || ''
+        document.getElementById('passSpend').value = pp.monthly_spend || ''
+        document.getElementById('passHasHw').checked = Boolean(pp.has_hardware)
+        state.passPhotoUrl = pp.cat_photo || ''
+        state.passHealthSet = new Set((pp.health_tags && pp.health_tags.length) ? pp.health_tags : ['全健康干饭王'])
+      }
+      syncPassPhotoPreview()
+      syncPassHealthPills()
+      document.getElementById('passportModal').classList.remove('hidden')
+    })
+  }
+
+  function syncPassPhotoPreview() {
+    const img = document.getElementById('passPhotoPreview')
+    const lbl = document.getElementById('passPhotoLabel')
+    if (state.passPhotoUrl) {
+      img.src = mediaUrl(state.passPhotoUrl)
+      img.classList.remove('hidden')
+      lbl.classList.add('hidden')
+    } else {
+      img.classList.add('hidden')
+      lbl.classList.remove('hidden')
+    }
+  }
+
+  function syncPassHealthPills() {
+    document.querySelectorAll('#passHealthPills .x-pill').forEach((b) => {
+      b.classList.toggle('active', state.passHealthSet.has(b.getAttribute('data-ht')))
+    })
+  }
+
+  // ── 7. 笔记详情（桌面左媒体右正文 + 一键复制小红书文案） ──
   function syncBottomLike() {
     const p = state.activePost
     if (!p) return
@@ -573,7 +827,6 @@
 
   function closeDetail() {
     clearInterval(state.butlerTimer)
-    // 停止正在播放的视频，防止关窗后还有声音
     document.querySelectorAll('#detailModal video').forEach((v) => {
       try { v.pause(); v.removeAttribute('src'); v.load() } catch (e) {}
     })
@@ -611,10 +864,13 @@
     })
 
     const medsHtml = p.medications
-      ? `<div class="x-note-meds">💊 方案：${esc(p.medications)}</div>`
+      ? `<div class="x-note-meds">💊 方案/口粮：${esc(p.medications)}</div>`
       : ''
 
     const metaBits = [timeAgo(p.created_at), p.city].filter(Boolean).join(' · ')
+    const isDaily = p.section === 'daily'
+    const butlerName = isDaily ? '🐾 年糕店长 & 九龄管家' : '🐱 九龄管家'
+    const butlerBadge = isDaily ? '晚风旧书店翻牌' : '置顶解读'
 
     let butlerHtml = ''
     if (p.butler_reply && p.butler_reply.headline) {
@@ -623,8 +879,8 @@
       butlerHtml = `
         <div class="x-butler-pin">
           <div class="x-butler-head">
-            <span>🐱 九龄管家</span>
-            <span class="x-pin-tag">置顶解读</span>
+            <span>${butlerName}</span>
+            <span class="x-pin-tag">${butlerBadge}</span>
           </div>
           <p class="x-butler-title">${esc(b.headline)}</p>
           ${b.indicator_explain ? `<p class="x-butler-body">${esc(b.indicator_explain)}</p>` : ''}
@@ -632,7 +888,7 @@
         </div>
       `
     } else if (p.butler_status === 'pending') {
-      butlerHtml = `<div class="x-butler-pin"><div class="x-butler-head"><span>🐱 九龄管家正在阅读笔记生成置顶回复…</span></div></div>`
+      butlerHtml = `<div class="x-butler-pin"><div class="x-butler-head"><span>${butlerName} 正在写置顶回复…</span></div></div>`
     }
 
     const commentsHtml = state.activeComments.map((c) => {
@@ -698,7 +954,24 @@
     })
   }
 
-  // ── 7. 三合一发布器（图文9宫格 / 短视频自动截帧 / 文字配图） ──
+  // ── 8. 发布器 + ✨ AIGC 帮写故事 ──
+  function setPubSection(sec) {
+    state.pubSection = sec
+    document.querySelectorAll('#pubZoneSwitch .x-zpill').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-sec') === sec)
+    })
+    const statusBox = document.getElementById('pubStatusPills')
+    if (sec === 'daily') {
+      statusBox.classList.add('hidden')
+      state.pubStatus = 'treating'
+      if (!PUB_DAILY_TAGS.some((x) => x.id === state.pubTag)) state.pubTag = '干饭日常'
+    } else {
+      statusBox.classList.remove('hidden')
+      if (!PUB_MEDICAL_TAGS.some((x) => x.id === state.pubTag)) state.pubTag = '体检/其他'
+    }
+    renderPubTagPills()
+  }
+
   function setPubMode(mode) {
     state.pubMode = mode
     document.querySelectorAll('#pubModeTabs .x-pmode').forEach((b) => {
@@ -711,7 +984,8 @@
 
   function renderPubTagPills() {
     const box = document.getElementById('pubTagPills')
-    box.innerHTML = PUB_TAGS.map((t) => `
+    const list = state.pubSection === 'daily' ? PUB_DAILY_TAGS : PUB_MEDICAL_TAGS
+    box.innerHTML = list.map((t) => `
       <button type="button" class="x-pill ${state.pubTag === t.id ? 'active' : ''}" data-pt="${esc(t.id)}">#${esc(t.label)}</button>
     `).join('')
     box.querySelectorAll('[data-pt]').forEach((b) => {
@@ -724,7 +998,8 @@
 
   function openPublish() {
     needLogin(() => {
-      renderPubTagPills()
+      const defaultSec = state.zone === 'medical' ? 'medical' : 'daily'
+      setPubSection(defaultSec)
       renderPubThumbs()
       document.getElementById('publishModal').classList.remove('hidden')
       document.body.style.overflow = 'hidden'
@@ -784,11 +1059,7 @@
       }
       const timer = setTimeout(() => finish(null), 4000)
       v.onloadeddata = () => {
-        try {
-          v.currentTime = Math.min(0.15, (v.duration || 1) * 0.1)
-        } catch (e) {
-          finish(null)
-        }
+        try { v.currentTime = Math.min(0.15, (v.duration || 1) * 0.1) } catch (e) { finish(null) }
       }
       v.onseeked = () => {
         clearTimeout(timer)
@@ -801,9 +1072,7 @@
           c.height = Math.max(1, Math.round(vh * scale))
           c.getContext('2d').drawImage(v, 0, 0, c.width, c.height)
           c.toBlob((b) => finish(b), 'image/jpeg', 0.85)
-        } catch (e) {
-          finish(null)
-        }
+        } catch (e) { finish(null) }
       }
       v.onerror = () => { clearTimeout(timer); finish(null) }
       v.src = url
@@ -845,12 +1114,13 @@
   }
 
   async function silentAnalyzeImages() {
+    if (state.pubSection !== 'medical') return
     const hintBox = document.getElementById('pubAiHint')
     if (!state.pubImages.length) {
       hintBox.classList.add('hidden')
       return
     }
-    hintBox.textContent = '✨ 九龄管家正在后台识别图片…'
+    hintBox.textContent = '✨ 九龄管家正在后台识别化验单指标…'
     hintBox.classList.remove('hidden')
     try {
       const res = await api('/api/v1/plaza/analyze-report', {
@@ -863,18 +1133,16 @@
       if (Array.isArray(res.indicators) && res.indicators.length) {
         state.autoIndicators = res.indicators
       }
-      if (res.suggested_disease_tag) {
+      if (res.suggested_disease_tag && PUB_MEDICAL_TAGS.some((t) => t.id === res.suggested_disease_tag)) {
         state.pubTag = res.suggested_disease_tag
         renderPubTagPills()
       }
       const titleInp = document.getElementById('pubTitle')
-      if (res.draft_title && !titleInp.value.trim()) {
-        titleInp.value = res.draft_title
-      }
+      if (res.draft_title && !titleInp.value.trim()) titleInp.value = res.draft_title
       if (res.privacy_notice) {
         hintBox.textContent = `🛡️ 提醒：${res.privacy_notice}（点照片下方「打码」可遮挡）`
       } else if (state.autoIndicators.length) {
-        hintBox.textContent = `✨ 已识别出 ${state.autoIndicators.length} 项化验单指标，发布后管家将自动置顶解读`
+        hintBox.textContent = `✨ 已识别出 ${state.autoIndicators.length} 项化验单指标，发布后管家自动置顶解读`
       } else {
         hintBox.classList.add('hidden')
       }
@@ -883,7 +1151,7 @@
     }
   }
 
-  // ── 8. 隐私涂抹打码 ──
+  // ── 9. 隐私涂抹打码 ──
   function openMask(idx) {
     const item = state.pubImages[idx]
     if (!item) return
@@ -912,10 +1180,7 @@
       const r = canvas.getBoundingClientRect()
       const cx = e.touches ? e.touches[0].clientX : e.clientX
       const cy = e.touches ? e.touches[0].clientY : e.clientY
-      return {
-        x: ((cx - r.left) / r.width) * canvas.width,
-        y: ((cy - r.top) / r.height) * canvas.height,
-      }
+      return { x: ((cx - r.left) / r.width) * canvas.width, y: ((cy - r.top) / r.height) * canvas.height }
     }
     function line(p) {
       ctx.save()
@@ -965,7 +1230,7 @@
     })
   }
 
-  // ── 9. 全局事件绑定 ──
+  // ── 10. 全局事件绑定 ──
   function bindEvents() {
     document.getElementById('topPublishBtn').addEventListener('click', openPublish)
     document.getElementById('emptyPublishBtn').addEventListener('click', openPublish)
@@ -973,12 +1238,8 @@
 
     window.addEventListener('resize', () => {
       const nextCols = getColCount()
-      if (nextCols !== state.colCount) {
-        renderWaterfall()
-      }
-      if (state.activePost) {
-        renderDetailMediaOnly()
-      }
+      if (nextCols !== state.colCount && state.zone !== 'campaigns') renderWaterfall()
+      if (state.activePost) renderDetailMediaOnly()
     })
 
     // 搜索
@@ -989,7 +1250,16 @@
       const v = sInp.value.trim()
       sClr.classList.toggle('hidden', !v)
       clearTimeout(st)
-      st = setTimeout(() => { state.query = v; loadFeed(true) }, 300)
+      st = setTimeout(() => {
+        state.query = v
+        if (state.zone === 'campaigns') {
+          state.zone = 'medical'
+          renderNav()
+          switchZoneView()
+        } else {
+          loadFeed(true)
+        }
+      }, 300)
     })
     sClr.addEventListener('click', () => {
       sInp.value = ''
@@ -1000,13 +1270,24 @@
 
     document.getElementById('loadMoreBtn').addEventListener('click', () => loadFeed(false))
 
-    // 详情交互
+    // 详情交互 + 复制小红书文案
     document.getElementById('detailCloseBtn').addEventListener('click', closeDetail)
     document.getElementById('detailModal').addEventListener('click', (e) => {
       if (e.target.id === 'detailModal') closeDetail()
     })
     document.getElementById('barLikeBtn').addEventListener('click', () => {
       if (state.activePost) toggleLike(state.activePost.id)
+    })
+    document.getElementById('detailCopyXhsBtn').addEventListener('click', async () => {
+      if (!state.activePost) return
+      const p = state.activePost
+      const copyTxt = `${p.title}\n\n${p.summary_story}\n\n#${p.disease_tag} #九龄猫 #真猫日常`
+      try {
+        await navigator.clipboard.writeText(copyTxt)
+        toast('已复制爆款文案，可直接打开小红书/朋友圈粘贴发布！')
+      } catch (e) {
+        window.prompt('复制文案：', copyTxt)
+      }
     })
     document.getElementById('detailShareBtn').addEventListener('click', async () => {
       if (!state.activePost) return
@@ -1033,7 +1314,6 @@
       }
     })
 
-    // 评论
     document.getElementById('commentBarForm').addEventListener('submit', (e) => {
       e.preventDefault()
       if (!state.activePost) return
@@ -1046,10 +1326,7 @@
         try {
           const res = await api(`/api/v1/plaza/posts/${encodeURIComponent(state.activePost.id)}/comments`, {
             method: 'POST',
-            body: JSON.stringify({
-              content,
-              reply_to_id: state.replyTo ? state.replyTo.id : '',
-            }),
+            body: JSON.stringify({ content, reply_to_id: state.replyTo ? state.replyTo.id : '' }),
           })
           inp.value = ''
           inp.placeholder = '说点什么…'
@@ -1065,13 +1342,61 @@
       })
     })
 
-    // 发布器模式切换：图文 / 视频 / 文字
+    // 发布器分区 & 模式 & AIGC 帮写故事
     document.getElementById('publishCloseBtn').addEventListener('click', closePublish)
+    document.querySelectorAll('#pubZoneSwitch .x-zpill').forEach((b) => {
+      b.addEventListener('click', () => setPubSection(b.getAttribute('data-sec')))
+    })
     document.querySelectorAll('#pubModeTabs .x-pmode').forEach((b) => {
       b.addEventListener('click', () => setPubMode(b.getAttribute('data-mode')))
     })
 
-    // 文字大字报配色切换
+    document.querySelectorAll('#aigcStylePills .x-astyle').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.aigcStyle = b.getAttribute('data-st')
+        document.querySelectorAll('#aigcStylePills .x-astyle').forEach((x) => x.classList.toggle('active', x === b))
+      })
+    })
+
+    document.getElementById('runAiWriteBtn').addEventListener('click', async () => {
+      const storyInp = document.getElementById('pubStory')
+      const titleInp = document.getElementById('pubTitle')
+      const coverInp = document.getElementById('pubCoverText')
+      const raw = (storyInp.value || titleInp.value || coverInp.value || '').trim()
+      const btn = document.getElementById('runAiWriteBtn')
+      btn.disabled = true
+      btn.textContent = '✨ 正在创作…'
+      try {
+        const res = await api('/api/v1/plaza/ai-write-story', {
+          method: 'POST',
+          body: JSON.stringify({
+            raw_input: raw,
+            style: state.aigcStyle,
+            section: state.pubSection,
+            cat_name: document.getElementById('pubCatInfo').value.trim(),
+          }),
+        })
+        if (res.title) titleInp.value = res.title
+        if (res.story) storyInp.value = res.story
+        if (state.pubMode === 'text' && res.title && !coverInp.value.trim()) {
+          coverInp.value = res.title
+        }
+        if (res.suggested_tag) {
+          state.pubTag = res.suggested_tag
+          renderPubTagPills()
+        }
+        if (res.extracted_signals) {
+          state.extractedSignals = res.extracted_signals
+        }
+        toast('✨ AI 已帮你写好故事，可直接发布或微调！')
+      } catch (err) {
+        toast(err.message || 'AI 帮写暂忙，请稍后再试')
+      } finally {
+        btn.disabled = false
+        btn.textContent = '✨ AI 帮我写故事'
+      }
+    })
+
     document.querySelectorAll('#posterColorDots .x-cdot').forEach((dot) => {
       dot.addEventListener('click', () => {
         const stName = dot.getAttribute('data-style')
@@ -1088,7 +1413,6 @@
       })
     })
 
-    // 9宫格图片上传
     const fInp = document.getElementById('pubFileInput')
     fInp.addEventListener('change', async () => {
       const files = Array.from(fInp.files || []).slice(0, 9 - state.pubImages.length)
@@ -1110,16 +1434,12 @@
       if (ok > 0) silentAnalyzeImages()
     })
 
-    // 短视频上传 + 自动截取首帧封面图
     const vInp = document.getElementById('pubVideoInput')
     vInp.addEventListener('change', async () => {
       const file = (vInp.files || [])[0]
       vInp.value = ''
       if (!file) return
-      if (file.size > 60 * 1024 * 1024) {
-        toast('视频请控制在 60MB 以内哦')
-        return
-      }
+      if (file.size > 60 * 1024 * 1024) { toast('视频请控制在 60MB 以内'); return }
       toast('正在上传视频并生成封面…')
       const topBtn = document.getElementById('publishSubmitTopBtn')
       topBtn.disabled = true
@@ -1136,8 +1456,7 @@
             state.pubVideoPoster = pUp.url
           } catch (e) {}
         }
-        const player = document.getElementById('pubVideoPlayer')
-        player.src = state.pubVideoPreview
+        document.getElementById('pubVideoPlayer').src = state.pubVideoPreview
         document.getElementById('videoEmptyBox').classList.add('hidden')
         document.getElementById('videoPreviewBox').classList.remove('hidden')
         toast('视频上传完成！')
@@ -1158,7 +1477,6 @@
       document.getElementById('videoEmptyBox').classList.remove('hidden')
     })
 
-    // 提交发布（支持纯图 / 纯视频 / 纯文字配图，零繁琐拦截）
     async function submitPost() {
       const title = document.getElementById('pubTitle').value.trim()
       const story = document.getElementById('pubStory').value.trim()
@@ -1173,20 +1491,22 @@
         return
       }
       if (state.pubMode === 'text' && !coverText && !title && !story) {
-        toast('请在彩色卡片上输入文字')
+        toast('请在卡片上输入文字')
         return
       }
 
       const payload = {
+        section: state.pubSection,
         media_type: state.pubMode,
         disease_tag: state.pubTag,
-        treatment_status: state.pubStatus,
-        title: title || coverText.split('\n')[0] || story.slice(0, 28) || '分享猫咪记录',
-        summary_story: story || coverText || title || '分享猫咪记录',
+        treatment_status: state.pubSection === 'daily' ? 'treating' : state.pubStatus,
+        title: title || coverText.split('\n')[0] || story.slice(0, 28) || '分享真猫记录',
+        summary_story: story || coverText || title || '分享真猫记录',
         total_cost: Number(document.getElementById('pubCost').value || 0),
         city: document.getElementById('pubCity').value.trim(),
         cat_name: document.getElementById('pubCatInfo').value.trim(),
         medications: document.getElementById('pubMeds').value.trim(),
+        structured_signals: state.extractedSignals || {},
         wait_butler: true,
       }
 
@@ -1217,13 +1537,19 @@
         document.getElementById('publishForm').reset()
         state.pubImages = []
         state.autoIndicators = []
+        state.extractedSignals = {}
         state.pubVideoUrl = ''
         state.pubVideoPoster = ''
         document.getElementById('videoPreviewBox').classList.add('hidden')
         document.getElementById('videoEmptyBox').classList.remove('hidden')
         document.getElementById('pubAiHint').classList.add('hidden')
         closePublish()
-        await loadFeed(true)
+        state.zone = state.pubSection
+        state.subKey = ''
+        state.filterTag = ''
+        state.filterStatus = ''
+        renderNav()
+        switchZoneView()
         if (res.post && res.post.id) openDetail(res.post.id)
         toast('发布成功！')
       } catch (err) {
@@ -1235,10 +1561,83 @@
     }
 
     document.getElementById('publishSubmitTopBtn').addEventListener('click', submitPost)
-    document.getElementById('publishForm').addEventListener('submit', (e) => {
-      e.preventDefault()
-      submitPost()
+    document.getElementById('publishForm').addEventListener('submit', (e) => { e.preventDefault(); submitPost() })
+
+    // ── 真猫身价证弹窗交互 ──
+    document.getElementById('passportCloseBtn').addEventListener('click', () => {
+      document.getElementById('passportModal').classList.add('hidden')
     })
+    document.querySelectorAll('#passHealthPills .x-pill').forEach((b) => {
+      b.addEventListener('click', () => {
+        const ht = b.getAttribute('data-ht')
+        if (state.passHealthSet.has(ht) && state.passHealthSet.size > 1) state.passHealthSet.delete(ht)
+        else state.passHealthSet.add(ht)
+        syncPassHealthPills()
+      })
+    })
+    const passPhotoInp = document.getElementById('passPhotoInput')
+    passPhotoInp.addEventListener('change', async () => {
+      const f = (passPhotoInp.files || [])[0]
+      passPhotoInp.value = ''
+      if (!f) return
+      toast('上传真猫头像中…')
+      try {
+        const blob = await compressImg(f, 900)
+        const up = await uploadMediaFile(blob, 'cat_avatar.jpg')
+        state.passPhotoUrl = up.url
+        syncPassPhotoPreview()
+      } catch (err) {
+        toast(err.message || '头像上传失败')
+      }
+    })
+
+    async function submitPassport() {
+      const catName = document.getElementById('passCatName').value.trim()
+      const catBreed = document.getElementById('passCatBreed').value.trim()
+      const catAge = document.getElementById('passCatAge').value.trim()
+      const foodBrand = document.getElementById('passFoodBrand').value.trim()
+      if (!catName || !catBreed || !catAge || !foodBrand) {
+        toast('请填写猫咪名字、品种、年龄及当前在吃的口粮品牌')
+        return
+      }
+      const btn = document.getElementById('passportSaveTopBtn')
+      btn.disabled = true
+      btn.textContent = '生成中…'
+      try {
+        const res = await api('/api/v1/plaza/passport', {
+          method: 'POST',
+          body: JSON.stringify({
+            cat_name: catName,
+            cat_breed: catBreed,
+            cat_age: catAge,
+            cat_photo: state.passPhotoUrl,
+            city: document.getElementById('passCity').value.trim(),
+            current_food_brand: foodBrand,
+            monthly_spend: document.getElementById('passSpend').value,
+            health_tags: Array.from(state.passHealthSet),
+            has_hardware: document.getElementById('passHasHw').checked,
+          }),
+        })
+        state.passport = res.passport
+        document.getElementById('passportModal').classList.add('hidden')
+        toast(`🎉 已生成 ${res.passport.passport_no} 真猫身价证！`)
+        if (state.pendingApplyCampaignId) {
+          const cid = state.pendingApplyCampaignId
+          state.pendingApplyCampaignId = ''
+          await handleApplyCampaign(cid)
+        } else {
+          await loadCampaignsHall()
+        }
+      } catch (err) {
+        toast(err.message || '保存失败')
+      } finally {
+        btn.disabled = false
+        btn.textContent = '生成身价卡'
+      }
+    }
+
+    document.getElementById('passportSaveTopBtn').addEventListener('click', submitPassport)
+    document.getElementById('passportForm').addEventListener('submit', (e) => { e.preventDefault(); submitPassport() })
 
     // 登录
     document.getElementById('loginCloseBtn').addEventListener('click', () => {
@@ -1261,12 +1660,12 @@
       if (d.user) wxSet('user_info', d.user)
       document.getElementById('loginModal').classList.add('hidden')
       renderAuth()
-      renderChannels()
+      renderNav()
       toast('登录成功')
       const fn = state.pendingAction
       state.pendingAction = null
       if (typeof fn === 'function') fn()
-      else loadFeed(true)
+      else switchZoneView()
     }
 
     const otpBtn = document.getElementById('sendOtpBtn')
@@ -1353,9 +1752,9 @@
 
   function boot() {
     renderAuth()
-    renderChannels()
+    renderNav()
     bindEvents()
-    loadFeed(true)
+    switchZoneView()
     if ((window.location.hash || '').startsWith('#post=')) {
       openDetail(decodeURIComponent(window.location.hash.slice(6)), false)
     }
