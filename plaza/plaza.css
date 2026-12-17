@@ -71,6 +71,58 @@ html, body {
   object-fit: cover;
 }
 
+/* 顶部全局「全部 / 猫猫 / 狗狗」胶囊切换器 */
+.x-species-switch {
+  display: inline-flex;
+  align-items: center;
+  background: #f2efeb;
+  padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.x-sp-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.x-sp-btn:hover {
+  color: var(--text);
+}
+.x-sp-btn.active {
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 780;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 720px) {
+  .x-header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 9px 12px 6px;
+    gap: 8px;
+  }
+  .x-search {
+    order: 4;
+    flex-basis: 100%;
+    max-width: 100%;
+    height: 35px;
+  }
+  .x-sp-btn {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+}
+
 .x-search {
   flex: 1;
   max-width: 440px;
@@ -1328,6 +1380,13 @@ html, body {
 }
 
 /* ── 发布器分区切换 & ✨ AIGC 帮写故事栏 ── */
+.x-pub-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .x-zone-switch {
   display: flex;
   align-items: center;
