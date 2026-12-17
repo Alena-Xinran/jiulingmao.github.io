@@ -1722,3 +1722,250 @@ html, body {
 .x-hw-check input {
   margin-top: 3px;
 }
+
+/* ── 🐾 以单只宠物为单位：宠物个人主页 + 真实照片圆形头像 + 极简福利卡片 ── */
+.x-ava-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.x-sheet-author {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.x-sheet-author:hover {
+  background: #f5f3f0;
+}
+.x-sheet-author .x-ava-img {
+  width: 28px;
+  height: 28px;
+}
+.x-sheet-author .x-pet-home-hint {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 600;
+  background: var(--primary-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.x-card-user {
+  cursor: pointer;
+  padding: 2px 4px 2px 0;
+  border-radius: 999px;
+}
+.x-card-user:hover .x-card-uname {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.x-pethome-back {
+  margin-bottom: 12px;
+}
+.x-ghost-btn.sm {
+  height: 31px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.x-pethome-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  margin-bottom: 16px;
+}
+.x-ph-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--primary-soft);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+.x-ph-info {
+  flex: 1;
+  min-width: 200px;
+}
+.x-ph-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.x-ph-name {
+  font-size: 21px;
+  font-weight: 850;
+  margin: 0;
+}
+.x-ph-breed {
+  font-size: 12.5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f4f2ef;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.x-ph-bio {
+  margin: 6px 0 8px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.x-ph-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.x-ph-meta b {
+  color: var(--text);
+  font-size: 14px;
+}
+.x-ph-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.x-pethome-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.x-ptab {
+  border: 0;
+  background: #ece9e4;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.x-ptab.active {
+  background: var(--text);
+  color: #fff;
+}
+
+/* 发布器顶部：以哪只宠物身份发动态 */
+.x-pet-picker-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.x-pet-picker-bar::-webkit-scrollbar { display: none; }
+
+.x-pet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  padding: 4px 11px 4px 5px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.x-pet-chip img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.x-pet-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.x-pet-chip.add {
+  padding: 5px 12px;
+  border-style: dashed;
+  color: var(--primary-dark);
+}
+
+/* 病友区 100% 真实空状态卡片 */
+.x-real-pledge {
+  max-width: 460px;
+  margin: 36px auto;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+.x-real-pledge h3 {
+  margin: 8px 0 6px;
+  font-size: 17px;
+}
+.x-real-pledge p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* 极简版我的宠物横幅 & 极简福利卡片 */
+.x-mypets-bar {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.x-mypets-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.x-camp-simple {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x-camp-simple h4 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.x-camp-gift {
+  font-size: 13.5px;
+  color: var(--primary-dark);
+  font-weight: 650;
+}
+
