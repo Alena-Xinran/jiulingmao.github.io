@@ -176,11 +176,11 @@
   // ── 4. 22只【以单只宠物为单位】的100%相机实拍真宠主页 + 30篇极简短标题日常连载 ──
   const SHOWCASE_PETS = [
     // 猫猫 (8只)
-    { id: 'pet_cat_niangao', species: 'cat', name: '年糕', breed: '橘白店长', age: '8岁', avatar_url: '../media/hezu-niangao.jpg', bio: '晚风旧书店在编店长 · 工资一罐主食罐', city: '上海', current_food_brand: '九龄严选主食罐', has_hardware: true },
+    { id: 'pet_cat_niangao', species: 'cat', name: '年糕', breed: '橘白店长', age: '8岁', avatar_url: './demo/real-cat-orange-1.jpg', bio: '晚风旧书店在编店长 · 工资一罐主食罐', city: '上海', current_food_brand: '九龄严选主食罐', has_hardware: true },
     { id: 'pet_cat_tiedan', species: 'cat', name: '小铁蛋', breed: '英短金渐层', age: '4个月', avatar_url: '../media/cat-tiedan-1.jpg', bio: '刚学会扒冻干桶的蓝眼小猕猴桃', city: '南京', current_food_brand: '鲜朗幼猫烘焙粮' },
     { id: 'pet_cat_tuantuan', species: 'cat', name: '团团', breed: '英短银渐层', age: '2岁', avatar_url: '../media/cat-tuantuan.jpg', bio: '从1斤小煤球长成11斤圆脸大叔', city: '成都', current_food_brand: '渴望鸡肉 + 兔肉冻干' },
-    { id: 'pet_cat_guotie', species: 'cat', name: '锅贴', breed: '橘白妹妹', age: '3岁', avatar_url: '../media/hezu-guotie.jpg', bio: '九龄智能喂食器全勤打卡冠军', city: '上海', current_food_brand: '高肉低温烘焙猫粮', has_hardware: true },
-    { id: 'pet_cat_key', species: 'cat', name: '钥匙', breed: '狸白警长', age: '1岁半', avatar_url: '../media/hezu-key.jpg', bio: '书店巡逻保安 · 擅长开门偷猫条', city: '杭州', current_food_brand: '诚实一口P40' },
+    { id: 'pet_cat_guotie', species: 'cat', name: '锅贴', breed: '蓝眼布偶妹妹', age: '3岁', avatar_url: './demo/real-cat-home-1.jpg', bio: '九龄智能喂食器全勤打卡冠军', city: '上海', current_food_brand: '高肉低温烘焙猫粮', has_hardware: true },
+    { id: 'pet_cat_key', species: 'cat', name: '钥匙', breed: '粉鼻狸白喵', age: '1岁半', avatar_url: './demo/real-cat-home-4.jpg', bio: '家里巡逻保安 · 擅长扒门偷猫条', city: '杭州', current_food_brand: '诚实一口P40' },
     { id: 'pet_cat_bsh', species: 'cat', name: '大福', breed: '加菲蓝猫', age: '4岁', avatar_url: './demo/real-cat-bsh-1.jpg', bio: '只要是圆的碗我都能把自己装进去', city: '北京', current_food_brand: '法米娜鸡肉石榴' },
     { id: 'pet_cat_siamese', species: 'cat', name: '煤老板', breed: '暹罗猫', age: '2岁半', avatar_url: './demo/real-cat-siamese-1.jpg', bio: '冬天越冷脸越黑 · 24小时粘人话痨', city: '哈尔滨', current_food_brand: '爱肯拿农场盛宴' },
     { id: 'pet_cat_fold', species: 'cat', name: '芋泥', breed: '蓝灰圆脸喵', age: '2岁', avatar_url: './demo/real-cat-tabby-1.jpg', bio: '每天蹲窗台看小鸟两小时', city: '苏州', current_food_brand: '百利高蛋白 + 绿唇贻贝' },
@@ -212,7 +212,7 @@
     ['plz_v5_d01', 'pet_cat_tiedan', '搞笑翻车', ['../media/cat-tiedan-1.jpg', '../media/cat-tiedan-2.jpg'], '偷吃冻干被当场抓包', '刚拆封的鸡肉冻干忘了扣紧盖子，转头就听见咔嚓响！走过去一抓现行，小铁蛋立刻歪着脑袋瞪大蓝眼睛装无辜，嘴角还粘着冻干渣渣。', 186, 1],
     ['plz_v5_d02', 'pet_dog_corgi', '遛弯拆家', ['./demo/real-dog-corgi-1.jpg', './demo/real-dog-corgi-2.jpg'], '小短腿趴地板等开饭', '每天六点准时把下巴搁在地板上盯紧厨房，耳朵竖成雷达！自从铺了防滑垫控制体重，现在跑起来又快又稳。', 162, 2],
     ['plz_v5_d03', 'pet_exo_lop', '干饭日常', ['./demo/real-exo-rabbit-2.jpg', './demo/real-exo-rabbit-1.jpg'], '垂耳兔草坪炫草日常', '周末带栗子在院子小草坪放风半小时，腮帮子像装了小马达一样咔嚓咔嚓停不下来，圆滚滚一颗毛绒球！', 148, 3],
-    ['plz_v5_d04', 'pet_cat_niangao', '书店小剧场', ['../media/hezu-niangao.jpg', '../media/hezu-key.jpg'], '旧书店店长今日值班', '十点开门六点下班，工资一罐主食罐，少一克我都不干。点我头像进「年糕」主页，看它的全部连载故事！', 215, 4],
+    ['plz_v5_d04', 'pet_cat_niangao', '书店小剧场', ['./demo/real-cat-orange-1.jpg', './demo/real-cat-home-2.jpg'], '橘白店长午后偷喝水', '趁没人注意伸出小毛爪试探杯子里的水，点我头像进「年糕」主页看全部日常！', 215, 4],
     ['plz_v5_d05', 'pet_dog_shiba', '遛弯拆家', ['./demo/real-dog-shiba-1.jpg'], '草坪撒欢死活不回家', '只要本汪四条腿钉在地上不动，两脚兽就休想拖我回家洗脚！回家用免洗慕斯擦完爪子炫了一大碗烘焙粮。', 154, 5],
     ['plz_v5_d06', 'pet_exo_hamster', '干饭日常', ['./demo/real-exo-hamster-2.jpg', './demo/real-exo-hamster-1.jpg'], '掌心小糯米团啃瓜子', '一躺到手心里就缩成软乎乎一小团专心剥粮，两只小粉爪捧着吃的样子心都要化了！', 173, 6],
     ['plz_v5_d07', 'pet_cat_tuantuan', '成长对比', ['../media/cat-tuantuan-kitten.jpg', '../media/cat-tuantuan.jpg'], '从小煤球养成11斤圆脸', '翻出两年前团团刚到家一斤多的照片，再看看现在脖子都胖没了的圆脸大叔，高肉主食罐真没白喂！', 198, 7],
@@ -221,7 +221,7 @@
     ['plz_v5_d10', 'pet_cat_bsh', '搞笑翻车', ['./demo/real-cat-bsh-1.jpg'], '猫咪果然都是液体做的', '好端端一个陶瓷花碗，大福硬是把自己严丝合缝盘了进去，还眯着眼打起了小呼噜。', 176, 10],
     ['plz_v5_d11', 'pet_dog_samoyed', '遛弯拆家', ['./demo/real-dog-samoyed-1.jpg'], '小萨摩守着一筐玩具笑', '把家里所有咬胶和绳结玩具全叼到自己围栏边摆阵，仰着小脸冲你笑谁顶得住啊！', 184, 11],
     ['plz_v5_d12', 'pet_exo_chinchilla', '洗护变美', ['./demo/real-exo-chinchilla-1.jpg'], '龙猫洗完火山灰毛蓬蓬', '刚在浴沙盆里翻滚了五分钟，出来蹲在纸盒上像一团行走的灰色棉花糖，摸起来滑溜溜。', 142, 12],
-    ['plz_v5_d13', 'pet_cat_guotie', '真粮实测', ['../media/hezu-guotie.jpg'], '锅贴本周干饭58g全勤', '喂食器自动记录本周日均干饭58g，换低温烘焙粮第12天便便全满分，玻璃胃彻底稳了！', 128, 13],
+    ['plz_v5_d13', 'pet_cat_guotie', '真粮实测', ['./demo/real-cat-home-1.jpg'], '锅贴本周干饭58g全勤', '喂食器自动记录本周日均干饭58g，换低温烘焙粮第12天便便全满分，玻璃胃彻底稳了！', 128, 13],
     ['plz_v5_d14', 'pet_dog_husky', '遛弯拆家', ['./demo/real-dog-husky-1.jpg'], '安静三秒纯血帅哥哈', '带二筒去公园草地放风，只要不开口嚎叫，这侧颜气质谁见了不夸一句大帅汪！', 136, 14],
     ['plz_v5_d15', 'pet_exo_guinea', '干饭日常', ['./demo/real-exo-guineapig-1.jpg'], '听见开冰箱狂叫的猪猪', '头顶一撮小白毛的猪猪侠，每次只要厨房塑料袋一响就开始高分贝催菜，果树草炫得飞快。', 131, 15],
     ['plz_v5_d16', 'pet_cat_siamese', '干饭日常', ['./demo/real-cat-siamese-1.jpg', './demo/real-cat-ragdoll-1.jpg'], '冬天越冷脸越黑的暹罗', '暖气还没烧热那几天脸黑得只剩两颗蓝宝石眼睛，天天揣着小黑手跟在脚后头喵喵聊天。', 164, 16],
@@ -230,7 +230,7 @@
     ['plz_v5_d19', 'pet_cat_fold', '干饭日常', ['./demo/real-cat-tabby-1.jpg', './demo/real-cat-kitten-1.jpg'], '琥珀大眼睛盯紧猫条', '只要手往零食抽屉一伸，芋泥一秒瞬移到跟前瞪圆琥珀色大眼睛，连胡须都在用力！', 151, 19],
     ['plz_v5_d20', 'pet_dog_frenchie', '搞笑翻车', ['./demo/real-dog-frenchie-1.jpg', './demo/real-dog-beagle-1.jpg'], '奶油法斗歪头杀求零食', '散步路过宠物零食店直接立定走不动道，仰头45度角深情凝视，不买根风干鸭脖根本走不了。', 129, 20],
     ['plz_v5_d21', 'pet_exo_hedgehog', '遛弯拆家', ['./demo/real-exo-hedgehog-1.jpg', './demo/real-exo-turtle-1.jpg'], '草丛探险的小刺猬', '傍晚温度刚好带出来闻闻青草味，小黑鼻子一抽一抽到处嗅，熟了之后刺顺得软软的不扎手。', 134, 21],
-    ['plz_v5_d22', 'pet_cat_key', '书店小剧场', ['../media/hezu-key.jpg', './demo/real-cat-white-1.jpg'], '书店保安巡逻抓飞虫', '钥匙今天在书架顶上蹲守了半下午，成功替年糕店长拦住一只苍蝇，奖励冻干三颗！', 145, 22],
+    ['plz_v5_d22', 'pet_cat_key', '书店小剧场', ['./demo/real-cat-home-4.jpg', './demo/real-cat-white-1.jpg'], '粉鼻小保安躲被窝盯人', '钥匙今天在沙发毯子里蹲守了半下午，绿宝石大眼睛一眨不眨盯着猫条！', 145, 22],
     ['plz_v5_d23', 'pet_cat_tiedan', '干饭日常', ['../media/cat-tiedan-2.jpg'], '干完羊奶泡粮原地犯困', '炫完一小碗温水复水冻干，眼皮开始打架，揣着小爪子睡成一颗小猕猴桃。', 119, 24],
     ['plz_v5_d24', 'pet_dog_corgi', '真粮实测', ['./demo/real-dog-corgi-2.jpg'], '换烘焙粮两周便便超好', '颗粒干爽不油下巴，豆包每次十秒炫空狗碗，体重稳在12.5kg膝盖零负担！', 112, 26],
     ['plz_v5_d25', 'pet_dog_golden', '洗护变美', ['./demo/real-dog-golden-1.jpg', './demo/real-dog-collie-1.jpg'], '洗完草本澡五天没狗味', '梅雨天给大黄洗了植物氨基酸香波，吹干后金毛闪闪发亮，跟边牧好朋友约会超神气！', 126, 28],
@@ -336,7 +336,7 @@
       91, 11,
     ],
     [
-      'plz_v6_m04', 'pet_cat_key', '口炎', 'recovered', ['../media/hezu-key.jpg'],
+      'plz_v6_m04', 'pet_cat_key', '口炎', 'recovered', ['./demo/real-cat-home-4.jpg'],
       '顽固口炎拔牙告别激素针',
       '杯状阳性口炎流口水吃饭惨叫，之前打长效激素针反复发作。换了带牙科X光的医院做完臼齿全拔清残根，术后30天大口炫罐头！',
       3900, 30, '吸入麻醉臼齿拔除 + 牙科X光清残根 + 术后美洛昔康止痛',
@@ -560,7 +560,10 @@
 
   function mediaUrl(u) {
     if (!u) return ''
-    // 把指向 www.jiulingmao.com/plaza/demo/ 或 /media/ 的链接转为本地相对路径，保证无论本地还是线上都秒开
+    // 彻底拦截并替换任何旧库里遗留的 hezu-* 短剧 AI 宣传剧照为 100% 真实相机实拍图！
+    if (u.includes('hezu-key.jpg')) return './demo/real-cat-home-4.jpg'
+    if (u.includes('hezu-niangao.jpg')) return './demo/real-cat-orange-1.jpg'
+    if (u.includes('hezu-guotie.jpg')) return './demo/real-cat-home-1.jpg'
     if (u.startsWith('https://www.jiulingmao.com/plaza/demo/')) {
       return './demo/' + u.slice('https://www.jiulingmao.com/plaza/demo/'.length)
     }
