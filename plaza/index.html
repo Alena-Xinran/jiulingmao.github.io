@@ -3,92 +3,115 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>九龄广场｜每只毛孩子自己的主页 · 晒娃故事 · 真实病友互助</title>
-  <meta name="description" content="以每只宠物为单位的小红书：点开任意猫猫、狗狗、异宠头像看它的成长与健康时间线，100%真宠实拍与真实化验单互助。" />
+  <meta name="theme-color" content="#faf8ed" />
+  <title>九龄广场 ｜ 每只毛孩子的故事画册与病历年表</title>
+  <meta name="description" content="以单只宠物为单位的生命画册：沿着时间翻看猫猫、狗狗、异宠的真实日常与化验单康复年表。" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=10" />
+  <link rel="stylesheet" href="./plaza.css?v=11" />
 </head>
 <body>
-  <!-- 顶部极简导航 + 四物种切换（全部 / 猫猫 / 狗狗 / 异宠） -->
-  <header class="x-header">
-    <div class="x-header-inner">
-      <a class="x-brand" href="#top" id="brandHome">
-        <img src="../logo.png" alt="九龄" />
-        <span>九龄广场</span>
-      </a>
+  <!-- SVG 共享纯想风鼓肚老电视弧形画框剪裁定义 -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <clipPath id="tv-curve-clip" clipPathUnits="objectBoundingBox">
+        <path d="M.5 .003 C.945 .003 .997 .003 .997 .24 L.997 .76 C.997 .997 .945 .997 .5 .997 C.055 .997 .003 .997 .003 .76 L.003 .24 C.003 .003 .055 .003 .5 .003Z"></path>
+      </clipPath>
+    </defs>
+  </svg>
 
-      <div class="x-species-switch" id="globalSpeciesBar" role="tablist" aria-label="物种筛选">
-        <button type="button" class="x-sp-btn active" data-sp="all">🐾 全部</button>
-        <button type="button" class="x-sp-btn" data-sp="cat">🐱 猫猫</button>
-        <button type="button" class="x-sp-btn" data-sp="dog">🐶 狗狗</button>
-        <button type="button" class="x-sp-btn" data-sp="exotic">🐰 异宠</button>
+  <!-- 悬浮于手绘水彩小镇之上的暖宣纸画册 (.x-paper-shell) -->
+  <div class="x-paper-shell">
+    <!-- 顶部极简纸面书眉导航 (.x-masthead) -->
+    <header class="x-header">
+      <div class="x-header-inner">
+        <a class="x-brand" href="#top" id="brandHome">
+          <img src="../logo.png" alt="九龄" />
+          <span>九龄广场</span>
+        </a>
+
+        <!-- 一级主导航（纯想风书眉文字：晒娃画册 / 病友年表 / 免费领粮） -->
+        <nav class="x-channels" id="zoneBar" aria-label="主分区"></nav>
+
+        <!-- 四物种胶囊：全部 / 猫猫 / 狗狗 / 异宠 -->
+        <div class="x-species-switch" id="globalSpeciesBar" role="tablist" aria-label="物种筛选">
+          <button type="button" class="x-sp-btn active" data-sp="all">全部</button>
+          <button type="button" class="x-sp-btn" data-sp="cat">猫猫</button>
+          <button type="button" class="x-sp-btn" data-sp="dog">狗狗</button>
+          <button type="button" class="x-sp-btn" data-sp="exotic">异宠</button>
+        </div>
+
+        <div class="x-search" id="searchBoxWrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="搜宠物名、品种、症状…" />
+          <button type="button" id="searchClearBtn" class="x-clear hidden" aria-label="清除">×</button>
+        </div>
+
+        <div class="x-actions">
+          <button type="button" class="x-publish-btn" id="topPublishBtn">+ 记一笔</button>
+          <div id="authArea"></div>
+        </div>
       </div>
 
-      <div class="x-search" id="searchBoxWrap">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
-        <input type="search" id="searchInput" placeholder="搜宠物名、品种、症状…" />
-        <button type="button" id="searchClearBtn" class="x-clear hidden" aria-label="清除">×</button>
+      <!-- 二级子话题列表 -->
+      <div class="x-subtags-wrap" id="subtagWrap">
+        <nav class="x-subtags" id="subtagBar" aria-label="话题子列表"></nav>
       </div>
+    </header>
 
-      <div class="x-actions">
-        <button type="button" class="x-publish-btn" id="topPublishBtn">+ 发动态</button>
-        <div id="authArea"></div>
-      </div>
-    </div>
+    <main class="x-main" id="top">
+      <!-- 视图 A：广场主展厅（顶部可一键点进任意毛孩子画册 + 温润纸本瀑布流） -->
+      <section id="feedView">
+        <!-- 广场入驻毛孩子快捷画廊条（点击任一圆形实拍头像立刻打开它的纯想风生命画册！） -->
+        <div class="x-resident-strip" id="residentPetsStrip"></div>
 
-    <!-- 一级主分区：📸 晒娃故事 | 🏥 病友互助 | 🎁 免费领粮 -->
-    <nav class="x-channels" id="zoneBar" aria-label="主分区"></nav>
+        <div id="feedLoading" class="x-state">
+          <div class="x-spinner"></div>
+        </div>
 
-    <!-- 二级子话题列表 -->
-    <div class="x-subtags-wrap" id="subtagWrap">
-      <nav class="x-subtags" id="subtagBar" aria-label="话题子列表"></nav>
-    </div>
-  </header>
+        <div id="feedEmpty" class="x-state hidden"></div>
 
-  <main class="x-main" id="top">
-    <!-- 视图 A：瀑布流 -->
-    <section id="feedView">
-      <div id="feedLoading" class="x-state">
-        <div class="x-spinner"></div>
-      </div>
+        <div id="feedGrid" class="x-waterfall"></div>
 
-      <div id="feedEmpty" class="x-state hidden"></div>
+        <div class="x-more-wrap">
+          <button type="button" id="loadMoreBtn" class="x-ghost-btn hidden">翻看更多</button>
+        </div>
+      </section>
 
-      <div id="feedGrid" class="x-waterfall"></div>
+      <!-- 视图 B：🐾 单只宠物的「纯想风 · 生命画册与健康年表」独立主页！ -->
+      <section id="petHomeView" class="hidden">
+        <div class="x-pethome-back">
+          <button type="button" class="x-ghost-btn sm" id="petHomeBackBtn">← 回到广场总览</button>
+        </div>
 
-      <div class="x-more-wrap">
-        <button type="button" id="loadMoreBtn" class="x-ghost-btn hidden">加载更多</button>
-      </div>
-    </section>
+        <!-- 1:1 致敬 chunxiang.ai 的顶部宠物名片 + 左鼓肚老电视弧形画册/时间刻度尺/生命折线图 + 右侧目录与成就勋章 -->
+        <div id="petHomeHeader"></div>
 
-    <!-- 视图 B：🐾 单只宠物的独立主页（小红书以人为单位，九龄广场以单只宠物为单位！） -->
-    <section id="petHomeView" class="hidden">
-      <div class="x-pethome-back">
-        <button type="button" class="x-ghost-btn sm" id="petHomeBackBtn">← 返回广场</button>
-      </div>
-      <div id="petHomeHeader"></div>
-      <div class="x-pethome-tabs" id="petHomeTabs">
-        <button type="button" class="x-ptab active" data-ptab="all">全部动态</button>
-        <button type="button" class="x-ptab" data-ptab="daily">晒娃日常</button>
-        <button type="button" class="x-ptab" data-ptab="medical">真实病历</button>
-      </div>
-      <div id="petHomeEmpty" class="x-state hidden"></div>
-      <div id="petHomeGrid" class="x-waterfall"></div>
-    </section>
+        <div class="x-pethome-section-head">
+          <div class="x-pethome-tabs" id="petHomeTabs">
+            <button type="button" class="x-ptab active" data-ptab="all">全部手记</button>
+            <button type="button" class="x-ptab" data-ptab="daily">晒娃日常</button>
+            <button type="button" class="x-ptab" data-ptab="medical">病历年表</button>
+          </div>
+        </div>
 
-    <!-- 视图 C：🎁 极简免费领粮 & 短剧上镜（砍掉一切废话框！） -->
-    <section id="campaignsView" class="hidden">
-      <div id="myPetsBannerSlot"></div>
-      <div id="campaignList" class="x-camp-grid"></div>
-    </section>
-  </main>
+        <div id="petHomeEmpty" class="x-state hidden"></div>
+        <div id="petHomeGrid" class="x-waterfall"></div>
+      </section>
+
+      <!-- 视图 C：🎁 极简免费领粮 & 短剧选角 -->
+      <section id="campaignsView" class="hidden">
+        <div id="myPetsBannerSlot"></div>
+        <div id="campaignList" class="x-camp-grid"></div>
+      </section>
+    </main>
+  </div>
 
   <!-- 手机底部发帖悬浮钮 -->
-  <button type="button" class="x-fab" id="mobileFabBtn" aria-label="发动态">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  <button type="button" class="x-fab" id="mobileFabBtn" aria-label="记一笔">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
-  <!-- 笔记详情（顶部头像点击直接进该动物主页！） -->
+  <!-- 笔记详情（暖宣纸书页左图右文） -->
   <div id="detailModal" class="x-overlay hidden" role="dialog" aria-modal="true">
     <div class="x-note-modal">
       <div class="x-note-media-stage" id="detailMediaStage"></div>
@@ -96,9 +119,9 @@
       <div class="x-note-right">
         <div class="x-sheet-top">
           <button type="button" class="x-icon-btn" id="detailCloseBtn" aria-label="返回">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <div class="x-sheet-author" id="detailAuthorTop" title="点击进入TA的宠物主页"></div>
+          <div class="x-sheet-author" id="detailAuthorTop" title="点击打开TA的生命画册"></div>
           <div class="x-sheet-top-right">
             <button type="button" class="x-text-btn" id="detailShareBtn">分享</button>
             <button type="button" class="x-text-btn danger hidden" id="detailDeleteBtn">删除</button>
@@ -108,7 +131,7 @@
         <div class="x-detail-scroll" id="detailBody"></div>
 
         <form id="commentBarForm" class="x-comment-bar">
-          <input type="text" id="commentBarInput" maxlength="800" placeholder="说点什么…" />
+          <input type="text" id="commentBarInput" maxlength="800" placeholder="写下你的留言或同病经验…" />
           <button type="button" class="x-bar-action" id="barLikeBtn">
             <span id="barLikeIcon">♡</span>
             <span id="barLikeCount">0</span>
@@ -119,7 +142,7 @@
     </div>
   </div>
 
-  <!-- 发动态弹窗（先选是哪只宠物在发，可随时+新建宠物） -->
+  <!-- 发动态弹窗 -->
   <div id="publishModal" class="x-overlay hidden" role="dialog" aria-modal="true">
     <div class="x-pub-sheet">
       <div class="x-sheet-top">
@@ -127,16 +150,14 @@
         <div class="x-pub-modes" id="pubModeTabs">
           <button type="button" class="x-pmode active" data-mode="image">🖼️ 图文</button>
           <button type="button" class="x-pmode" data-mode="video">🎬 视频</button>
-          <button type="button" class="x-pmode" data-mode="text">✍️ 文字</button>
+          <button type="button" class="x-pmode" data-mode="text">✍️ 纸签</button>
         </div>
         <button type="button" class="x-publish-btn sm" id="publishSubmitTopBtn">发布</button>
       </div>
 
       <form id="publishForm" class="x-pub-body">
-        <!-- 以宠物为单位：选家里哪只毛孩子发动态 -->
         <div class="x-pet-picker-bar" id="pubPetPickerBar"></div>
 
-        <!-- 物种 + 分区 -->
         <div class="x-pub-meta-row">
           <div class="x-zone-switch" id="pubSpeciesSwitch">
             <button type="button" class="x-zpill active" data-psp="cat">🐱 猫猫</button>
@@ -145,11 +166,10 @@
           </div>
           <div class="x-zone-switch" id="pubZoneSwitch">
             <button type="button" class="x-zpill active" data-sec="daily">📸 晒娃</button>
-            <button type="button" class="x-zpill" data-sec="medical">🏥 真实病友</button>
+            <button type="button" class="x-zpill" data-sec="medical">🏥 真实病历</button>
           </div>
         </div>
 
-        <!-- 图文 -->
         <div id="pubPaneImage" class="x-pub-pane">
           <div class="x-uploader-row" id="pubImageList">
             <label class="x-add-photo" id="pubUploadTrigger">
@@ -161,7 +181,6 @@
           <div id="pubAiHint" class="x-ai-hint hidden"></div>
         </div>
 
-        <!-- 视频 -->
         <div id="pubPaneVideo" class="x-pub-pane hidden">
           <div id="videoEmptyBox">
             <label class="x-video-drop">
@@ -177,28 +196,27 @@
           </div>
         </div>
 
-        <!-- 文字卡 -->
         <div id="pubPaneText" class="x-pub-pane hidden">
-          <div class="x-poster-stage mint" id="posterPreview">
-            <textarea id="pubCoverText" maxlength="60" rows="3" placeholder="输入简短大字…"></textarea>
+          <div class="x-poster-stage cream" id="posterPreview">
+            <textarea id="pubCoverText" maxlength="60" rows="3" placeholder="在纸签上写一句话…"></textarea>
           </div>
           <div class="x-color-dots" id="posterColorDots">
-            <button type="button" class="x-cdot mint active" data-style="mint"></button>
-            <button type="button" class="x-cdot peach" data-style="peach"></button>
-            <button type="button" class="x-cdot cream" data-style="cream"></button>
+            <button type="button" class="x-cdot cream active" data-style="cream"></button>
             <button type="button" class="x-cdot oat" data-style="oat"></button>
+            <button type="button" class="x-cdot mint" data-style="mint"></button>
+            <button type="button" class="x-cdot peach" data-style="peach"></button>
             <button type="button" class="x-cdot sky" data-style="sky"></button>
             <button type="button" class="x-cdot berry" data-style="berry"></button>
           </div>
         </div>
 
-        <input type="text" id="pubTitle" class="x-clean-title" maxlength="28" placeholder="简短标题（6-14字最吸睛）" />
-        <textarea id="pubStory" class="x-clean-story" rows="3" maxlength="3000" placeholder="写两句真实日常或就诊经过…"></textarea>
+        <input type="text" id="pubTitle" class="x-clean-title" maxlength="28" placeholder="简短标题（6-14字）" />
+        <textarea id="pubStory" class="x-clean-story" rows="3" maxlength="3000" placeholder="记录此刻的故事或就诊经过…"></textarea>
 
         <div class="x-aigc-bar">
           <div class="x-aigc-styles" id="aigcStylePills">
             <button type="button" class="x-astyle active" data-st="cat_diary" id="firstPersonStyleBtn">🐱 宠物口吻</button>
-            <button type="button" class="x-astyle" data-st="hezu_drama">📖 书店剧场</button>
+            <button type="button" class="x-astyle" data-st="hezu_drama">📖 晚风散文</button>
             <button type="button" class="x-astyle" data-st="medical_clear">📋 清晰病历</button>
           </div>
           <button type="button" class="x-aigc-btn" id="runAiWriteBtn">✨ AI 润色</button>
@@ -216,7 +234,7 @@
         <details class="x-more-details" id="pubExtraDetails">
           <summary>补充宠物名 / 花费 / 方案（选填）</summary>
           <div class="x-opt-grid">
-            <input type="text" id="pubCatInfo" maxlength="20" placeholder="宠物名字（自动建主页）" />
+            <input type="text" id="pubCatInfo" maxlength="20" placeholder="宠物名字（自动建画册）" />
             <input type="text" id="pubBreedInfo" maxlength="20" placeholder="品种（如英短/柯基/垂耳兔）" />
             <input type="number" id="pubCost" min="0" placeholder="花费金额 (元)" />
             <input type="text" id="pubMeds" maxlength="300" placeholder="在吃口粮或用药方案" />
@@ -226,12 +244,12 @@
     </div>
   </div>
 
-  <!-- 🐾 10秒创建/编辑《宠物专属主页》极简弹窗 -->
+  <!-- 🐾 创建/编辑《宠物生命画册》弹窗 -->
   <div id="passportModal" class="x-overlay hidden" role="dialog" aria-modal="true">
     <div class="x-pub-sheet" style="max-width:430px">
       <div class="x-sheet-top">
         <button type="button" class="x-text-btn" id="passportCloseBtn">取消</button>
-        <strong id="petModalTitle">🐾 创建宠物主页</strong>
+        <strong id="petModalTitle">🐾 创建宠物画册</strong>
         <button type="button" class="x-publish-btn sm" id="passportSaveTopBtn">保存</button>
       </div>
       <form id="passportForm" class="x-pub-body">
@@ -256,8 +274,8 @@
           </div>
         </div>
 
-        <input type="text" class="x-std-inp" id="passBio" maxlength="60" placeholder="一句话签名（如：每天炫两大把提摩西草）" />
-        <input type="text" class="x-std-inp" id="passFoodBrand" maxlength="50" placeholder="正在吃的主粮/牧草品牌（方便匹配免费试吃）" />
+        <input type="text" class="x-std-inp" id="passBio" maxlength="60" placeholder="一句话题词（如：底盘超低小电臀 · 最爱防滑草坪）" />
+        <input type="text" class="x-std-inp" id="passFoodBrand" maxlength="50" placeholder="正在吃的主粮/牧草品牌" />
       </form>
     </div>
   </div>
@@ -289,7 +307,7 @@
       </div>
       <div class="x-login-tabs" id="loginTabs">
         <button type="button" class="active" data-mode="otp">邮箱免密</button>
-        <button type="button" data-mode="pwd">密码登录</button>
+        <button type="button" class="mode-pwd" data-mode="pwd">密码登录</button>
       </div>
 
       <form id="loginOtpForm" class="x-login-form">
@@ -298,13 +316,13 @@
           <input type="text" id="otpCode" inputmode="numeric" maxlength="6" required placeholder="6位验证码" />
           <button type="button" id="sendOtpBtn">发验证码</button>
         </div>
-        <button type="submit" class="x-publish-btn block" id="otpSubmitBtn">登录</button>
+        <button type="submit" class="x-publish-btn block" id="otpSubmitBtn">进入画册</button>
       </form>
 
       <form id="loginPwdForm" class="x-login-form hidden">
         <input type="text" id="pwdAccount" required placeholder="手机号或邮箱" />
         <input type="password" id="pwdPass" required placeholder="登录密码" />
-        <button type="submit" class="x-publish-btn block">登录</button>
+        <button type="submit" class="x-publish-btn block">进入画册</button>
       </form>
     </div>
   </div>
@@ -315,6 +333,6 @@
 
   <div id="toast" class="x-toast hidden"></div>
 
-  <script src="./plaza.js?v=10"></script>
+  <script src="./plaza.js?v=11"></script>
 </body>
 </html>

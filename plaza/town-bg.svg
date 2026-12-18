@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3ead4"/>
+      <stop offset="55%" stop-color="#e7dec4"/>
+      <stop offset="100%" stop-color="#d7e0c5"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ba3c4"/>
+      <stop offset="50%" stop-color="#6993b7"/>
+      <stop offset="100%" stop-color="#87aecb"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#sky)"/>
+
+  <!-- Distant Watercolor Hills -->
+  <g filter="url(#wc)" opacity="0.88">
+    <path d="M-40 240 Q180 95 410 195 T860 175 T1280 200 L1480 150 L1480 420 L-40 420 Z" fill="#9fb298"/>
+    <path d="M-40 295 Q250 185 520 265 T1040 235 T1480 275 L1480 500 L-40 500 Z" fill="#829c79"/>
+    <!-- Warm Golden Sun -->
+    <circle cx="430" cy="96" r="54" fill="#eab354" opacity="0.85"/>
+  </g>
+
+  <!-- Winding Canal / Lake around the margins -->
+  <g filter="url(#wc)">
+    <path d="M-30 520 C260 470 480 630 780 600 C1080 570 1240 450 1480 490 L1480 920 L-30 920 Z" fill="#bdd0a0"/>
+    <path d="M-30 680 C240 610 540 770 860 735 C1120 705 1300 625 1480 660 L1480 920 L-30 920 Z" fill="url(#river)" opacity="0.9"/>
+    <path d="M-20 0 L240 0 C190 180 130 330 -20 430 Z" fill="#b8cca0" opacity="0.78"/>
+    <path d="M1220 0 L1460 0 L1460 410 C1340 310 1280 170 1220 0 Z" fill="#c3d3a8" opacity="0.8"/>
+  </g>
+
+  <!-- Left Margin Storybook Houses & Trees -->
+  <g filter="url(#wc)" stroke="#534636" stroke-width="1.4" stroke-linejoin="round">
+    <!-- Cream cottage top-left -->
+    <rect x="16" y="74" width="76" height="92" fill="#f5ebd4"/>
+    <polygon points="10,74 54,34 98,74" fill="#c96444"/>
+    <rect x="32" y="96" width="16" height="22" fill="#7a9ab8"/>
+    <rect x="60" y="96" width="16" height="22" fill="#7a9ab8"/>
+
+    <!-- Mustard tall townhouse mid-left -->
+    <rect x="-8" y="340" width="82" height="175" fill="#e9c87b"/>
+    <polygon points="-14,340 33,294 80,340" fill="#b85338"/>
+    <rect x="14" y="366" width="16" height="24" fill="#637d96"/>
+    <rect x="44" y="366" width="16" height="24" fill="#637d96"/>
+    <rect x="14" y="410" width="16" height="24" fill="#637d96"/>
+    <rect x="44" y="410" width="16" height="24" fill="#637d96"/>
+
+    <!-- Terracotta house bottom-left -->
+    <rect x="10" y="590" width="96" height="160" fill="#ebd9bc"/>
+    <polygon points="4,590 58,542 112,590" fill="#c55a3f"/>
+    <rect x="28" y="616" width="18" height="26" fill="#6c8ca8"/>
+    <rect x="66" y="616" width="18" height="26" fill="#6c8ca8"/>
+    <rect x="28" y="662" width="18" height="26" fill="#6c8ca8"/>
+    <rect x="66" y="662" width="18" height="26" fill="#6c8ca8"/>
+
+    <!-- Right Margin Storybook Houses -->
+    <rect x="1352" y="108" width="94" height="135" fill="#f2e3c6"/>
+    <polygon points="1344,108 1399,60 1454,108" fill="#c85f43"/>
+    <rect x="1370" y="132" width="18" height="24" fill="#7494b0"/>
+    <rect x="1404" y="132" width="18" height="24" fill="#7494b0"/>
+
+    <rect x="1364" y="370" width="88" height="185" fill="#df9b6d"/>
+    <polygon points="1356,370 1408,324 1460,370" fill="#9c422c"/>
+    <rect x="1382" y="398" width="16" height="24" fill="#fdf6e4"/>
+    <rect x="1412" y="398" width="16" height="24" fill="#fdf6e4"/>
+    <rect x="1382" y="442" width="16" height="24" fill="#fdf6e4"/>
+    <rect x="1412" y="442" width="16" height="24" fill="#fdf6e4"/>
+
+    <rect x="1340" y="610" width="110" height="190" fill="#edd6a6"/>
+    <polygon points="1332,610 1395,556 1458,610" fill="#be553b"/>
+    <rect x="1360" y="640" width="18" height="26" fill="#64839e"/>
+    <rect x="1396" y="640" width="18" height="26" fill="#64839e"/>
+    <rect x="1360" y="688" width="18" height="26" fill="#64839e"/>
+    <rect x="1396" y="688" width="18" height="26" fill="#64839e"/>
+  </g>
+
+  <!-- Soft Watercolor Trees & Sailboats on margins -->
+  <g filter="url(#wc)">
+    <circle cx="88" cy="238" r="38" fill="#5e8756" opacity="0.9"/>
+    <circle cx="64" cy="260" r="28" fill="#769e68" opacity="0.9"/>
+    <circle cx="1354" cy="285" r="36" fill="#5b8453" opacity="0.9"/>
+    <circle cx="1380" cy="306" r="26" fill="#78a16a" opacity="0.9"/>
+    <circle cx="126" cy="792" r="44" fill="#567f4f" opacity="0.9"/>
+    <circle cx="1316" cy="816" r="46" fill="#567f4f" opacity="0.9"/>
+
+    <!-- Little red sailboat at bottom canal -->
+    <polygon points="620,852 674,852 662,866 632,866" fill="#6d452b"/>
+    <polygon points="648,798 648,848 672,846" fill="#d86441"/>
+    <polygon points="644,808 644,848 626,846" fill="#f7efe0"/>
+  </g>
+</svg>

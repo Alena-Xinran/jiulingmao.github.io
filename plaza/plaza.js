@@ -42,9 +42,9 @@
 
   // ── 3. 四物种（全部 / 猫猫 / 狗狗 / 异宠）与极简分区词库 ──
   const ZONES = [
-    { id: 'daily', label: '📸 晒娃故事' },
-    { id: 'medical', label: '🏥 病友互助' },
-    { id: 'campaigns', label: '🎁 免费领粮' },
+    { id: 'daily', label: '晒娃画册' },
+    { id: 'medical', label: '病友年表' },
+    { id: 'campaigns', label: '免费领粮' },
   ]
 
   const CAT_MEDICAL_SUBTAGS = [
@@ -499,6 +499,7 @@
     activePet: null,
     activePetPosts: [],
     petHomeTab: 'all', // 'all' | 'daily' | 'medical'
+    petStageIdx: 0,
     myPets: [],
     editingPetId: '',
     selectedPubPetId: '',
@@ -838,6 +839,38 @@
     })
   }
 
+  function renderResidentPetsStrip() {
+    const box = document.getElementById('residentPetsStrip')
+    if (!box) return
+    const allResidents = state.myPets.concat(SHOWCASE_PETS)
+    const seen = new Set()
+    const filtered = allResidents.filter((p) => {
+      if (!p || !p.id || seen.has(p.id)) return false
+      if (state.species !== 'all' && p.species !== state.species) return false
+      seen.add(p.id)
+      return true
+    }).slice(0, 18)
+
+    if (!filtered.length) {
+      box.classList.add('hidden')
+      return
+    }
+    box.classList.remove('hidden')
+    box.innerHTML = `<span class="x-res-label">毛孩画册 ›</span>` + filtered.map((pet) => {
+      const ava = pet.avatar_url ? mediaUrl(pet.avatar_url) : '../logo.png'
+      return `
+        <button type="button" class="x-res-pet" data-res-pet="${esc(pet.id)}" title="打开「${esc(pet.name)}」的生命画册">
+          <img src="${esc(ava)}" alt="${esc(pet.name)}" loading="lazy" />
+          <span>${esc(pet.name)}</span>
+        </button>
+      `
+    }).join('')
+
+    box.querySelectorAll('[data-res-pet]').forEach((btn) => {
+      btn.addEventListener('click', () => openPetHomepage(btn.getAttribute('data-res-pet')))
+    })
+  }
+
   function switchZoneView() {
     const feedView = document.getElementById('feedView')
     const petHomeView = document.getElementById('petHomeView')
@@ -858,6 +891,7 @@
     } else {
       campView.classList.add('hidden')
       feedView.classList.remove('hidden')
+      renderResidentPetsStrip()
       loadFeed(true)
     }
   }
@@ -1192,47 +1226,247 @@
     state.activePet = petObj
     state.activePetPosts = petPosts
     state.petHomeTab = 'all'
+    state.petStageIdx = 0
     if (setHash) history.replaceState(null, '', `#pet=${encodeURIComponent(petId)}`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
     renderNav()
     switchZoneView()
   }
 
+  function petEnTitle(pet) {
+    const map = {
+      pet_cat_niangao: 'Niangao · Bookstore Chief',
+      pet_cat_tiedan: 'Tiedan · Little Kiwi',
+      pet_cat_tuantuan: 'Tuantuan · Silver Moon',
+      pet_cat_guotie: 'Guotie · Blue Eyes',
+      pet_cat_key: 'Key · Pink Nose Guard',
+      pet_cat_bsh: 'Dafu · Liquid Cat',
+      pet_cat_siamese: 'Coal Boss · Talkative',
+      pet_cat_fold: 'Taro · Window Watcher',
+      pet_dog_corgi: 'Doubao · Lowrider Corgi',
+      pet_dog_shiba: 'Saury · Stubborn Shiba',
+      pet_dog_golden: 'Dahuang · Gentle Giant',
+      pet_dog_samoyed: 'Nuomi · Cloud Puppy',
+      pet_dog_husky: 'Ertong · Quiet Handsome',
+      pet_dog_poodle: 'Puff · Curly Teddy',
+      pet_dog_frenchie: 'Cream · Snoring Piggy',
+      pet_exo_lop: 'Chestnut · Lop Bunny',
+      pet_exo_hamster: 'Tangyuan · Pocket Hamster',
+      pet_exo_cockatiel: 'Pikachu · Blush Bird',
+      pet_exo_chinchilla: 'Huihui · Ash Cloud',
+      pet_exo_guinea: 'Piggy · Fridge Alarm',
+      pet_exo_gecko: 'Baobao · Smiling Dino',
+      pet_exo_hedgehog: 'Cactus · Soft Spikes',
+    }
+    return map[pet.id] || `${pet.name} · Life Album`
+  }
+
+  function buildPetVitalityChartSvg(seedStr) {
+    let h = 2166136261
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i)
+      h = Math.imul(h, 16777619)
+    }
+    const pts7 = []
+    const pts28 = []
+    const n = 28
+    const W = 540
+    const H = 68
+    let base = 36
+    for (let i = 0; i < n; i++) {
+      h = Math.imul(h ^ (h >>> 15), 2246822507)
+      const wave = ((h >>> 0) % 100) / 100
+      const climb = (i / n) * 24
+      const y7 = Math.max(8, Math.min(60, H - (14 + climb + wave * 22)))
+      base = base * 0.65 + y7 * 0.35
+      const x = Math.round((i / (n - 1)) * W)
+      pts7.push(`${x},${y7.toFixed(1)}`)
+      pts28.push(`${x},${base.toFixed(1)}`)
+    }
+    const areaPath = `M0,${H} L${pts7.join(' L')} L${W},${H} Z`
+    const line7 = `M${pts7.join(' L')}`
+    const line28 = `M${pts28.join(' L')}`
+    return `
+      <svg class="x-chart-svg" viewBox="0 0 ${W} ${H + 16}" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cx-area-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b6e9c" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#3b6e9c" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#cx-area-grad)"></path>
+        <path d="${line28}" fill="none" stroke="#c46835" stroke-width="1.35" opacity="0.82"></path>
+        <path d="${line7}" fill="none" stroke="#2b5c8f" stroke-width="1.65"></path>
+        <text x="6" y="${H + 13}" fill="#7c7363" font-size="10">01月</text>
+        <text x="132" y="${H + 13}" fill="#7c7363" font-size="10">04月</text>
+        <text x="266" y="${H + 13}" fill="#7c7363" font-size="10">07月</text>
+        <text x="398" y="${H + 13}" fill="#7c7363" font-size="10">10月</text>
+        <text x="506" y="${H + 13}" fill="#98400e" font-weight="700" font-size="10">此刻</text>
+      </svg>
+    `
+  }
+
+  function goldSealSvg() {
+    return `<svg class="x-gold-seal" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" stroke="#c89724" stroke-dasharray="2 1.2" stroke-width="2.2" fill="#f5ebd1"></circle><path d="m15 6 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" fill="#c89724"></path></svg>`
+  }
+
   function renderPetHomepage() {
     const pet = state.activePet
     if (!pet) return
     const spIco = speciesIcon(pet.species)
-    const totalLikes = state.activePetPosts.reduce((s, p) => s + (p.helpful_count || 0) + (p.hug_count || 0), 0)
-    const avaHtml = pet.avatar_url
-      ? `<img class="x-ph-avatar" src="${esc(mediaUrl(pet.avatar_url))}" alt="" />`
-      : `<div class="x-ph-avatar">${spIco}</div>`
+    const posts = state.activePetPosts
+    const totalLikes = posts.reduce((s, p) => s + (p.helpful_count || 0) + (p.hug_count || 0), 0)
+    const portraitUrl = pet.avatar_url ? mediaUrl(pet.avatar_url) : '../logo.png'
 
-    const breedBits = [pet.breed, pet.age, pet.city].filter(Boolean).join(' · ')
-    const foodBit = pet.current_food_brand ? `<span>🥣 在吃 <b>${esc(pet.current_food_brand)}</b></span>` : ''
+    // 画册舞台帧列表（提取这只宠物所有带图记录，支持左右切换与刻度跳转）
+    const photoPosts = posts.filter((p) => Array.isArray(p.report_images) && p.report_images.length > 0)
+    const stageList = photoPosts.length
+      ? photoPosts
+      : [{ id: '', title: `${pet.name}的日常时光`, report_images: [portraitUrl], created_at: nowSec, disease_tag: '初遇' }]
+    const sIdx = Math.max(0, Math.min(state.petStageIdx, stageList.length - 1))
+    const curFrame = stageList[sIdx]
+    const curPhoto = mediaUrl((curFrame.report_images && curFrame.report_images[0]) || portraitUrl)
+    const dt = new Date(Number(curFrame.created_at || nowSec) * 1000)
+    const stageYear = `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}`
+
+    // 生成时间刻度尺节点（始终保持 5~7 个清爽刻度，如到家 -> 成长 -> 康复 -> 此刻）
+    const milestoneLabels = ['初到家', '满半岁', '春游记', '换新粮', '健康档', '2026']
+    const stopCount = Math.max(stageList.length, 5)
+    const rulerStopsHtml = Array.from({ length: stopCount }, (_, idx) => {
+      const mappedIdx = idx < stageList.length ? idx : stageList.length - 1
+      const isAct = idx === sIdx
+      const lbl = idx < stageList.length
+        ? `#${(stageList[idx].disease_tag || '').slice(0, 4)}`
+        : milestoneLabels[idx % milestoneLabels.length]
+      return `
+        <button type="button" class="x-tv-stop ${isAct ? 'active' : ''}" data-tv-idx="${mappedIdx}">
+          <i></i>
+          <span>${esc(lbl)}</span>
+        </button>
+      `
+    }).join('')
+
+    const subtitleBits = [
+      `${spIco} ${pet.breed || '家养真宠'}`,
+      pet.age,
+      pet.city,
+      pet.bio,
+    ].filter(Boolean).join(' · ')
 
     const actionBtns = pet.is_mine
       ? `
-        <button type="button" class="x-ghost-btn sm" id="editThisPetBtn">编辑资料</button>
-        <button type="button" class="x-publish-btn sm" id="postForThisPetBtn">+ 发TA的动态</button>
+        <button type="button" class="x-ghost-btn sm" id="editThisPetBtn">编辑画册</button>
+        <button type="button" class="x-publish-btn sm" id="postForThisPetBtn">+ 记一笔</button>
       `
-      : `<button type="button" class="x-ghost-btn sm" id="shareThisPetBtn">分享TA的主页</button>`
+      : `
+        <button type="button" class="x-ghost-btn sm" id="shareThisPetBtn">分享画册</button>
+      `
+
+    const medCount = posts.filter((p) => inferSection(p) === 'medical').length
+    const dailyCount = posts.length - medCount
+    const checkInCount = 120 + posts.length * 38 + (totalLikes % 90)
+
+    // 右侧纯想风书目列表（展示该宠物的口粮、代表手记、病历归档，点击直达）
+    const sideRows = []
+    if (pet.current_food_brand) {
+      sideRows.push({ ico: '🥣', title: pet.current_food_brand, tag: '日常口粮', postId: '' })
+    }
+    posts.slice(0, 4).forEach((p) => {
+      const isMed = inferSection(p) === 'medical'
+      sideRows.push({
+        ico: isMed ? '🩺' : '📖',
+        title: p.title,
+        tag: isMed ? '病历年表' : p.disease_tag,
+        postId: p.id,
+      })
+    })
+
+    const sideListHtml = sideRows.map((r) => `
+      <li ${r.postId ? `data-side-post="${esc(r.postId)}"` : ''}>
+        <span class="x-cx-ico">${r.ico}</span>
+        <strong>${esc(r.title)}</strong>
+        <span>${esc(r.tag)}</span>
+        <i aria-hidden="true">↗</i>
+      </li>
+    `).join('')
+
+    const honor1 = medCount > 0
+      ? `九龄病友年表 · 已归档 ${medCount} 份康复经验`
+      : `九龄真宠画册 · 100% 实拍家庭认证`
+    const honor2 = pet.has_hardware
+      ? `九龄智能喂食器 · 年度全勤干饭模范`
+      : `晚风老街驻场毛孩 · 累计获赞 ${totalLikes}`
 
     document.getElementById('petHomeHeader').innerHTML = `
-      <div class="x-pethome-card">
-        ${avaHtml}
-        <div class="x-ph-info">
-          <div class="x-ph-name-row">
-            <h2 class="x-ph-name">${esc(pet.name)}</h2>
-            ${breedBits ? `<span class="x-ph-breed">${spIco} ${esc(breedBits)}</span>` : ''}
+      <div class="x-cx-profile">
+        <!-- 顶部纯想风作者标题栏 -->
+        <header class="x-cx-author">
+          <img class="x-cx-portrait" src="${esc(portraitUrl)}" alt="${esc(pet.name)}" />
+          <div class="x-cx-identity">
+            <h1>${esc(petEnTitle(pet))} <small>${esc(pet.name)}</small></h1>
+            <p>${esc(subtitleBits)}</p>
           </div>
-          ${pet.bio ? `<p class="x-ph-bio">${esc(pet.bio)}</p>` : ''}
-          <div class="x-ph-meta">
-            <span>动态 <b>${state.activePetPosts.length}</b></span>
-            <span>获赞 <b>${totalLikes}</b></span>
-            ${foodBit}
+          <div class="x-cx-actions">${actionBtns}</div>
+        </header>
+
+        <!-- 对开画册：左鼓肚老电视弧形画框 + 右侧目录与守护金章 -->
+        <div class="x-cx-spread">
+          <div class="x-tv-window">
+            <div class="x-tv-inner">
+              <div class="x-tv-stage">
+                <img class="x-tv-photo" src="${esc(curPhoto)}" alt="${esc(curFrame.title)}" data-tv-open="${esc(curFrame.id)}" style="cursor:${curFrame.id ? 'pointer' : 'default'}" />
+                <div class="x-tv-shade"></div>
+                <div class="x-tv-controls">
+                  <div class="x-tv-caption-row">
+                    <div class="x-tv-caption" data-tv-open="${esc(curFrame.id)}">
+                      <time>${esc(stageYear)}</time>
+                      <strong>${esc(curFrame.title)}</strong>
+                    </div>
+                    <div class="x-tv-arrows">
+                      <button type="button" class="x-tv-arr" id="tvPrevBtn" aria-label="上一幕">←</button>
+                      <button type="button" class="x-tv-arr" id="tvNextBtn" aria-label="下一幕">→</button>
+                    </div>
+                  </div>
+                  <div class="x-tv-ruler">
+                    <div class="x-tv-line"></div>
+                    <div class="x-tv-stops">${rulerStopsHtml}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 电视框下半部：网格健康与干饭活力曲线 -->
+              <div class="x-tv-chart">
+                <div class="x-chart-top">
+                  <div class="x-chart-legend">
+                    <span>健康与干饭打卡 · <b>${checkInCount}</b></span>
+                    <span class="x-c-blue">— 7日活力均线</span>
+                    <span class="x-c-red">— 28日体重稳态</span>
+                  </div>
+                  <span style="color:var(--accent);font-weight:700;text-decoration:underline">365 D</span>
+                </div>
+                ${buildPetVitalityChartSvg(pet.id + pet.name)}
+              </div>
+            </div>
+
+            <!-- 覆盖在弧形窗口上的非缩放手绘感钢笔描边 -->
+            <svg aria-hidden="true" class="x-tv-outline" viewBox="0 0 1 1" preserveAspectRatio="none">
+              <path d="M.5 .003 C.945 .003 .997 .003 .997 .24 L.997 .76 C.997 .997 .945 .997 .5 .997 C.055 .997 .003 .997 .003 .76 L.003 .24 C.003 .003 .055 .003 .5 .003Z" vector-effect="non-scaling-stroke"></path>
+            </svg>
           </div>
+
+          <aside class="x-cx-aside">
+            <ul class="x-cx-list">${sideListHtml}</ul>
+            <div class="x-cx-pills">
+              <span class="x-cx-pill">${dailyCount} 篇晒娃手记</span>
+              <span class="x-cx-pill">${medCount} 份病历归档</span>
+            </div>
+            <section class="x-cx-honors">
+              <h3>守护与印记</h3>
+              <div class="x-honor-row">${goldSealSvg()}<span>${esc(honor1)}</span></div>
+              <div class="x-honor-row">${goldSealSvg()}<span>${esc(honor2)}</span></div>
+            </section>
+          </aside>
         </div>
-        <div class="x-ph-actions">${actionBtns}</div>
       </div>
     `
 
@@ -1246,20 +1480,45 @@
     const shareBtn = document.getElementById('shareThisPetBtn')
     if (shareBtn) shareBtn.addEventListener('click', async () => {
       const url = `${window.location.origin}${window.location.pathname}#pet=${encodeURIComponent(pet.id)}`
-      const txt = `${spIco} 来看看「${pet.name}」（${pet.breed || '毛孩子'}）在九龄广场的专属主页：\n${url}`
+      const txt = `${spIco} 翻开「${pet.name}」（${pet.breed || '毛孩子'}）在九龄广场的生命画册：\n${url}`
       try {
         await navigator.clipboard.writeText(txt)
-        toast('宠物主页链接已复制！')
+        toast('生命画册链接已复制！')
       } catch (e) {
-        window.prompt('复制宠物主页链接：', txt)
+        window.prompt('复制画册链接：', txt)
       }
+    })
+
+    // 电视画框左右翻页与刻度跳转
+    document.getElementById('tvPrevBtn').addEventListener('click', () => {
+      state.petStageIdx = (sIdx - 1 + stageList.length) % stageList.length
+      renderPetHomepage()
+    })
+    document.getElementById('tvNextBtn').addEventListener('click', () => {
+      state.petStageIdx = (sIdx + 1) % stageList.length
+      renderPetHomepage()
+    })
+    document.querySelectorAll('[data-tv-idx]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.petStageIdx = Number(b.getAttribute('data-tv-idx')) || 0
+        renderPetHomepage()
+      })
+    })
+    document.querySelectorAll('[data-tv-open]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const pid = el.getAttribute('data-tv-open')
+        if (pid) openDetail(pid)
+      })
+    })
+    document.querySelectorAll('[data-side-post]').forEach((li) => {
+      li.addEventListener('click', () => openDetail(li.getAttribute('data-side-post')))
     })
 
     document.querySelectorAll('#petHomeTabs .x-ptab').forEach((b) => {
       b.classList.toggle('active', b.getAttribute('data-ptab') === state.petHomeTab)
     })
 
-    const filtered = state.activePetPosts.filter((p) => {
+    const filtered = posts.filter((p) => {
       if (state.petHomeTab === 'daily') return inferSection(p) === 'daily'
       if (state.petHomeTab === 'medical') return inferSection(p) === 'medical'
       return true
@@ -1271,8 +1530,8 @@
     if (!filtered.length) {
       empty.classList.remove('hidden')
       empty.innerHTML = state.petHomeTab === 'medical'
-        ? `<p>「${esc(pet.name)}」目前健健康康，还没有上传过就诊记录</p>`
-        : `<p>还没有这一栏的动态</p>`
+        ? `<p>「${esc(pet.name)}」目前健健康康，还没有记入过病历年表</p>`
+        : `<p>这一栏还没有手记</p>`
     } else {
       empty.classList.add('hidden')
     }
