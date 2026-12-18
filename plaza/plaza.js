@@ -241,7 +241,198 @@
     ['plz_v5_d30', 'pet_exo_cockatiel', '干饭日常', ['./demo/real-exo-budgie-1.jpg'], '谷子穗一拿出来秒飞上手', '平时喊半天假装听不见，只要看见手里的黄金谷子穗，一秒振翅降落站在手背上狂炫！', 121, 38],
   ]
 
-  const SHOWCASE_DEMOS = RAW_DAILY_DEMOS.map(([id, petId, tag, imgs, title, story, likes, hrs]) => {
+  // 12 篇【病友互助区】100% 实拍照片 + 极简标题 + 明确标注 DEMO 的示例病例（猫5 + 狗4 + 异宠3）
+  const RAW_MEDICAL_DEMOS = [
+    [
+      'plz_v6_m01', 'pet_cat_tuantuan', '传腹', 'recovered', ['../media/cat-tuantuan.jpg', '../media/cat-tuantuan-kitten.jpg'],
+      '湿性传腹84天安全停针',
+      '低烧腹水确诊湿性传腹，白球比只有0.36。接回家按体重打441配合水飞蓟宾护肝，每4周复查一次生化，满84天白球比升到0.78顺利停针！',
+      6800, 84, '441按周称重调量 + 水飞蓟宾护肝 + 高蛋白主食罐',
+      [
+        { short: 'A/G', name: '白球比', value: '0.36', after_value: '0.78', unit: '', flag: 'improved' },
+        { short: 'SAA', name: 'SAA炎症', value: '168', after_value: '2.1', unit: 'mg/L', flag: 'improved' },
+      ],
+      '传腹停针核心：每周称重补足剂量 + 白球比回到 0.7 以上再停针',
+      '白球比从 0.36 回升至 0.78、SAA 归零，代表全身炎症与病毒复制已被彻底压制。',
+      ['治疗期体重涨得快，每周固定称重调量防后期欠量复发。', '停针后前3个月避免洗澡、绝育与换环境应激。'],
+      142, 3,
+    ],
+    [
+      'plz_v6_m06', 'pet_dog_corgi', '髌骨/关节', 'recovered', ['./demo/real-dog-corgi-1.jpg', './demo/real-dog-corgi-2.jpg'],
+      '柯基髌骨2级没开刀恢复',
+      '下沙发突然右后腿悬空不敢踩，第一家医院催做9000块手术。换骨科复诊说2级先保守：全屋铺防滑地毯+减肥1.3kg+软骨素鱼油，60天稳稳当当！',
+      1280, 60, '全屋防滑垫改造 + 控粮减重10% + 绿唇贻贝软骨素 + 鱼油',
+      [
+        { short: 'MPL', name: '髌骨脱位', value: 'II级弹腿', after_value: '稳定0跛行', unit: '', flag: 'improved' },
+        { short: 'WT', name: '体重控制', value: '13.8', after_value: '12.5', unit: 'kg', flag: 'improved' },
+      ],
+      '犬髌骨 1-2 级黄金准则：无持续疼痛优先「减重 + 全屋防滑」，切勿盲目挨刀',
+      '体重每减轻 10%，膝关节韧带剪切力大幅下降，配合防滑地面消除打滑诱因，多数 2 级犬可免于手术。',
+      ['进展到 3-4 级常年卡在滑车沟外或持续三脚跳时再考虑手术。', '定期剃干净脚底毛露出肉垫防滑，严禁站立作揖与跳沙发。'],
+      134, 4,
+    ],
+    [
+      'plz_v6_m10', 'pet_exo_lop', '胃肠停滞/胀气', 'recovered', ['./demo/real-exo-rabbit-2.jpg', './demo/real-exo-rabbit-1.jpg'],
+      '兔子不吃草胀气急救恢复',
+      '换毛期突然母鸡蹲磨牙、8小时一粒便便没拉肚子鼓鼓的！赶紧去异宠专科拍X光胃肠积气，皮下补液+西甲硅油排气+草粉少量多次灌服，当晚终于拉便便了！',
+      580, 3, '异宠专科拍片确认无完全梗阻 → 西甲硅油 + 促动力药 + 爱宝草粉灌服',
+      [{ short: 'X-RAY', name: '胃肠积气', value: '中度鼓气', after_value: '排便恢复', unit: '', flag: 'improved' }],
+      '兔子超过 8-12 小时不吃不拉就是急症！确认无完全梗阻后再灌草粉',
+      '兔科胃肠道必须靠粗纤维持续蠕动，一旦停滞发酵产气极快；换毛期务必每天梳毛、保证无限量提摩西干草。',
+      ['异宠用药红线：兔子严禁口服阿莫西林/克林霉素等抗生素，会毁灭肠道菌群致命！'],
+      127, 5,
+    ],
+    [
+      'plz_v6_m02', 'pet_cat_tiedan', '猫鼻支/呼吸道', 'recovered', ['../media/cat-tiedan-1.jpg', '../media/cat-tiedan-2.jpg'],
+      '幼猫鼻支雾化7天痊愈',
+      '刚到家应激打喷嚏糊眼屎，PCR查出疱疹阳性。没买高价干扰素套餐，口服泛昔洛韦+妥布霉素滴眼液+早晚生理盐水雾化15分钟，7天花了620痊愈！',
+      620, 7, '泛昔洛韦口服 + 妥布霉素眼药水 + 0.9%生理盐水居家雾化',
+      [
+        { short: 'FHV-1', name: '疱疹核酸', value: '阳性', after_value: '症状全消', unit: '', flag: 'improved' },
+        { short: 'SAA', name: 'SAA炎症', value: '46.5', after_value: '3.2', unit: 'mg/L', flag: 'improved' },
+      ],
+      '幼猫鼻支省钱关键：口服泛昔洛韦抗疱疹 + 生理盐水雾化通鼻保食欲',
+      '小猫鼻塞闻不到味道就会拒食，生理盐水雾化软化鼻痂比昂贵营养针管用得多。',
+      ['雾化只用 0.9% 无菌生理盐水即可，切勿自行乱加庆大霉素！'],
+      118, 6,
+    ],
+    [
+      'plz_v6_m07', 'pet_dog_golden', '胰腺炎/肠胃', 'help', ['./demo/real-dog-golden-1.jpg'],
+      '金毛胰腺炎日均1600贵吗',
+      '偷吃桌上半盘红烧肉半夜连吐黄水、前腿趴地撅屁股腹痛。抽血cPL强阳、CRP 145，医院让输液止痛抑酸住院4天每天1600，大狗药费真这么贵吗？',
+      6400, 4, '静脉输液纠脱水 + 马罗匹坦止吐针 + 镇痛抑酸',
+      [
+        { short: 'cPL', name: '犬胰腺脂肪酶', value: '485↑', after_value: '', unit: 'μg/L', flag: 'high' },
+        { short: 'CRP', name: '犬C反应蛋白', value: '145↑', after_value: '', unit: 'mg/L', flag: 'high' },
+      ],
+      '祈祷姿势=剧烈腹痛！30kg大狗止吐止痛针按体重计费确实比小犬贵5倍',
+      'cPL > 400 叠加 CRP 145 急性胰腺炎明确，必须静脉补液镇痛防止休克。',
+      ['省钱核对：隔天单查 CRP 看炎症拐点即可，无需每天重复全套生化。', '止吐满 24h 后尽早少量喂超低脂处方湿粮，康复后彻底戒断人类油腻剩菜！'],
+      102, 8,
+    ],
+    [
+      'plz_v6_m03', 'pet_cat_niangao', '慢性肾衰', 'treating', ['./demo/real-cat-orange-1.jpg'],
+      '老猫肌酐318降到165稳住',
+      '喝水变多消瘦查出肌酐318、血磷偏高。学会在家用蝴蝶针隔天打温热林格液皮下补液，随餐拌碳酸镧降磷，半年肌酐稳在165左右！',
+      4200, 180, '居家温热林格液皮下补液 + 碳酸镧随餐控磷 + 低磷湿粮',
+      [
+        { short: 'CREA', name: '肌酐', value: '318', after_value: '165', unit: 'μmol/L', flag: 'improved' },
+        { short: 'PHOS', name: '血磷', value: '2.45', after_value: '1.52', unit: 'mmol/L', flag: 'improved' },
+      ],
+      '肾猫长寿核心：把医院静脉应激转为居家温和皮下补液 + 严格随餐控磷',
+      '肌酐从 IRIS 3 期退回 2 期区间，血磷控制在 1.52 理想线内，脱水纠正非常到位。',
+      ['皮下补液前先把药液泡温水到 37℃ 猫咪几乎无痛感。', '磷结合剂必须随餐混进食物才有效，空腹喂无效。'],
+      109, 9,
+    ],
+    [
+      'plz_v6_m11', 'pet_exo_cockatiel', '炸毛/呼吸道', 'recovered', ['./demo/real-exo-cockatiel-1.jpg'],
+      '玄凤受凉炸毛保温箱救回',
+      '降温忘关阳台缝，早上发现皮卡丘缩在笼底炸毛闭眼呼吸晃尾。第一时间和异宠医生视频，立刻放进30℃恒温保温箱+补充电解质水+鸟专科抗生素，3天恢复吹口哨！',
+      360, 4, '30-32℃恒温病鸟保温箱 + 异宠禽类处方滴剂 + 电解质葡萄糖水',
+      [{ short: 'TEMP', name: '病鸟环境恒温', value: '18℃受凉', after_value: '30℃恢复活力', unit: '', flag: 'improved' }],
+      '病鸟第一救命动作永远是「立刻升温至 30-32℃ 保温静养」！',
+      '鸟类基础体温高达 40℃+，生病炸毛意味着体温流失极快，先恒温保住体能，用药才能起效。',
+      ['鸟儿极擅隐藏病情，一旦出现下笼底、炸毛嗜睡、呼吸尾羽大幅摆动需立即处理。'],
+      91, 11,
+    ],
+    [
+      'plz_v6_m04', 'pet_cat_key', '口炎', 'recovered', ['../media/hezu-key.jpg'],
+      '顽固口炎拔牙告别激素针',
+      '杯状阳性口炎流口水吃饭惨叫，之前打长效激素针反复发作。换了带牙科X光的医院做完臼齿全拔清残根，术后30天大口炫罐头！',
+      3900, 30, '吸入麻醉臼齿拔除 + 牙科X光清残根 + 术后美洛昔康止痛',
+      [
+        { short: 'WBC', name: '白细胞', value: '24.6', after_value: '10.8', unit: '10^9/L', flag: 'improved' },
+        { short: 'GLOB', name: '球蛋白', value: '59.4', after_value: '44.1', unit: 'g/L', flag: 'improved' },
+      ],
+      '口炎避坑铁律：拒绝反复打长效激素针，带牙科X光拔净病灶牙根才是王道',
+      '长期打长效激素极易诱发糖尿病；猫吃饭靠吞咽，拔除烂牙根消炎后反而吃得香。',
+      ['术前必问医院有没有牙科X光（牙片），留 1mm 残根都会复发。'],
+      96, 12,
+    ],
+    [
+      'plz_v6_m08', 'pet_dog_frenchie', '皮肤/趾间炎', 'recovered', ['./demo/real-dog-frenchie-1.jpg'],
+      '法斗反复趾间炎300块断根',
+      '一到潮湿天脚丫缝就红肿鼓包狂舔，之前买各种喷剂总复发。后来坚持每次遛完洗脚彻底吹干脚趾缝+氯己定擦拭+戴伊丽莎白圈7天，彻底消肿！',
+      320, 10, '0.5%氯己定每日擦拭 + 吹风机冷风彻底吹干趾缝 + 头套防舔',
+      [{ short: 'SKIN', name: '镜检真菌', value: '马拉色菌++', after_value: '转阴消肿', unit: '', flag: 'improved' }],
+      '趾间炎断根 70% 靠「干燥 + 禁舔」，潮湿趾缝涂再贵的药膏也白搭',
+      '法斗脚掌厚实不透气极易滋生马拉色菌，戴严头套打断「越痒越舔、越舔越烂」循环是第一关键。',
+      ['洗完脚务必用吹风机掰开脚趾缝吹到完全干爽。'],
+      89, 14,
+    ],
+    [
+      'plz_v6_m05', 'pet_cat_bsh', '尿闭/泌尿', 'help', ['./demo/real-cat-bsh-1.jpg'],
+      '公猫尿闭血钾6.3报价合理吗',
+      '昨晚开始频繁蹲砂盆只滴两滴粉红尿，刚去医院查肌酐295、血钾6.3，医生让立刻镇静导尿住院3天报价4500，求问大家有坑吗？',
+      4500, 3, '医院拟定：紧急降钾输液 + 镇静导尿留置3天 + 哌唑嗪解痉',
+      [
+        { short: 'K+', name: '血钾', value: '6.3↑', after_value: '', unit: 'mmol/L', flag: 'high' },
+        { short: 'CREA', name: '肌酐', value: '295↑', after_value: '', unit: 'μmol/L', flag: 'high' },
+      ],
+      '⚠️ 血钾 6.3 属真急症！先立刻导尿降钾保命，肌酐憋尿升高疏通后多可逆',
+      '憋尿导致的肾后性肌酐飙升在导尿输液后 24-48h 通常就能降回正常，但高血钾随时有心脏骤停风险，切勿拖延。',
+      ['账单省钱技巧：复查只单查「肌酐+电解质钾」即可，砍掉每日重复全套大生化与营养针。', '出院后前3天最易复发，回家全换湿粮骗水并减少应激。'],
+      87, 15,
+    ],
+    [
+      'plz_v6_m12', 'pet_exo_gecko', '拒食/腐皮腐甲', 'recovered', ['./demo/real-exo-gecko-1.jpg'],
+      '守宫卡皮拒食温水泡澡解决',
+      '加热垫温控坏了导致温度偏低，豹豹连着两周拒食，脚趾和眼周还卡了旧皮。换好温控调回热区32℃、每天30℃浅温水泡脚10分钟用棉签轻轻卷掉残皮，昨晚一口气炫了4只杜比亚！',
+      150, 7, '热区恒温32℃校准 + 湿润躲避屋补水 + 30℃浅温水软化褪残皮',
+      [{ short: 'SHED', name: '脚趾卡皮食欲', value: '残皮拒食', after_value: '全脱开食', unit: '', flag: 'improved' }],
+      '爬宠 80% 的拒食与卡皮都源于「热区温度不足或躲避屋太干」',
+      '豹纹守宫消化完全依赖肚皮贴在 31-32℃ 热区加热；脚趾残皮不及时软化清理会导致坏死断趾。',
+      ['切忌干撕硬拽残皮！温水泡软后用湿棉签顺着脚趾轻轻推卷即可安全脱下。'],
+      84, 16,
+    ],
+    [
+      'plz_v6_m09', 'pet_dog_poodle', '细小/冠状', 'recovered', ['./demo/real-dog-poodle-1.jpg'],
+      '幼犬冠状腹泻5天平安上岸',
+      '刚接回家拉腥臭稀便呕吐，试纸查出犬冠状阳性、细小阴性。在社区医院踏实输液补充电解质+止吐消炎5天，一共花1400平安康复！',
+      1400, 5, '补液防脱水纠酸碱 + 马罗匹坦止吐 + 康复期肠道处方罐过渡',
+      [{ short: 'CCV', name: '犬冠状抗原', value: '阳性', after_value: '转阴成型', unit: '', flag: 'improved' }],
+      '单纯犬冠状治愈率极高！核心就是止吐补液扛过5天脱水关',
+      '幼犬腹泻最怕脱水低血糖，只要白细胞没塌方，规范静脉补液很快就能恢复肠道黏膜。',
+      ['刚恢复进食前3天务必少食多餐喂易消化肠道湿粮，切忌一下子喂干硬狗粮。'],
+      94, 18,
+    ],
+  ]
+
+  const MEDICAL_DEMOS = RAW_MEDICAL_DEMOS.map(([id, petId, tag, st, imgs, title, story, cost, days, meds, inds, bHead, bExp, bTips, likes, hrs]) => {
+    const pet = PET_LOOKUP[petId]
+    return {
+      id,
+      pet_id: petId,
+      pet_avatar: pet.avatar_url,
+      species: pet.species,
+      section: 'medical',
+      media_type: 'image',
+      source_type: 'user',
+      is_demo: true,
+      author: { nickname: pet.name, avatar_url: pet.avatar_url },
+      disease_tag: tag,
+      treatment_status: st,
+      report_images: imgs,
+      title,
+      summary_story: story,
+      cat_profile: { name: pet.name, breed: pet.breed, age: pet.age },
+      city: pet.city,
+      total_cost: cost,
+      duration_days: days,
+      medications: meds,
+      indicators: inds,
+      helpful_count: likes,
+      hug_count: 20,
+      created_at: nowSec - 3600 * hrs,
+      butler_reply: {
+        headline: bHead,
+        indicator_explain: bExp,
+        action_tips: bTips,
+      },
+    }
+  })
+
+  const DAILY_DEMOS = RAW_DAILY_DEMOS.map(([id, petId, tag, imgs, title, story, likes, hrs]) => {
     const pet = PET_LOOKUP[petId]
     return {
       id,
@@ -270,6 +461,8 @@
       },
     }
   })
+
+  const SHOWCASE_DEMOS = DAILY_DEMOS.concat(MEDICAL_DEMOS)
 
   // 极简福利通告（砍掉长篇废话）
   const SIMPLE_CAMPAIGNS = [
@@ -666,14 +859,11 @@
     }
   }
 
-  // ── 6. 瀑布流加载（病友互助 100% 真实 0 假造！晒娃故事 30 篇实拍真宠！） ──
+  // ── 6. 瀑布流加载（晒娃故事 30 篇 + 病友互助 12 篇，所有示范帖清晰标出 DEMO，与真实宠主贴透明区分！） ──
   function enrichAndFilterPosts(serverItems, reset) {
-    // 1. 过滤掉所有旧版 AI 图或虚拟编造的病友 Demo！
+    // 1. 过滤掉旧版带 AI 图或冗长标题的遗留记录
     const cleanedServer = serverItems.filter((item) => {
       if (LEGACY_FAKE_OR_AI_DEMO_IDS.has(item.id)) return false
-      const sec = inferSection(item)
-      // 病友互助区绝不允许出现任何 is_demo 虚拟病例！
-      if (sec === 'medical' && item.is_demo) return false
       return true
     }).map((item) => {
       const copy = Object.assign({}, item)
@@ -685,8 +875,7 @@
     const existingIds = new Set(cleanedServer.map((x) => x.id))
     let combined = cleanedServer.slice()
 
-    // 仅在「📸 晒娃故事」区注入 30 篇 100% 实拍宠物日常（病友区绝不掺任何假数据！）
-    if (reset && state.zone === 'daily') {
+    if (reset && (state.zone === 'daily' || state.zone === 'medical')) {
       SHOWCASE_DEMOS.forEach((demo) => {
         if (!existingIds.has(demo.id)) combined.push(demo)
       })
@@ -709,7 +898,13 @@
       return true
     })
 
-    combined.sort((a, b) => (Number(b.created_at || 0) - Number(a.created_at || 0)))
+    // 真实用户发布的帖子永远排在 DEMO 示例前面！
+    combined.sort((a, b) => {
+      const da = a.is_demo ? 1 : 0
+      const db = b.is_demo ? 1 : 0
+      if (da !== db) return da - db
+      return Number(b.created_at || 0) - Number(a.created_at || 0)
+    })
     return combined
   }
 
@@ -853,10 +1048,13 @@
     const st = p.treatment_status || 'help'
     const spIco = speciesIcon(inferSpecies(p))
     const isDaily = inferSection(p) === 'daily'
+    const demoPill = p.is_demo ? `<span class="x-demo-pill">DEMO</span>` : ''
     let leftBadge = ''
     if (!isDaily) {
       const stTxt = st === 'recovered' ? '已康复' : (st === 'treating' ? '治疗中' : '求支招')
-      leftBadge = `<span class="x-corner-badge ${esc(st)}">${spIco} ${stTxt}</span>`
+      leftBadge = `<span class="x-corner-badge ${esc(st)}">${demoPill}${spIco} ${stTxt}</span>`
+    } else if (p.is_demo) {
+      leftBadge = `<span class="x-corner-badge">${demoPill}${spIco} ${esc(p.disease_tag || '晒娃')}</span>`
     }
 
     const imgs = Array.isArray(p.report_images) ? p.report_images : []
@@ -883,11 +1081,12 @@
   function buildCardHtml(p) {
     const iden = resolvePetIdentity(p)
     const likes = (p.helpful_count || 0) + (p.hug_count || 0)
+    const titleDemoTag = (p.is_demo && inferSection(p) === 'medical') ? `<span class="x-demo-pill">DEMO</span>` : ''
     return `
       <article class="x-card" data-id="${esc(p.id)}">
         ${buildCardCoverHtml(p)}
         <div class="x-card-body">
-          <h3 class="x-card-title">${esc(p.title)}</h3>
+          <h3 class="x-card-title">${titleDemoTag}${esc(p.title)}</h3>
           <div class="x-card-foot">
             <div class="x-card-user" data-open-pet="${esc(iden.petId)}" data-post-ref="${esc(p.id)}" title="点击进入「${esc(iden.name)}」的主页">
               ${renderPetAvatarHtml(iden.avatar, iden.name, 'x-ava-img')}
@@ -1473,9 +1672,13 @@
     }).join('')
 
     const showStory = p.summary_story && p.summary_story !== p.title
+    const demoNoticeHtml = p.is_demo
+      ? `<div class="x-demo-notice"><span class="x-demo-pill">DEMO</span> 官方格式示例帖（真实宠主发布后将自动优先置前且无 DEMO 标签）</div>`
+      : ''
     const body = document.getElementById('detailBody')
     body.innerHTML = `
       <div class="x-mobile-media" id="mobileInlineMedia"></div>
+      ${demoNoticeHtml}
       <h1 class="x-note-title">${esc(p.title)}</h1>
       ${showStory ? `<p class="x-note-story">${esc(p.summary_story)}</p>` : ''}
       <div class="x-light-chips">${chips.join('')}</div>

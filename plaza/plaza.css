@@ -1969,3 +1969,38 @@ html, body {
   font-weight: 650;
 }
 
+/* ── DEMO 示例醒目标识（卡片左上角 & 标题前 & 详情提示） ── */
+.x-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #2b231d;
+  color: #ffd59e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.x-corner-badge .x-demo-pill {
+  margin-right: 5px;
+  margin-left: -2px;
+}
+.x-demo-notice {
+  margin: 0 0 12px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #f8f4ee;
+  border: 1px dashed #dfcbb3;
+  color: #7c5c3b;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
