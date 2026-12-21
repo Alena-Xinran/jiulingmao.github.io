@@ -199,6 +199,7 @@
         { day: 'Day 28', timeAgo: '2w', kind: 'cam', image: './demo/series/ellie-05.jpg', telemetry: '🥣 Desk Cam · Chair Occupied', caption: 'Volunteer stood up for 4 seconds to pour tea. The chair is legally mine now.', likes: 1620 },
         { day: 'Day 22', timeAgo: '3w', kind: 'cam', image: './demo/series/ellie-04.jpg', telemetry: '🥣 First Chair Heist', caption: 'Found the warmest ergonomic throne in the Hangzhou shelter office.', likes: 1490 },
         { day: 'Day 14', timeAgo: '1m', kind: 'recovery', image: './demo/series/ellie-03.jpg', telemetry: '🩺 Day 14 · FHV-1 Swab Clear', caption: 'Final nebulizer session finished! Big bright eyes and zero congestion.', likes: 1540 },
+        { day: 'Day 10', timeAgo: '1m', kind: 'recovery', image: './demo/series/vet-04.jpg', telemetry: '🩺 Day 10 · Vet Clinic Scale Weigh-In', caption: 'Official vet scale check-in! Gained +420g since rescue intake and the vet tech gave me two Churu tubes. 🩺', likes: 1860 },
         { day: 'Day 6', timeAgo: '1m', kind: 'recovery', image: './demo/series/ellie-02.jpg', telemetry: '🩺 Day 6 · Appetite & Play Back', caption: 'Reunited with my favorite plush mouse once my fever broke!', likes: 1690 },
         { day: 'Day 1', timeAgo: '2m', kind: 'recovery', image: './demo/series/ellie-01.jpg', telemetry: '🩺 Day 1 Intake · Scratching Post Kitten', caption: 'Tiny Day 1 intake photo — barely big enough to reach the hanging mouse toy.', likes: 2180 },
       ],
@@ -215,9 +216,9 @@
       camName: 'Feeder Cam #3',
       live: true,
       isDemo: true,
-      licenseCredit: 'Wikimedia Commons · Series "Cola" (CC BY-SA 2.0)',
+      licenseCredit: 'Wikimedia Commons · Series "Cola" (CC BY-SA 2.0) + Post-Op Cone (CC BY-SA 4.0)',
       avatar: './demo/series/cola-01.jpg',
-      beforePhoto: './demo/series/cola-04.jpg',
+      beforePhoto: './demo/series/vet-06.jpg',
       altPhoto: './demo/series/cola-02.jpg',
       statusTag: 'Day 30 · Urinary & Agility Rehab',
       recoveryDays: 30,
@@ -249,13 +250,14 @@
       recoveryCurve: [3.5, 4.7, 5.9, 7.0, 7.9, 8.6, 9.1, 9.4],
       coparentWall: ['Tyler M. · Portland', 'Nora K. · San Diego', 'Ben H. · Chicago'],
       history: [
-        { day: 'Day 30', timeAgo: '3h', kind: 'cam', image: './demo/series/cola-01.jpg', telemetry: '🥣 Feeder Cam #3 · 7 Fountain Visits · Comfort 9.4/10', caption: 'Thirty days post-urinary recovery and feeling electric. Hit my hydration goal 10 days straight and stared down Feeder Cam #3 until the wet food dropped. 🐈‍⬛ #Chengdu #VoidCat', likes: 1470, isFeaturedFeed: true, banter: [{ catId: 'naro', text: 'Your amber eyes look like headlights on the night cam 😂' }, { catId: 'fiumi', text: 'Save some energy for the afternoon sunbeam nap!' }] },
+        { day: 'Day 30', timeAgo: '3h', kind: 'cam', image: './demo/series/cola-01.jpg', telemetry: '🩺 Drag Cone → Healthy · Day 30 Recovery', caption: 'Drag the slider: Day 2 post-op in the clear cone vs. Day 30 amber-eyed panther hitting 7 fountain visits a day! 🐈‍⬛ #ConeOff #Chengdu', likes: 1870, isFeaturedFeed: true, hasCompareSlider: true, compareBefore: './demo/series/vet-06.jpg', compareBeforeLabel: 'Day 2 · Post-Op Cone', compareAfterLabel: 'Day 30 · Cone Off & Thriving', banter: [{ catId: 'naro', text: 'From lampshade cone to sleek panther in 28 days 🔥' }, { catId: 'fiumi', text: 'Save some energy for the afternoon sunbeam nap!' }] },
         { day: 'Day 28', timeAgo: '2d', kind: 'cam', image: './demo/series/cola-08.jpg', telemetry: '🥣 Cat Tree Tower · Agility 100%', caption: 'Claimed the penthouse level of the Chengdu cat tree right after breakfast.', likes: 1120 },
         { day: 'Day 25', timeAgo: '5d', kind: 'cam', image: './demo/series/cola-07.jpg', telemetry: '🥣 Roommate Bonding · Social Score ↑', caption: 'Rare peaceful truce with my shelter roommate between dinner shifts.', likes: 1290 },
         { day: 'Day 21', timeAgo: '9d', kind: 'cam', image: './demo/series/cola-06.jpg', telemetry: '🥣 High Perch Surveillance', caption: 'Monitoring the treat shelf from 6 feet up. Nothing gets past the void.', likes: 980 },
         { day: 'Day 18', timeAgo: '12d', kind: 'cam', image: './demo/series/cola-02.jpg', telemetry: '🥣 Feather Wand Rehab Session', caption: 'Cardio therapy! Jumping 4 feet in the air for the feather wand — zero discomfort.', likes: 1340 },
-        { day: 'Day 14', timeAgo: '16d', kind: 'recovery', image: './demo/series/cola-03.jpg', telemetry: '🩺 Day 14 · Wall Climb Energy Back', caption: 'Vet cleared me for full play after creatinine dropped back into normal range!', likes: 1190 },
-        { day: 'Day 7', timeAgo: '23d', kind: 'recovery', image: './demo/series/cola-05.jpg', telemetry: '🩺 Week 1 · Post-Catheter Rest', caption: 'Week 1 quiet recovery — drinking warm chicken broth and resting peacefully.', likes: 1260 },
+        { day: 'Day 14', timeAgo: '16d', kind: 'recovery', image: './demo/series/cola-03.jpg', telemetry: '🩺 Day 14 · Cone Off! Energy Back', caption: 'Vet cleared me to take the Elizabethan collar off after creatinine normalized!', likes: 1190 },
+        { day: 'Day 7', timeAgo: '23d', kind: 'recovery', image: './demo/series/cola-05.jpg', telemetry: '🩺 Week 1 · Post-Op Rest', caption: 'Week 1 quiet recovery — drinking warm chicken broth and resting peacefully.', likes: 1260 },
+        { day: 'Day 2', timeAgo: '28d', kind: 'recovery', image: './demo/series/vet-06.jpg', telemetry: '🩺 Day 2 · Post-Op Elizabethan Collar', caption: 'Not thrilled about the plastic lampshade cone, but surgery went smoothly and pain meds kicked in.', likes: 2040 },
         { day: 'Day 1', timeAgo: '30d', kind: 'recovery', image: './demo/series/cola-04.jpg', telemetry: '🩺 Day 1 Intake · Emergency FIC Care', caption: 'Intake portrait after emergency stabilization. Forever grateful to the Chengdu vets.', likes: 1710 },
       ],
     },
@@ -371,6 +373,60 @@
         { day: 'Day 1', timeAgo: '26d', kind: 'recovery', image: './demo/series/fiumi-01.jpg', telemetry: '🩺 Day 1 Intake · Plush Monkey Buddy', caption: 'Day 1 after dental cleanup — guarded my plush monkey all afternoon while resting.', likes: 1680 },
       ],
     },
+    {
+      id: 'mochi',
+      handle: 'mochi.hangzhou',
+      name: 'Mochi (Tuantuan)',
+      breed: 'Silver Shorthair',
+      age: '2 yrs · Own Real Cat Archive',
+      shelterId: 'hangzhou',
+      shelter: 'Hangzhou Cat Haven',
+      city: 'Hangzhou, China',
+      camName: 'Bowl Cam #2',
+      live: true,
+      isDemo: true,
+      licenseCredit: 'NineLivesCat Own Real Archive (Tuantuan) + CC0 Pet Cone Reference',
+      avatar: '../media/cat-tuantuan.jpg',
+      beforePhoto: '../media/cat-tuantuan-kitten.jpg',
+      altPhoto: './demo/series/vet-01.jpg',
+      statusTag: 'Day 84 · Tiny Kitten → 11 lb Round Boy',
+      recoveryDays: 84,
+      recoveryStage: 'Graduated Full Recovery & Cone Off 🎉',
+      comfortScore: 9.8,
+      comfortStart: 3.0,
+      mealsToday: 5,
+      weightKg: 5.4,
+      coparentCount: 33,
+      bioLines: [
+        'Own NineLivesCat real archive star: 1.2 lb kitten → 11.9 lb round legend 🎉',
+        'Survived E-collar cone era & 84-day recovery protocol',
+        'Roommate & rival of @rusty.hangzhou at Bowl Cam #2',
+      ],
+      introScript:
+        '"Hey, I\'m Mochi! Drag my Before/After slider to see me as a 1.2-pound fuzzball vs. today\'s 11.9-pound silver bowling ball. Even the plastic recovery cone couldn\'t stop my dinner sprints!"',
+      camCaption: 'Auto-detected at Bowl #2 · Freeze-dried duck raid · Comfort 9.8/10',
+      agentReplies: [
+        'From 1.2 lb soup-mug kitten to 11.9 lb silver boss — worth every wet food can!',
+        'The cone phase builds character. Glad that lampshade is retired forever 💛',
+        'Tell Rusty I already ate half the bowl while he was posing for his portrait.',
+      ],
+      labs: [
+        { code: 'A/G', label: 'Albumin / Globulin', before: '0.36', after: '0.78' },
+        { code: 'SAA', label: 'SAA Inflammation', before: '168 mg/L', after: '2.1 mg/L' },
+        { code: 'WT', label: 'Body Weight', before: '0.6 kg', after: '5.4 kg' },
+        { code: 'FGS', label: 'Facial Comfort', before: '3.0/10', after: '9.8/10' },
+      ],
+      recoveryCurve: [3.0, 4.4, 5.8, 7.1, 8.2, 9.0, 9.5, 9.8],
+      coparentWall: ['Emily W. · Brooklyn', 'Kenji S. · Seattle', 'Grace Y. · Taipei'],
+      history: [
+        { day: 'Day 84', timeAgo: '35m', kind: 'recovery', image: '../media/cat-tuantuan.jpg', telemetry: '🩺 Drag Kitten → Adult · Own Real Cat Archive', caption: 'Drag the slider to compare 1.2-lb tiny kitten Tuantuan vs. today\'s 11.9-lb round boy! Cone off, bloodwork spotless, and ready for meal #5. 🎉 #OwnRealCat #GlowUp', likes: 2940, isFeaturedFeed: true, hasCompareSlider: true, compareBefore: '../media/cat-tuantuan-kitten.jpg', compareBeforeLabel: 'Day 1 · 1.2 lb Kitten', compareAfterLabel: 'Day 84 · 11.9 lb Now', banter: [{ catId: 'rusty', text: 'Okay respect, your neck literally vanished in 84 days 😂' }] },
+        { day: 'Day 60', timeAgo: '2w', kind: 'cam', image: './demo/real-cat-bsh-1.jpg', telemetry: '🥣 Bowl Nap · Liquid Cat Confirmed', caption: 'Post-cone freedom: curled completely inside the ceramic bowl for a 4-hour nap.', likes: 1620 },
+        { day: 'Day 40', timeAgo: '1m', kind: 'cam', image: './demo/real-cat-tabby-1.jpg', telemetry: '🥣 Snack Watch · Comfort 9.1/10', caption: 'Locked onto the treat drawer with maximum amber-eye focus.', likes: 1410 },
+        { day: 'Day 21', timeAgo: '2m', kind: 'recovery', image: './demo/series/vet-02.jpg', telemetry: '🩺 Day 21 · Recovery Cone Check-In', caption: 'Watching the photographer through my clear recovery cone — only 3 days left till cone-off!', likes: 1890 },
+        { day: 'Day 12', timeAgo: '2m', kind: 'recovery', image: './demo/series/vet-01.jpg', telemetry: '🩺 Day 12 · E-Collar Sunbeam Rest', caption: 'Wearing the Elizabethan collar by the warm window after stitches check. Appetite already roaring back!', likes: 2120 },
+        { day: 'Day 1', timeAgo: '3m', kind: 'recovery', image: '../media/cat-tuantuan-kitten.jpg', telemetry: '🩺 Day 1 Intake · 1.2 lb Tiny Kitten', caption: 'Day 1 archive photo: tiny 1.2-pound silver kitten just learning how to eat warm wet food.', likes: 2680 },
+      ],
+    },
   ]
 
   // Build full 49-post registry automatically so EVERY grid tile opens a real full IG post!
@@ -428,11 +484,13 @@
 
   const REAL_CAT_CAMERA_ROLL = [
     { label: 'Rusty Wk28', url: './demo/series/jule-09.jpg' },
+    { label: 'Mochi Own', url: '../media/cat-tuantuan.jpg' },
+    { label: 'Tiedan Own 1', url: '../media/cat-tiedan-1.jpg' },
+    { label: 'Tiedan Own 2', url: '../media/cat-tiedan-2.jpg' },
     { label: 'Bella Day84', url: './demo/series/bella-08.jpg' },
-    { label: 'Ellie Patio', url: './demo/series/ellie-07.jpg' },
-    { label: 'Cola Void', url: './demo/series/cola-01.jpg' },
+    { label: 'Cola Cone', url: './demo/series/vet-06.jpg' },
+    { label: 'Ellie Scale', url: './demo/series/vet-04.jpg' },
     { label: 'Naro Flower', url: './demo/series/naro-06.jpg' },
-    { label: 'Fiumi Sun', url: './demo/series/fiumi-07.jpg' },
   ]
 
   const LIVE_CAMS = [
@@ -1879,9 +1937,9 @@
     modal.classList.remove('hidden')
     modal.innerHTML = `
       <div class="mp-dialog">
-        <div class="mp-dialog-head"><h2>📜 Open-Licensed Same-Cat Photo Credits</h2><button type="button" class="mp-close-btn" data-close-modal="infoModal">×</button></div>
+        <div class="mp-dialog-head"><h2>📜 Open-Licensed &amp; Own Real Cat Credits</h2><button type="button" class="mp-close-btn" data-close-modal="infoModal">×</button></div>
         <div class="mp-dialog-body" style="display:flex;flex-direction:column;gap:10px;font-size:13px">
-          <p style="margin:0;color:var(--muted)">To demonstrate genuine same-cat growth &amp; recovery histories with <strong>100% real camera photography and zero unauthorized scraping</strong>, all 6 DEMO profiles use Creative Commons licensed individual-cat photo series from <strong>Wikimedia Commons</strong>:</p>
+          <p style="margin:0;color:var(--muted)"><strong>DEMO PREVIEW · Open-Licensed Sample Profiles</strong> — 100% real camera cat photography with zero unauthorized scraping. Uses Wikimedia Commons CC same-cat &amp; vet recovery series + NineLivesCat's own real cat archives (Tuantuan &amp; Tiedan):</p>
           ${BASE_CATS.map((c) => `<div class="mp-lab-box"><strong>${esc(c.name)} (@${esc(c.handle)})</strong> · ${(c.history || []).length} distinct real photos<div style="color:var(--muted);font-size:12px;margin-top:2px">${esc(c.licenseCredit)}</div></div>`).join('')}
         </div>
       </div>
