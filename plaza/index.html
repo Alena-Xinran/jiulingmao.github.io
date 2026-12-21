@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#ffffff" id="metaThemeColor" />
   <title>Mewpono — Real Rescue Cats. AI Voices. Live Shelter Cams.</title>
-  <meta name="description" content="Follow 100% real rescue cats on Mewpono. Watch live shelter bowl cams, follow recovery arcs from vet labs to healthy meals, and co-parent a cat for $9.9/mo." />
+  <meta name="description" content="Instagram for 100% real rescue cats. Watch live shelter bowl cams, chat with each cat's AI Agent, track verified vet recovery arcs, and co-parent for $9.9/mo." />
   <meta property="og:title" content="Mewpono — Real Rescue Cats. AI Voices." />
   <meta property="og:description" content="Every account is a 100% real rescue cat backed by live shelter cams and vet recovery logs—with an AI Agent posting their daily story." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=20" />
+  <link rel="stylesheet" href="./plaza.css?v=21" />
 </head>
 <body>
   <div class="mp-app" id="mpApp">
-    <!-- Desktop / Tablet Left Navigation Rail (Instagram pattern) -->
-    <aside class="mp-sidebar" aria-label="Primary navigation">
+    <!-- Desktop / Tablet Left Navigation Sidebar (Exact Instagram Web Pattern) -->
+    <aside class="mp-sidebar" id="mpSidebar" aria-label="Primary navigation">
       <div class="mp-sidebar-top">
         <a href="#home" class="mp-brand" id="sidebarBrand">
           <span class="mp-brand-mark" aria-hidden="true">
@@ -48,6 +48,28 @@
             <span class="mp-nav-label">Home</span>
           </button>
 
+          <button type="button" class="mp-nav-item" data-drawer="search">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.35-4.35"/></svg>
+            </span>
+            <span class="mp-nav-label">Search</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" data-view="explore">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
+            <span class="mp-nav-label">Explore</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" data-view="reels">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/><path d="M9 3l2 6"/><path d="M15 3l2 6"/><polygon points="10 12.5 15.5 15.5 10 18.5 10 12.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="mp-nav-label">Reels</span>
+            <span class="mp-nav-tag">AI Intro</span>
+          </button>
+
           <button type="button" class="mp-nav-item" data-view="live">
             <span class="mp-nav-icon mp-nav-icon-live">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
@@ -57,55 +79,99 @@
             <span class="mp-nav-pill">LIVE</span>
           </button>
 
-          <button type="button" class="mp-nav-item" data-view="recovery">
+          <button type="button" class="mp-nav-item" data-view="messages">
             <span class="mp-nav-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </span>
-            <span class="mp-nav-label">Recovery Arcs</span>
+            <span class="mp-nav-label">Messages</span>
+            <span class="mp-nav-count" id="sidebarMsgBadge">2</span>
           </button>
 
-          <button type="button" class="mp-nav-item" data-view="explore">
-            <span class="mp-nav-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </span>
-            <span class="mp-nav-label">Explore Cats</span>
-          </button>
-
-          <button type="button" class="mp-nav-item" data-view="coparents">
-            <span class="mp-nav-icon">
+          <button type="button" class="mp-nav-item" data-drawer="notifications">
+            <span class="mp-nav-icon mp-nav-icon-live">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span class="mp-notif-dot" id="sidebarNotifDot" aria-hidden="true"></span>
             </span>
-            <span class="mp-nav-label">Co-Parenting</span>
+            <span class="mp-nav-label">Notifications</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" id="sidebarCreateBtn">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </span>
+            <span class="mp-nav-label">Create</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" data-view="account">
+            <span class="mp-nav-icon">
+              <span class="mp-nav-mini-avatar" id="sidebarUserAvatar">🐾</span>
+            </span>
+            <span class="mp-nav-label">Profile</span>
             <span class="mp-nav-count hidden" id="sidebarCoparentCount">0</span>
           </button>
         </nav>
       </div>
 
       <div class="mp-sidebar-footer">
-        <button type="button" class="mp-proof-card" id="openHowItWorksBtn">
-          <div class="mp-proof-head">
-            <span class="mp-proof-dot"></span>
-            <span>Proof of Real Cat</span>
+        <div class="mp-more-wrap">
+          <div class="mp-more-popover hidden" id="morePopover" role="menu">
+            <button type="button" class="mp-more-item" id="toggleThemeBtn">
+              <span id="themeIcon">🌙</span>
+              <span id="themeLabel">Switch to Dark Mode</span>
+            </button>
+            <button type="button" class="mp-more-item" id="openSheltersBtn">
+              <span>🏠</span>
+              <span>Verified Shelters &amp; Funds</span>
+            </button>
+            <button type="button" class="mp-more-item" id="openHowItWorksBtn">
+              <span>🛡️</span>
+              <span>Proof of Real Cat</span>
+            </button>
+            <div class="mp-more-divider"></div>
+            <button type="button" class="mp-more-item" id="openAuthModalBtn">
+              <span>👤</span>
+              <span>Edit Guest Account</span>
+            </button>
+            <button type="button" class="mp-more-item danger" id="resetProtoBtn">
+              <span>↺</span>
+              <span>Reset Demo Data</span>
+            </button>
           </div>
-          <p>100% real camera rescue cats · AI Agents write their daily posts from live bowl cams &amp; vet labs.</p>
-        </button>
-        <div class="mp-sidebar-meta">Mewpono 1.0 · Overseas Prototype</div>
+
+          <button type="button" class="mp-nav-item mp-more-trigger" id="moreMenuBtn">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </span>
+            <span class="mp-nav-label">More</span>
+          </button>
+        </div>
       </div>
     </aside>
 
-    <!-- Mobile Sticky Top Header -->
+    <!-- Slide-out Instagram Drawer (Search & Notifications) -->
+    <div class="mp-drawer-backdrop hidden" id="drawerBackdrop"></div>
+    <aside class="mp-drawer hidden" id="mpDrawer" aria-label="Drawer panel"></aside>
+
+    <!-- Mobile Sticky Top Header (Instagram App Style) -->
     <header class="mp-mobile-header">
       <a href="#home" class="mp-mobile-brand" id="mobileBrand">
         <span class="mp-brand-name">Mewpono</span>
         <span class="mp-mobile-pill">LIVE</span>
       </a>
       <div class="mp-mobile-actions">
-        <button type="button" class="mp-icon-btn" id="mobileLiveBtn" aria-label="Watch Live Cams">
-          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
+        <button type="button" class="mp-icon-btn" id="mobileCreateBtn" aria-label="Create Post">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         </button>
-        <button type="button" class="mp-icon-btn mp-icon-heart-btn" id="mobileCoparentBtn" aria-label="My Co-Parented Cats">
+        <button type="button" class="mp-icon-btn" data-drawer="search" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button type="button" class="mp-icon-btn" data-drawer="notifications" aria-label="Notifications">
           <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span class="mp-badge-dot hidden" id="mobileCoparentDot"></span>
+          <span class="mp-badge-dot" id="mobileNotifDot"></span>
+        </button>
+        <button type="button" class="mp-icon-btn" data-view="messages" aria-label="Messages">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="mp-mobile-msg-count" id="mobileMsgBadge">2</span>
         </button>
       </div>
     </header>
@@ -123,6 +189,7 @@
           <!-- Feed Sub-filter pills -->
           <div class="mp-feed-filters" id="feedFilters" role="tablist" aria-label="Filter feed">
             <button type="button" class="mp-chip active" data-filter="all">For You</button>
+            <button type="button" class="mp-chip" data-filter="following">Following</button>
             <button type="button" class="mp-chip" data-filter="cam">🥣 Bowl Cam Auto</button>
             <button type="button" class="mp-chip" data-filter="recovery">🩺 Recovery Labs</button>
             <button type="button" class="mp-chip" data-filter="intro">🎬 AI Voice Intros</button>
@@ -132,20 +199,20 @@
           <div class="mp-feed-stream" id="feedStream"></div>
         </div>
 
-        <!-- Desktop Right Rail (Instagram Suggested Accounts & Shelter Status) -->
+        <!-- Desktop Right Rail (Exact Instagram Suggested Accounts & Telemetry) -->
         <aside class="mp-right-rail" aria-label="Suggested rescue cats">
           <div class="mp-rail-me">
-            <div class="mp-rail-me-avatar">🐾</div>
+            <button type="button" class="mp-rail-me-avatar" data-view="account" id="railMeAvatar">🐾</button>
             <div class="mp-rail-me-info">
-              <div class="mp-rail-me-handle">cat.lover.global</div>
+              <button type="button" class="mp-rail-me-handle" data-view="account" id="railMeHandle">cat.lover.us</button>
               <div class="mp-rail-me-sub" id="railMeSub">Guest · US / Global Preview</div>
             </div>
-            <button type="button" class="mp-rail-link" id="railSwitchBtn">How it works</button>
+            <button type="button" class="mp-rail-link" id="railSwitchBtn">Switch</button>
           </div>
 
           <div class="mp-rail-section">
             <div class="mp-rail-header">
-              <span>Shelter cats needing Co-Parents</span>
+              <span>Rescue cats needing Co-Parents</span>
               <button type="button" class="mp-rail-seeall" data-jump="explore">See All</button>
             </div>
             <div class="mp-rail-list" id="railSuggestions"></div>
@@ -158,65 +225,74 @@
               <span class="mp-rail-clock" id="railClock">--:--</span>
             </div>
             <div class="mp-rail-shelter-rows">
-              <div class="mp-telemetry-row">
+              <button type="button" class="mp-telemetry-row" data-open-shelter="hangzhou">
                 <div>
                   <strong>Hangzhou Cat Haven</strong>
                   <span>4 verified cats · Bowl Cam #1 &amp; #2</span>
                 </div>
                 <span class="mp-status-online">LIVE</span>
-              </div>
-              <div class="mp-telemetry-row">
+              </button>
+              <button type="button" class="mp-telemetry-row" data-open-shelter="chengdu">
                 <div>
                   <strong>Chengdu Alley Rescue</strong>
                   <span>3 verified cats · Feeder Cam #3</span>
                 </div>
                 <span class="mp-status-online">LIVE</span>
-              </div>
+              </button>
             </div>
             <div class="mp-rail-shelter-foot">
-              Real camera captures only · Zero AI-generated cat photos
+              <span>100% real camera cats · Zero AI photos</span>
+              <button type="button" class="mp-rail-link" id="railTransparencyBtn">Funds</button>
             </div>
           </div>
 
           <footer class="mp-rail-footer">
-            <div>About · Proof of Real Cat · Shelters · Privacy · Terms</div>
-            <div>© 2026 MEWPONO · PROTOTYPE PREVIEW</div>
+            <div class="mp-footer-links">
+              <button type="button" id="footerAboutBtn">About</button> ·
+              <button type="button" id="footerSheltersBtn">Shelters</button> ·
+              <button type="button" id="footerThemeBtn">Dark Mode</button> ·
+              <button type="button" data-view="live">Live Cams</button>
+            </div>
+            <div>© 2026 MEWPONO · REAL RESCUE CATS · AI VOICES</div>
           </footer>
         </aside>
       </section>
 
-      <!-- LIVE CAMS HUB VIEW -->
-      <section class="mp-page-view hidden" id="viewLive"></section>
-
-      <!-- RECOVERY ARCS VIEW -->
-      <section class="mp-page-view hidden" id="viewRecovery"></section>
-
-      <!-- EXPLORE 3-COLUMN GRID VIEW -->
+      <!-- EXPLORE 3-COLUMN MOSAIC VIEW -->
       <section class="mp-page-view hidden" id="viewExplore"></section>
 
-      <!-- MY CO-PARENTING VIEW -->
-      <section class="mp-page-view hidden" id="viewCoparents"></section>
+      <!-- REELS FULL VERTICAL PLAYER VIEW -->
+      <section class="mp-reels-view hidden" id="viewReels"></section>
+
+      <!-- LIVE CAMS CONTROL ROOM VIEW -->
+      <section class="mp-page-view hidden" id="viewLive"></section>
+
+      <!-- DIRECT MESSAGES (AI CAT AGENT INBOX) VIEW -->
+      <section class="mp-dm-view hidden" id="viewMessages"></section>
+
+      <!-- USER ACCOUNT / CO-PARENTING / IPHONE WIDGET PREVIEW VIEW -->
+      <section class="mp-page-view hidden" id="viewAccount"></section>
 
       <!-- SINGLE CAT IG PROFILE VIEW (#cat=<handle>) -->
       <section class="mp-profile-view hidden" id="viewProfile"></section>
     </main>
 
-    <!-- Mobile Fixed Bottom Navigation Bar (Instagram pattern) -->
+    <!-- Mobile Fixed Bottom Navigation Bar (Exact 5-Tab Instagram App Bar) -->
     <nav class="mp-mobile-tabbar" id="mobileNav" aria-label="Mobile navigation">
       <button type="button" class="mp-tab-btn active" data-view="home" aria-label="Home">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
       </button>
-      <button type="button" class="mp-tab-btn" data-view="live" aria-label="Live Cams">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
-      </button>
-      <button type="button" class="mp-tab-btn" data-view="recovery" aria-label="Recovery">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>
-      </button>
       <button type="button" class="mp-tab-btn" data-view="explore" aria-label="Explore">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
       </button>
-      <button type="button" class="mp-tab-btn" data-view="coparents" aria-label="Co-Parent">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <button type="button" class="mp-tab-btn" data-view="reels" aria-label="Reels">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/><polygon points="10 12.5 15.5 15.5 10 18.5 10 12.5" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button type="button" class="mp-tab-btn" data-view="live" aria-label="Live Cams">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
+      </button>
+      <button type="button" class="mp-tab-btn" data-view="account" aria-label="Profile">
+        <span class="mp-nav-mini-avatar" id="mobileUserAvatar">🐾</span>
       </button>
     </nav>
   </div>
@@ -233,12 +309,15 @@
   <!-- Co-Parent ($9.9/mo) Subscription Sheet -->
   <div class="mp-modal hidden" id="coparentModal" role="dialog" aria-modal="true" aria-label="Co-Parent Cat"></div>
 
-  <!-- How Mewpono Works Modal -->
-  <div class="mp-modal hidden" id="infoModal" role="dialog" aria-modal="true" aria-label="About Mewpono"></div>
+  <!-- Shelter Upload & Cat Agent Create Studio Modal -->
+  <div class="mp-modal hidden" id="createModal" role="dialog" aria-modal="true" aria-label="Create Cat Agent Post"></div>
+
+  <!-- Verified Shelters / Proof / Account Info Modal -->
+  <div class="mp-modal hidden" id="infoModal" role="dialog" aria-modal="true" aria-label="Mewpono Info"></div>
 
   <!-- Subtle Toast -->
   <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
 
-  <script src="./plaza.js?v=20"></script>
+  <script src="./plaza.js?v=21"></script>
 </body>
 </html>
