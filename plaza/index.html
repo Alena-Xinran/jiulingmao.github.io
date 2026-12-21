@@ -1,338 +1,244 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#faf8ed" />
-  <title>九龄广场 ｜ 每只毛孩子的故事画册与病历年表</title>
-  <meta name="description" content="以单只宠物为单位的生命画册：沿着时间翻看猫猫、狗狗、异宠的真实日常与化验单康复年表。" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Mewpono — Real Rescue Cats. AI Voices. Live Shelter Cams.</title>
+  <meta name="description" content="Follow 100% real rescue cats on Mewpono. Watch live shelter bowl cams, follow recovery arcs from vet labs to healthy meals, and co-parent a cat for $9.9/mo." />
+  <meta property="og:title" content="Mewpono — Real Rescue Cats. AI Voices." />
+  <meta property="og:description" content="Every account is a 100% real rescue cat backed by live shelter cams and vet recovery logs—with an AI Agent posting their daily story." />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=11" />
+  <link rel="stylesheet" href="./plaza.css?v=20" />
 </head>
 <body>
-  <!-- SVG 共享纯想风鼓肚老电视弧形画框剪裁定义 -->
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
-    <defs>
-      <clipPath id="tv-curve-clip" clipPathUnits="objectBoundingBox">
-        <path d="M.5 .003 C.945 .003 .997 .003 .997 .24 L.997 .76 C.997 .997 .945 .997 .5 .997 C.055 .997 .003 .997 .003 .76 L.003 .24 C.003 .003 .055 .003 .5 .003Z"></path>
-      </clipPath>
-    </defs>
-  </svg>
-
-  <!-- 悬浮于手绘水彩小镇之上的暖宣纸画册 (.x-paper-shell) -->
-  <div class="x-paper-shell">
-    <!-- 顶部极简纸面书眉导航 (.x-masthead) -->
-    <header class="x-header">
-      <div class="x-header-inner">
-        <a class="x-brand" href="#top" id="brandHome">
-          <img src="../logo.png" alt="九龄" />
-          <span>九龄广场</span>
+  <div class="mp-app" id="mpApp">
+    <!-- Desktop / Tablet Left Navigation Rail (Instagram pattern) -->
+    <aside class="mp-sidebar" aria-label="Primary navigation">
+      <div class="mp-sidebar-top">
+        <a href="#home" class="mp-brand" id="sidebarBrand">
+          <span class="mp-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <rect width="32" height="32" rx="9" fill="url(#mpBrandGrad)" />
+              <path d="M9.5 11.5L11.5 15.5C12.7 14.8 14.3 14.5 16 14.5C17.7 14.5 19.3 14.8 20.5 15.5L22.5 11.5C23 10.5 24.5 10.9 24.4 12L23.8 18.2C23.5 22 20.3 24.5 16 24.5C11.7 24.5 8.5 22 8.2 18.2L7.6 12C7.5 10.9 9 10.5 9.5 11.5Z" fill="#fff"/>
+              <circle cx="13.2" cy="18.6" r="1.25" fill="#1c1e21"/>
+              <circle cx="18.8" cy="18.6" r="1.25" fill="#1c1e21"/>
+              <path d="M14.7 20.8C15.2 21.4 16.8 21.4 17.3 20.8" stroke="#ff4d6d" stroke-width="1.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="mpBrandGrad" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f58529"/>
+                  <stop offset="0.5" stop-color="#dd2a7b"/>
+                  <stop offset="1" stop-color="#8134af"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="mp-brand-text">
+            <span class="mp-brand-name">Mewpono</span>
+            <span class="mp-brand-sub">Real Cats · AI Voices</span>
+          </span>
         </a>
 
-        <!-- 一级主导航（纯想风书眉文字：晒娃画册 / 病友年表 / 免费领粮） -->
-        <nav class="x-channels" id="zoneBar" aria-label="主分区"></nav>
+        <nav class="mp-nav" id="desktopNav">
+          <button type="button" class="mp-nav-item active" data-view="home">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+            </span>
+            <span class="mp-nav-label">Home</span>
+          </button>
 
-        <!-- 四物种胶囊：全部 / 猫猫 / 狗狗 / 异宠 -->
-        <div class="x-species-switch" id="globalSpeciesBar" role="tablist" aria-label="物种筛选">
-          <button type="button" class="x-sp-btn active" data-sp="all">全部</button>
-          <button type="button" class="x-sp-btn" data-sp="cat">猫猫</button>
-          <button type="button" class="x-sp-btn" data-sp="dog">狗狗</button>
-          <button type="button" class="x-sp-btn" data-sp="exotic">异宠</button>
-        </div>
+          <button type="button" class="mp-nav-item" data-view="live">
+            <span class="mp-nav-icon mp-nav-icon-live">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
+              <span class="mp-live-dot" aria-hidden="true"></span>
+            </span>
+            <span class="mp-nav-label">Live Cams</span>
+            <span class="mp-nav-pill">LIVE</span>
+          </button>
 
-        <div class="x-search" id="searchBoxWrap">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
-          <input type="search" id="searchInput" placeholder="搜宠物名、品种、症状…" />
-          <button type="button" id="searchClearBtn" class="x-clear hidden" aria-label="清除">×</button>
-        </div>
+          <button type="button" class="mp-nav-item" data-view="recovery">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>
+            </span>
+            <span class="mp-nav-label">Recovery Arcs</span>
+          </button>
 
-        <div class="x-actions">
-          <button type="button" class="x-publish-btn" id="topPublishBtn">+ 记一笔</button>
-          <div id="authArea"></div>
-        </div>
+          <button type="button" class="mp-nav-item" data-view="explore">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
+            <span class="mp-nav-label">Explore Cats</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" data-view="coparents">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <span class="mp-nav-label">Co-Parenting</span>
+            <span class="mp-nav-count hidden" id="sidebarCoparentCount">0</span>
+          </button>
+        </nav>
       </div>
 
-      <!-- 二级子话题列表 -->
-      <div class="x-subtags-wrap" id="subtagWrap">
-        <nav class="x-subtags" id="subtagBar" aria-label="话题子列表"></nav>
+      <div class="mp-sidebar-footer">
+        <button type="button" class="mp-proof-card" id="openHowItWorksBtn">
+          <div class="mp-proof-head">
+            <span class="mp-proof-dot"></span>
+            <span>Proof of Real Cat</span>
+          </div>
+          <p>100% real camera rescue cats · AI Agents write their daily posts from live bowl cams &amp; vet labs.</p>
+        </button>
+        <div class="mp-sidebar-meta">Mewpono 1.0 · Overseas Prototype</div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sticky Top Header -->
+    <header class="mp-mobile-header">
+      <a href="#home" class="mp-mobile-brand" id="mobileBrand">
+        <span class="mp-brand-name">Mewpono</span>
+        <span class="mp-mobile-pill">LIVE</span>
+      </a>
+      <div class="mp-mobile-actions">
+        <button type="button" class="mp-icon-btn" id="mobileLiveBtn" aria-label="Watch Live Cams">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
+        </button>
+        <button type="button" class="mp-icon-btn mp-icon-heart-btn" id="mobileCoparentBtn" aria-label="My Co-Parented Cats">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="mp-badge-dot hidden" id="mobileCoparentDot"></span>
+        </button>
       </div>
     </header>
 
-    <main class="x-main" id="top">
-      <!-- 视图 A：广场主展厅（顶部可一键点进任意毛孩子画册 + 温润纸本瀑布流） -->
-      <section id="feedView">
-        <!-- 广场入驻毛孩子快捷画廊条（点击任一圆形实拍头像立刻打开它的纯想风生命画册！） -->
-        <div class="x-resident-strip" id="residentPetsStrip"></div>
-
-        <div id="feedLoading" class="x-state">
-          <div class="x-spinner"></div>
-        </div>
-
-        <div id="feedEmpty" class="x-state hidden"></div>
-
-        <div id="feedGrid" class="x-waterfall"></div>
-
-        <div class="x-more-wrap">
-          <button type="button" id="loadMoreBtn" class="x-ghost-btn hidden">翻看更多</button>
-        </div>
-      </section>
-
-      <!-- 视图 B：🐾 单只宠物的「纯想风 · 生命画册与健康年表」独立主页！ -->
-      <section id="petHomeView" class="hidden">
-        <div class="x-pethome-back">
-          <button type="button" class="x-ghost-btn sm" id="petHomeBackBtn">← 回到广场总览</button>
-        </div>
-
-        <!-- 1:1 致敬 chunxiang.ai 的顶部宠物名片 + 左鼓肚老电视弧形画册/时间刻度尺/生命折线图 + 右侧目录与成就勋章 -->
-        <div id="petHomeHeader"></div>
-
-        <div class="x-pethome-section-head">
-          <div class="x-pethome-tabs" id="petHomeTabs">
-            <button type="button" class="x-ptab active" data-ptab="all">全部手记</button>
-            <button type="button" class="x-ptab" data-ptab="daily">晒娃日常</button>
-            <button type="button" class="x-ptab" data-ptab="medical">病历年表</button>
+    <!-- Main Content Viewport -->
+    <main class="mp-main" id="mpMain">
+      <!-- HOME FEED VIEW -->
+      <section class="mp-home-layout" id="viewHome">
+        <div class="mp-feed-col">
+          <!-- IG Stories Tray: Live Shelter & Bowl Cams + AI Intros -->
+          <div class="mp-stories-wrap" aria-label="Live rescue cat stories">
+            <div class="mp-stories-track" id="storiesTrack"></div>
           </div>
+
+          <!-- Feed Sub-filter pills -->
+          <div class="mp-feed-filters" id="feedFilters" role="tablist" aria-label="Filter feed">
+            <button type="button" class="mp-chip active" data-filter="all">For You</button>
+            <button type="button" class="mp-chip" data-filter="cam">🥣 Bowl Cam Auto</button>
+            <button type="button" class="mp-chip" data-filter="recovery">🩺 Recovery Labs</button>
+            <button type="button" class="mp-chip" data-filter="intro">🎬 AI Voice Intros</button>
+          </div>
+
+          <!-- Instagram Feed Stream -->
+          <div class="mp-feed-stream" id="feedStream"></div>
         </div>
 
-        <div id="petHomeEmpty" class="x-state hidden"></div>
-        <div id="petHomeGrid" class="x-waterfall"></div>
-      </section>
-
-      <!-- 视图 C：🎁 极简免费领粮 & 短剧选角 -->
-      <section id="campaignsView" class="hidden">
-        <div id="myPetsBannerSlot"></div>
-        <div id="campaignList" class="x-camp-grid"></div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 手机底部发帖悬浮钮 -->
-  <button type="button" class="x-fab" id="mobileFabBtn" aria-label="记一笔">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-  </button>
-
-  <!-- 笔记详情（暖宣纸书页左图右文） -->
-  <div id="detailModal" class="x-overlay hidden" role="dialog" aria-modal="true">
-    <div class="x-note-modal">
-      <div class="x-note-media-stage" id="detailMediaStage"></div>
-
-      <div class="x-note-right">
-        <div class="x-sheet-top">
-          <button type="button" class="x-icon-btn" id="detailCloseBtn" aria-label="返回">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <div class="x-sheet-author" id="detailAuthorTop" title="点击打开TA的生命画册"></div>
-          <div class="x-sheet-top-right">
-            <button type="button" class="x-text-btn" id="detailShareBtn">分享</button>
-            <button type="button" class="x-text-btn danger hidden" id="detailDeleteBtn">删除</button>
+        <!-- Desktop Right Rail (Instagram Suggested Accounts & Shelter Status) -->
+        <aside class="mp-right-rail" aria-label="Suggested rescue cats">
+          <div class="mp-rail-me">
+            <div class="mp-rail-me-avatar">🐾</div>
+            <div class="mp-rail-me-info">
+              <div class="mp-rail-me-handle">cat.lover.global</div>
+              <div class="mp-rail-me-sub" id="railMeSub">Guest · US / Global Preview</div>
+            </div>
+            <button type="button" class="mp-rail-link" id="railSwitchBtn">How it works</button>
           </div>
-        </div>
 
-        <div class="x-detail-scroll" id="detailBody"></div>
-
-        <form id="commentBarForm" class="x-comment-bar">
-          <input type="text" id="commentBarInput" maxlength="800" placeholder="写下你的留言或同病经验…" />
-          <button type="button" class="x-bar-action" id="barLikeBtn">
-            <span id="barLikeIcon">♡</span>
-            <span id="barLikeCount">0</span>
-          </button>
-          <button type="submit" class="x-send-btn" id="barSendBtn">发送</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- 发动态弹窗 -->
-  <div id="publishModal" class="x-overlay hidden" role="dialog" aria-modal="true">
-    <div class="x-pub-sheet">
-      <div class="x-sheet-top">
-        <button type="button" class="x-text-btn" id="publishCloseBtn">取消</button>
-        <div class="x-pub-modes" id="pubModeTabs">
-          <button type="button" class="x-pmode active" data-mode="image">🖼️ 图文</button>
-          <button type="button" class="x-pmode" data-mode="video">🎬 视频</button>
-          <button type="button" class="x-pmode" data-mode="text">✍️ 纸签</button>
-        </div>
-        <button type="button" class="x-publish-btn sm" id="publishSubmitTopBtn">发布</button>
-      </div>
-
-      <form id="publishForm" class="x-pub-body">
-        <div class="x-pet-picker-bar" id="pubPetPickerBar"></div>
-
-        <div class="x-pub-meta-row">
-          <div class="x-zone-switch" id="pubSpeciesSwitch">
-            <button type="button" class="x-zpill active" data-psp="cat">🐱 猫猫</button>
-            <button type="button" class="x-zpill" data-psp="dog">🐶 狗狗</button>
-            <button type="button" class="x-zpill" data-psp="exotic">🐰 异宠</button>
+          <div class="mp-rail-section">
+            <div class="mp-rail-header">
+              <span>Shelter cats needing Co-Parents</span>
+              <button type="button" class="mp-rail-seeall" data-jump="explore">See All</button>
+            </div>
+            <div class="mp-rail-list" id="railSuggestions"></div>
           </div>
-          <div class="x-zone-switch" id="pubZoneSwitch">
-            <button type="button" class="x-zpill active" data-sec="daily">📸 晒娃</button>
-            <button type="button" class="x-zpill" data-sec="medical">🏥 真实病历</button>
-          </div>
-        </div>
 
-        <div id="pubPaneImage" class="x-pub-pane">
-          <div class="x-uploader-row" id="pubImageList">
-            <label class="x-add-photo" id="pubUploadTrigger">
-              <input type="file" id="pubFileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <span>传实拍图</span>
-            </label>
-          </div>
-          <div id="pubAiHint" class="x-ai-hint hidden"></div>
-        </div>
-
-        <div id="pubPaneVideo" class="x-pub-pane hidden">
-          <div id="videoEmptyBox">
-            <label class="x-video-drop">
-              <input type="file" id="pubVideoInput" accept="video/mp4,video/quicktime,video/webm,video/*" hidden />
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></svg>
-              <strong>上传实拍短视频</strong>
-              <span>MP4 / MOV（60MB 以内）</span>
-            </label>
-          </div>
-          <div id="videoPreviewBox" class="x-video-preview hidden">
-            <video id="pubVideoPlayer" controls playsinline></video>
-            <button type="button" class="x-video-remove" id="removeVideoBtn">更换</button>
-          </div>
-        </div>
-
-        <div id="pubPaneText" class="x-pub-pane hidden">
-          <div class="x-poster-stage cream" id="posterPreview">
-            <textarea id="pubCoverText" maxlength="60" rows="3" placeholder="在纸签上写一句话…"></textarea>
-          </div>
-          <div class="x-color-dots" id="posterColorDots">
-            <button type="button" class="x-cdot cream active" data-style="cream"></button>
-            <button type="button" class="x-cdot oat" data-style="oat"></button>
-            <button type="button" class="x-cdot mint" data-style="mint"></button>
-            <button type="button" class="x-cdot peach" data-style="peach"></button>
-            <button type="button" class="x-cdot sky" data-style="sky"></button>
-            <button type="button" class="x-cdot berry" data-style="berry"></button>
-          </div>
-        </div>
-
-        <input type="text" id="pubTitle" class="x-clean-title" maxlength="28" placeholder="简短标题（6-14字）" />
-        <textarea id="pubStory" class="x-clean-story" rows="3" maxlength="3000" placeholder="记录此刻的故事或就诊经过…"></textarea>
-
-        <div class="x-aigc-bar">
-          <div class="x-aigc-styles" id="aigcStylePills">
-            <button type="button" class="x-astyle active" data-st="cat_diary" id="firstPersonStyleBtn">🐱 宠物口吻</button>
-            <button type="button" class="x-astyle" data-st="hezu_drama">📖 晚风散文</button>
-            <button type="button" class="x-astyle" data-st="medical_clear">📋 清晰病历</button>
-          </div>
-          <button type="button" class="x-aigc-btn" id="runAiWriteBtn">✨ AI 润色</button>
-        </div>
-
-        <div class="x-pick-block">
-          <div class="x-status-pills hidden" id="pubStatusPills">
-            <button type="button" class="x-pill active" data-val="help">🆘 求支招</button>
-            <button type="button" class="x-pill" data-val="recovered">🎉 已康复</button>
-            <button type="button" class="x-pill" data-val="treating">💊 治疗中</button>
-          </div>
-          <div class="x-tag-pills" id="pubTagPills"></div>
-        </div>
-
-        <details class="x-more-details" id="pubExtraDetails">
-          <summary>补充宠物名 / 花费 / 方案（选填）</summary>
-          <div class="x-opt-grid">
-            <input type="text" id="pubCatInfo" maxlength="20" placeholder="宠物名字（自动建画册）" />
-            <input type="text" id="pubBreedInfo" maxlength="20" placeholder="品种（如英短/柯基/垂耳兔）" />
-            <input type="number" id="pubCost" min="0" placeholder="花费金额 (元)" />
-            <input type="text" id="pubMeds" maxlength="300" placeholder="在吃口粮或用药方案" />
-          </div>
-        </details>
-      </form>
-    </div>
-  </div>
-
-  <!-- 🐾 创建/编辑《宠物生命画册》弹窗 -->
-  <div id="passportModal" class="x-overlay hidden" role="dialog" aria-modal="true">
-    <div class="x-pub-sheet" style="max-width:430px">
-      <div class="x-sheet-top">
-        <button type="button" class="x-text-btn" id="passportCloseBtn">取消</button>
-        <strong id="petModalTitle">🐾 创建宠物画册</strong>
-        <button type="button" class="x-publish-btn sm" id="passportSaveTopBtn">保存</button>
-      </div>
-      <form id="passportForm" class="x-pub-body">
-        <div class="x-zone-switch" id="passSpeciesSwitch">
-          <button type="button" class="x-zpill active" data-pass-sp="cat">🐱 猫猫</button>
-          <button type="button" class="x-zpill" data-pass-sp="dog">🐶 狗狗</button>
-          <button type="button" class="x-zpill" data-pass-sp="exotic">🐰 异宠</button>
-        </div>
-
-        <div class="x-pass-photo-row">
-          <label class="x-add-photo" id="passPhotoTrigger">
-            <input type="file" id="passPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
-            <img id="passPhotoPreview" class="hidden" src="" alt="" />
-            <span id="passPhotoLabel">📸 传头像</span>
-          </label>
-          <div class="x-pass-inputs">
-            <input type="text" id="passCatName" required maxlength="20" placeholder="宠物名字 *（如：豆包 / 栗子）" />
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <input type="text" id="passCatBreed" required maxlength="20" placeholder="品种 *（英短/柯基/兔）" />
-              <input type="text" id="passCatAge" maxlength="16" placeholder="年龄（如 2岁）" />
+          <div class="mp-rail-shelter-box">
+            <div class="mp-rail-shelter-title">
+              <span class="mp-live-dot"></span>
+              <span>Live Shelter Telemetry</span>
+              <span class="mp-rail-clock" id="railClock">--:--</span>
+            </div>
+            <div class="mp-rail-shelter-rows">
+              <div class="mp-telemetry-row">
+                <div>
+                  <strong>Hangzhou Cat Haven</strong>
+                  <span>4 verified cats · Bowl Cam #1 &amp; #2</span>
+                </div>
+                <span class="mp-status-online">LIVE</span>
+              </div>
+              <div class="mp-telemetry-row">
+                <div>
+                  <strong>Chengdu Alley Rescue</strong>
+                  <span>3 verified cats · Feeder Cam #3</span>
+                </div>
+                <span class="mp-status-online">LIVE</span>
+              </div>
+            </div>
+            <div class="mp-rail-shelter-foot">
+              Real camera captures only · Zero AI-generated cat photos
             </div>
           </div>
-        </div>
 
-        <input type="text" class="x-std-inp" id="passBio" maxlength="60" placeholder="一句话题词（如：底盘超低小电臀 · 最爱防滑草坪）" />
-        <input type="text" class="x-std-inp" id="passFoodBrand" maxlength="50" placeholder="正在吃的主粮/牧草品牌" />
-      </form>
-    </div>
+          <footer class="mp-rail-footer">
+            <div>About · Proof of Real Cat · Shelters · Privacy · Terms</div>
+            <div>© 2026 MEWPONO · PROTOTYPE PREVIEW</div>
+          </footer>
+        </aside>
+      </section>
+
+      <!-- LIVE CAMS HUB VIEW -->
+      <section class="mp-page-view hidden" id="viewLive"></section>
+
+      <!-- RECOVERY ARCS VIEW -->
+      <section class="mp-page-view hidden" id="viewRecovery"></section>
+
+      <!-- EXPLORE 3-COLUMN GRID VIEW -->
+      <section class="mp-page-view hidden" id="viewExplore"></section>
+
+      <!-- MY CO-PARENTING VIEW -->
+      <section class="mp-page-view hidden" id="viewCoparents"></section>
+
+      <!-- SINGLE CAT IG PROFILE VIEW (#cat=<handle>) -->
+      <section class="mp-profile-view hidden" id="viewProfile"></section>
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (Instagram pattern) -->
+    <nav class="mp-mobile-tabbar" id="mobileNav" aria-label="Mobile navigation">
+      <button type="button" class="mp-tab-btn active" data-view="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      </button>
+      <button type="button" class="mp-tab-btn" data-view="live" aria-label="Live Cams">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3v-4z"/></svg>
+      </button>
+      <button type="button" class="mp-tab-btn" data-view="recovery" aria-label="Recovery">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>
+      </button>
+      <button type="button" class="mp-tab-btn" data-view="explore" aria-label="Explore">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      </button>
+      <button type="button" class="mp-tab-btn" data-view="coparents" aria-label="Co-Parent">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+    </nav>
   </div>
 
-  <!-- 隐私打码画板 -->
-  <div id="maskModal" class="x-overlay hidden" role="dialog" aria-modal="true">
-    <div class="x-mask-sheet">
-      <div class="x-sheet-top">
-        <button type="button" class="x-text-btn" id="maskCancelBtn">取消</button>
-        <strong>涂抹遮挡姓名电话</strong>
-        <button type="button" class="x-publish-btn sm" id="maskSaveBtn">完成</button>
-      </div>
-      <div class="x-canvas-box">
-        <canvas id="maskCanvas"></canvas>
-      </div>
-      <div class="x-mask-bottom">
-        <span>在化验单姓名/电话处滑动涂黑</span>
-        <button type="button" class="x-text-btn" id="maskResetBtn">重涂</button>
-      </div>
-    </div>
-  </div>
+  <!-- Full-Screen 9:16 IG Story / AI Voice Intro / Live Bowl Cam Viewer -->
+  <div class="mp-story-modal hidden" id="storyModal" role="dialog" aria-modal="true" aria-label="Cat Story Viewer"></div>
 
-  <!-- 登录弹窗 -->
-  <div id="loginModal" class="x-overlay hidden" role="dialog" aria-modal="true">
-    <div class="x-login-box">
-      <div class="x-login-head">
-        <strong>登录九龄广场</strong>
-        <button type="button" class="x-close" id="loginCloseBtn">×</button>
-      </div>
-      <div class="x-login-tabs" id="loginTabs">
-        <button type="button" class="active" data-mode="otp">邮箱免密</button>
-        <button type="button" class="mode-pwd" data-mode="pwd">密码登录</button>
-      </div>
+  <!-- Post Detail & Interactive Comments Modal -->
+  <div class="mp-modal hidden" id="postModal" role="dialog" aria-modal="true" aria-label="Post Details"></div>
 
-      <form id="loginOtpForm" class="x-login-form">
-        <input type="email" id="otpEmail" required placeholder="输入邮箱（新邮箱自动注册）" />
-        <div class="x-code-row">
-          <input type="text" id="otpCode" inputmode="numeric" maxlength="6" required placeholder="6位验证码" />
-          <button type="button" id="sendOtpBtn">发验证码</button>
-        </div>
-        <button type="submit" class="x-publish-btn block" id="otpSubmitBtn">进入画册</button>
-      </form>
+  <!-- Recovery Arc & Lab Comparison Modal -->
+  <div class="mp-modal hidden" id="recoveryModal" role="dialog" aria-modal="true" aria-label="Recovery Arc"></div>
 
-      <form id="loginPwdForm" class="x-login-form hidden">
-        <input type="text" id="pwdAccount" required placeholder="手机号或邮箱" />
-        <input type="password" id="pwdPass" required placeholder="登录密码" />
-        <button type="submit" class="x-publish-btn block">进入画册</button>
-      </form>
-    </div>
-  </div>
+  <!-- Co-Parent ($9.9/mo) Subscription Sheet -->
+  <div class="mp-modal hidden" id="coparentModal" role="dialog" aria-modal="true" aria-label="Co-Parent Cat"></div>
 
-  <div id="lightbox" class="x-lightbox hidden">
-    <img id="lightboxImg" src="" alt="" />
-  </div>
+  <!-- How Mewpono Works Modal -->
+  <div class="mp-modal hidden" id="infoModal" role="dialog" aria-modal="true" aria-label="About Mewpono"></div>
 
-  <div id="toast" class="x-toast hidden"></div>
+  <!-- Subtle Toast -->
+  <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
 
-  <script src="./plaza.js?v=11"></script>
+  <script src="./plaza.js?v=20"></script>
 </body>
 </html>
