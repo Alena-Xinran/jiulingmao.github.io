@@ -1395,7 +1395,7 @@
           <div class="mp-widget-card">
             <img src="${esc(widgetCat.avatar)}" alt="${esc(widgetCat.name)}" />
             <div class="mp-widget-overlay">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800"><span style="background:rgba(255,37,87,0.9);padding:2px 6px;border-radius:999px">● LIVE BOWL CAM</span><span>Mewpono</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800"><span style="background:rgba(255,37,87,0.9);padding:2px 6px;border-radius:999px">● LIVE BOWL CAM</span><img src="./brand/mewpono-icon.svg" alt="Mewpono" style="width:20px;height:20px;border-radius:5px" /></div>
               <div><div style="font-size:14px;font-weight:800">${esc(widgetCat.name)} · Comfort ${widgetCat.comfortScore}/10</div><div style="font-size:11px;opacity:0.9">🥣 ${widgetCat.mealsToday} meals today · ${esc(widgetCat.camName)}</div></div>
             </div>
           </div>
