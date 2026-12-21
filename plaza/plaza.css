@@ -365,6 +365,95 @@ img { display: block; max-width: 100%; }
   align-items: center;
 }
 
+/* ── Transparent DEMO Preview Banner & Chips ── */
+.mp-demo-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mp-demo-pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  padding: 2px 7px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .mp-demo-pill {
+  color: #fde68a;
+  background: rgba(217, 119, 6, 0.22);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.mp-demo-link {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ig-blue);
+}
+
+.mp-demo-chip {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] .mp-demo-chip {
+  color: #fde68a;
+  background: rgba(217, 119, 6, 0.25);
+}
+
+.mp-timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.mp-timeline-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
+}
+
+.mp-timeline-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mp-timeline-thumb span {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
 /* ── IG Stories Tray ── */
 .mp-stories-wrap {
   width: 100%;
@@ -1482,6 +1571,7 @@ img { display: block; max-width: 100%; }
   .mp-mobile-msg-count { position: absolute; top: -5px; right: -7px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--ig-heart); color: #fff; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 
   .mp-main { margin-left: 0; padding: 56px 0 70px; }
+  .mp-demo-banner { border-radius: 0; border-left: none; border-right: none; margin-bottom: 4px; }
   .mp-stories-wrap { padding: 6px 12px 12px; }
   .mp-feed-filters { padding: 0 12px 12px; }
   .mp-feed-stream { max-width: 100%; gap: 16px; }

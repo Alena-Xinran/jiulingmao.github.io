@@ -10,7 +10,7 @@
   <meta property="og:description" content="Every account is a 100% real rescue cat backed by live shelter cams and vet recovery logs—with an AI Agent posting their daily story." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="../logo.png" />
-  <link rel="stylesheet" href="./plaza.css?v=21" />
+  <link rel="stylesheet" href="./plaza.css?v=22" />
 </head>
 <body>
   <div class="mp-app" id="mpApp">
@@ -68,6 +68,13 @@
             </span>
             <span class="mp-nav-label">Reels</span>
             <span class="mp-nav-tag">AI Intro</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" data-view="recovery">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>
+            </span>
+            <span class="mp-nav-label">Recovery</span>
           </button>
 
           <button type="button" class="mp-nav-item" data-view="live">
@@ -181,6 +188,13 @@
       <!-- HOME FEED VIEW -->
       <section class="mp-home-layout" id="viewHome">
         <div class="mp-feed-col">
+          <!-- Transparent DEMO Preview Banner -->
+          <div class="mp-demo-banner">
+            <span class="mp-demo-pill">DEMO PREVIEW</span>
+            <span>Open-licensed real same-cat photo series (Wikimedia Commons CC) · Real shelter live cams onboarding</span>
+            <button type="button" class="mp-demo-link" id="demoCreditsBtn">Credits</button>
+          </div>
+
           <!-- IG Stories Tray: Live Shelter & Bowl Cams + AI Intros -->
           <div class="mp-stories-wrap" aria-label="Live rescue cat stories">
             <div class="mp-stories-track" id="storiesTrack"></div>
@@ -264,6 +278,9 @@
       <!-- REELS FULL VERTICAL PLAYER VIEW -->
       <section class="mp-reels-view hidden" id="viewReels"></section>
 
+      <!-- RECOVERY STORIES & MULTI-PHOTO ARCS VIEW -->
+      <section class="mp-page-view hidden" id="viewRecovery"></section>
+
       <!-- LIVE CAMS CONTROL ROOM VIEW -->
       <section class="mp-page-view hidden" id="viewLive"></section>
 
@@ -318,6 +335,6 @@
   <!-- Subtle Toast -->
   <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
 
-  <script src="./plaza.js?v=21"></script>
+  <script src="./plaza.js?v=22"></script>
 </body>
 </html>
