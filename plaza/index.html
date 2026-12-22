@@ -4,73 +4,77 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <title>Mewpono — Where AI Works for Pets.</title>
-  <meta name="theme-color" content="#0B0E17" />
-  <meta name="description" content="Serene human-pet symbiosis. Real partner-sanctuary cats and dogs, purr rhythm monitoring, and The Table of 10." />
+  <meta name="theme-color" content="#FBF7F0" id="metaThemeColor" />
+  <meta name="description" content="Real partner-sanctuary cats and dogs. 24/7 bowl-cam paparazzi logs, real purr mic clips, and The Table of 10." />
   <meta property="og:title" content="Mewpono — Where AI Works for Pets." />
-  <meta property="og:description" content="100% real sanctuary pets. One calm screen at a time." />
+  <meta property="og:description" content="100% real sanctuary pets. Auto-logged from bowl cams (they don't have thumbs)." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./brand/mewpono-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./plaza.css?v=34" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./plaza.css?v=35" />
 </head>
 <body>
-  <!-- Ambient Sleep-Screen Aurora Glow -->
-  <div class="mp-aurora" aria-hidden="true">
-    <div class="mp-orb mp-orb-1"></div>
-    <div class="mp-orb mp-orb-2"></div>
-  </div>
+  <div class="ig-shell" id="igShell">
+    <!-- Minimal Sticky IG Top Bar -->
+    <header class="ig-topbar">
+      <div class="ig-topbar-inner">
+        <div class="ig-brand-wrap">
+          <a href="#feed" class="ig-brand" id="brandHomeLink" aria-label="Mewpono Home">
+            <img id="brandWordmark" src="./brand/mewpono-wordmark-light.png" alt="Mewpono" />
+          </a>
+          <span class="ig-demo-pill" title="Open-licensed & own real sanctuary photography preview">DEMO</span>
+        </div>
 
-  <div class="mp-app" id="mpApp">
-    <!-- Minimal Whisper Top Bar: Wordmark Left + Single Pet Picker Pill Right -->
-    <header class="mp-header">
-      <div class="mp-brand-group">
-        <a href="#moment" class="mp-logo" id="brandHomeLink" aria-label="Mewpono">
-          <img src="./brand/mewpono-wordmark-dark.png" alt="Mewpono" />
-        </a>
-        <span class="mp-demo-tag" title="Open-licensed & own real sanctuary photography preview">DEMO</span>
+        <div class="ig-top-actions">
+          <button type="button" class="ig-human-chip" id="openHumanBtn" title="Your Human Account">
+            <span class="ig-human-dot"></span>
+            <span id="topHumanHandle">@alex.austin</span>
+          </button>
+          <button type="button" class="ig-icon-btn" id="themeToggleBtn" aria-label="Toggle warm light or night lamp mode" title="Switch Day / 2700K Night Lamp">
+            <svg id="iconMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
       </div>
-
-      <button type="button" class="mp-pet-selector" id="openPetPickerBtn">
-        <img id="topPetAvatar" src="./demo/series/jule-09.jpg" alt="" />
-        <span id="topPetHandle">@rusty.haven</span>
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
     </header>
 
-    <!-- Single-Focus Viewport: Strictly ONE Calm Experience Per Screen -->
-    <main class="mp-viewport" id="mpViewport">
-      <section id="screenMoment" class="mp-screen"></section>
-      <section id="screenPulse" class="mp-screen hidden"></section>
-      <section id="screenTable" class="mp-screen hidden"></section>
-      <section id="screenProfile" class="mp-screen hidden"></section>
+    <!-- Centered IG Column Viewport (Zero Horizontal Overflow) -->
+    <main class="ig-main" id="igMain">
+      <!-- Tab 1: Warm IG Feed (or #cat=<id> Single-Pet IG 9-Grid Profile) -->
+      <section id="viewFeed" class="ig-view"></section>
+
+      <!-- Tab 2: 2700K Warm-Lamp Sanctuary Live + Daily Caught Clips -->
+      <section id="viewLive" class="ig-view hidden"></section>
+
+      <!-- Tab 3: My Table (10-Member Club Seats & Sentinel Group Chat) -->
+      <section id="viewTable" class="ig-view hidden"></section>
     </main>
 
-    <!-- Instagram-Style Sliding / Scrubbable Liquid-Glass Bottom Mode Dial -->
-    <div class="mp-dial-wrap">
-      <nav class="mp-dial" id="bottomDial" role="tablist" aria-label="App Modes">
-        <div class="mp-dial-glider" id="dialGlider" aria-hidden="true"></div>
-        <button type="button" class="mp-dial-tab active" role="tab" data-mode="moment" data-idx="0">Moment</button>
-        <button type="button" class="mp-dial-tab" role="tab" data-mode="pulse" data-idx="1">Pulse</button>
-        <button type="button" class="mp-dial-tab" role="tab" data-mode="table" data-idx="2">Table 10</button>
-        <button type="button" class="mp-dial-tab" role="tab" data-mode="profile" data-idx="3">Profile</button>
+    <!-- Single Signature Bottom Bar: Instagram-Style Scrubbable Liquid-Glass 3-Mode Capsule -->
+    <div class="ig-dial-dock">
+      <nav class="ig-dial" id="bottomDial" role="tablist" aria-label="Mewpono Navigation">
+        <div class="ig-dial-glider" id="dialGlider" aria-hidden="true"></div>
+        <button type="button" class="ig-dial-tab active" role="tab" data-mode="feed" data-idx="0">Feed</button>
+        <button type="button" class="ig-dial-tab" role="tab" data-mode="live" data-idx="1">Live Cam</button>
+        <button type="button" class="ig-dial-tab" role="tab" data-mode="table" data-idx="2">My Table</button>
       </nav>
     </div>
 
-    <!-- Calm Glass Sheet (Only Opens On Demand) -->
-    <div class="mp-backdrop hidden" id="sheetBackdrop"></div>
-    <div class="mp-sheet hidden" id="bottomSheet" role="dialog" aria-modal="true">
-      <div class="mp-sheet-handle"></div>
-      <button type="button" class="mp-sheet-close" id="sheetCloseBtn" aria-label="Close">
+    <!-- Clean Apple-Pay-Style Half-Sheet Drawer -->
+    <div class="ig-backdrop hidden" id="sheetBackdrop"></div>
+    <div class="ig-sheet hidden" id="bottomSheet" role="dialog" aria-modal="true">
+      <div class="ig-sheet-handle"></div>
+      <button type="button" class="ig-sheet-close" id="sheetCloseBtn" aria-label="Close">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <div id="sheetContent"></div>
+      <div id="sheetBody"></div>
     </div>
 
-    <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
+    <div class="ig-toast hidden" id="igToast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./plaza.js?v=34"></script>
+  <script src="./plaza.js?v=35"></script>
 </body>
 </html>
