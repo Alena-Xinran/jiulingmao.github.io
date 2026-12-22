@@ -688,6 +688,89 @@
   function getPostComments(post) { return (post.comments || []).concat(state.customComments[post.id] || []) }
   function getCatCoparentCount(cat) { return (cat.coparentCount || 0) + (isCoparent(cat.id) ? 1 : 0) }
 
+  // ── 4B. NFC Bracelet Styles, Monthly Physical Care Items & 10-Slot Scarcity Engine ──
+  const CARE_ITEMS = [
+    {
+      id: 'cans6',
+      icon: '🥩',
+      title: '6 Cans Chicken & Pumpkin Pate',
+      retailAnchor: '~$16 US Petco value',
+      sub: 'High-meat recovery wet food delivered to shelter',
+    },
+    {
+      id: 'kibble',
+      icon: '🍚',
+      title: '1.5 kg Baked High-Protein Kibble',
+      retailAnchor: '~$18 US retail value',
+      sub: 'Feeds your cat & shelter roommates all week',
+    },
+    {
+      id: 'deworm',
+      icon: '🛡️',
+      title: '1 Dewormer Drop + Duck Treats',
+      retailAnchor: '~$21 US retail value',
+      sub: 'Monthly parasite protection + freeze-dried snack',
+    },
+  ]
+
+  const BRACELET_STYLES = [
+    { id: 'oat', name: 'Warm Oat Jasper', bead1: '#EFE5DA', bead2: '#D8C7B5' },
+    { id: 'rose', name: 'Blush Rose Quartz', bead1: '#FADCD6', bead2: '#ECAFA5' },
+    { id: 'obsidian', name: 'Midnight Obsidian', bead1: '#35302E', bead2: '#1C1918' },
+    { id: 'sage', name: 'Healing Sage Jade', bead1: '#C5DDD0', bead2: '#8EB5A0' },
+  ]
+
+  const BASE_SLOT_MAP = { rusty: 8, bella: 10, ellie: 6, cola: 7, naro: 5, fiumi: 6, mochi: 9 }
+
+  function getCatSlotInfo(cat) {
+    const entry = state.coparentCats.find((x) => x.catId === cat.id)
+    const isExclusive = !!(entry && entry.mode === 'exclusive')
+    const customTitleName = entry && entry.customCatName ? entry.customCatName : ''
+    const base = BASE_SLOT_MAP[cat.id] != null ? BASE_SLOT_MAP[cat.id] : 4
+    const filled = isExclusive ? 10 : Math.min(10, base + (entry ? 1 : 0))
+    const left = Math.max(0, 10 - filled)
+    const overflowMate = getAllCats().find((c) => c.id !== cat.id && c.shelterId === cat.shelterId && (BASE_SLOT_MAP[c.id] || 4) < 9) || getAllCats()[2]
+    return { filled, max: 10, left, isFull: filled >= 10, isExclusive, customTitleName, overflowMate, entry }
+  }
+
+  function braceletSvg(styleId, size) {
+    const st = BRACELET_STYLES.find((s) => s.id === styleId) || BRACELET_STYLES[0]
+    const beads = []
+    const count = 14
+    const cx = 60, cy = 60, r = 38
+    for (let i = 0; i < count; i++) {
+      // Skip bottom-center slot where the Mewpono Cat-Ear NFC Charm sits
+      const deg = 90 + (i * 360) / count
+      if (i === 0) continue
+      const rad = (deg * Math.PI) / 180
+      const bx = (cx + r * Math.cos(rad)).toFixed(1)
+      const by = (cy + r * Math.sin(rad)).toFixed(1)
+      const fill = i % 2 === 0 ? st.bead1 : st.bead2
+      beads.push(`<circle cx="${bx}" cy="${by}" r="7.6" fill="${fill}" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>`)
+      beads.push(`<circle cx="${(Number(bx) - 2.2).toFixed(1)}" cy="${(Number(by) - 2.2).toFixed(1)}" r="2" fill="rgba(255,255,255,0.45)"/>`)
+    }
+    return `
+      <svg viewBox="0 0 120 120" width="${size}" height="${size}" fill="none" aria-label="Mewpono NFC Cat-Ear Bracelet">
+        <circle cx="60" cy="60" r="38" stroke="#c8b8a8" stroke-width="2" stroke-dasharray="2 2"/>
+        ${beads.join('')}
+        <!-- Non-metal Cream/Cocoa Epoxy NFC Cat-Ear Charm at bottom -->
+        <g transform="translate(43, 81)">
+          <rect x="0" y="0" width="34" height="34" rx="10" fill="#2B211E" stroke="#FFF6EF" stroke-width="1.6"/>
+          <path d="M9.5 13.5L11.2 8.6C11.5 7.8 12.6 7.7 13.1 8.3L15.4 11.3C16 11.2 16.5 11.1 17 11.1C17.5 11.1 18 11.2 18.6 11.3L20.9 8.3C21.4 7.7 22.5 7.8 22.8 8.6L24.5 13.5C25.7 15 26.4 16.8 26.4 18.8C26.4 23.6 22.2 27.2 17 27.2C11.8 27.2 7.6 23.6 7.6 18.8C7.6 16.8 8.3 15 9.5 13.5Z" stroke="#FF7A70" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17" cy="19.2" r="2.9" fill="#FFF6EF"/>
+        </g>
+        <!-- Subtle NFC radio wave accent -->
+        <path d="M53 45C57 41 63 41 67 45" stroke="#FF7A70" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+        <path d="M49 40C55 34 65 34 71 40" stroke="#FF7A70" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+        <text x="60" y="58" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="800" opacity="0.72">NFC TAP</text>
+      </svg>
+    `
+  }
+
+  let activeBraceletStyle = 'oat'
+  let activeBraceletCatId = 'rusty'
+  let activeCareItemId = 'cans6'
+
   function pushNotification(catId, htmlText, opts) {
     state.notifications.unshift({ id: 'n_' + Date.now(), group: 'Today', catId, text: htmlText, time: 'just now', goDm: !!(opts && opts.goDm) })
     state.notifUnread = true
@@ -768,6 +851,7 @@
 
     const sections = {
       home: document.getElementById('viewHome'),
+      bracelet: document.getElementById('viewBracelet'),
       explore: document.getElementById('viewExplore'),
       reels: document.getElementById('viewReels'),
       recovery: document.getElementById('viewRecovery'),
@@ -781,7 +865,8 @@
       btn.classList.toggle('active', btn.getAttribute('data-view') === view)
     })
 
-    if (view === 'home') { renderStories(); renderFeed(); renderRightRail(); if (window.location.hash && window.location.hash !== '#home') history.replaceState(null, '', '#home') }
+    if (view === 'home') { renderHomeHero(); renderStories(); renderFeed(); renderRightRail(); if (window.location.hash && window.location.hash !== '#home') history.replaceState(null, '', '#home') }
+    else if (view === 'bracelet') { renderBraceletView(); history.replaceState(null, '', '#bracelet') }
     else if (view === 'explore') { renderExploreView(); history.replaceState(null, '', '#explore') }
     else if (view === 'reels') { renderReelsView(); history.replaceState(null, '', '#reels') }
     else if (view === 'recovery') { renderRecoveryView(); history.replaceState(null, '', '#recovery') }
@@ -875,7 +960,49 @@
     document.getElementById('drawerCloseBtn').onclick = closeDrawer
   }
 
-  // ── 7. Home Stories, Feed & Right Rail ──
+  // ── 7. Home Differentiator Hero, Stories, Feed & Right Rail ──
+  function renderHomeHero() {
+    const el = document.getElementById('homeMewponoHero')
+    if (!el) return
+    const pairedId = state.coparentCats.length ? state.coparentCats[0].catId : 'rusty'
+    const pairedCat = getCatById(pairedId) || getAllCats()[0]
+    el.innerHTML = `
+      <div class="mp-hero-eyebrow">✨ Not Just a Pet IG · Physical NFC Bracelet × Real Shelter Care Drops</div>
+      <div class="mp-hero-grid">
+        <div class="mp-hero-bracelet-art" data-view="bracelet" style="cursor:pointer" title="Customize NFC Bracelet">
+          ${braceletSvg(activeBraceletStyle, 102)}
+        </div>
+        <div>
+          <h2 class="mp-hero-title">Traditionally, AI works for humans. On Mewpono, AI works for pets.</h2>
+          <p class="mp-hero-sub">
+            Wear a handcrafted <strong>NFC Cat-Ear Bracelet ($24.95)</strong> — tap your iPhone to your wrist (no app needed) to see your rescue cat's daily 6s meal highlight condensed from 24h boring cam, chat with their AI Intern, and pick real food cans sent to their shelter every month.
+          </p>
+        </div>
+      </div>
+
+      <div class="mp-hero-pillars">
+        <div class="mp-pillar-chip">
+          <strong>📿 Tap NFC Wrist Charm</strong>
+          <span>AirTag-style instant pairing · pops up today's meal &amp; AI greeting</span>
+        </div>
+        <div class="mp-pillar-chip">
+          <strong>🥩 Pick Physical Drops ($9.9)</strong>
+          <span>You choose: 6 Wet Cans, 1.5kg Kibble, or Dewormer + monthly unboxing photo</span>
+        </div>
+        <div class="mp-pillar-chip">
+          <strong>🔟 Max 10 Slots / Cat</strong>
+          <span>Small co-parent pods (or $99/mo 1-on-1 Exclusive Guardian + Naming Right)</span>
+        </div>
+      </div>
+
+      <div class="mp-hero-actions">
+        <button type="button" class="mp-btn-dark" data-simulate-nfc="${pairedCat.id}">📱 Tap Wrist (Simulate iPhone NFC)</button>
+        <button type="button" class="mp-btn-primary" data-view="bracelet">📿 Get NFC Bracelet · $24.95</button>
+        <button type="button" class="mp-btn-secondary" data-open-shelter="hangzhou">📦 Shelter Unboxing Proofs</button>
+      </div>
+    `
+  }
+
   function renderStories() {
     const track = document.getElementById('storiesTrack')
     if (!track) return
@@ -989,12 +1116,32 @@
             <button type="button" class="mp-act-btn" data-open-dm="${cat.id}" aria-label="DM Cat"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
             <button type="button" class="mp-act-btn ${saved ? 'saved' : ''}" data-toggle-save="${post.id}" aria-label="Save"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
           </div>
-          <button type="button" class="mp-coparent-pill ${joined ? 'joined' : ''}" data-open-coparent="${cat.id}">${joined ? '✓ Co-Parenting' : '💛 Co-Parent · $9.9/mo'}</button>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button type="button" class="mp-btn-secondary" style="padding:6px 10px;font-size:11.5px;border-radius:999px" data-simulate-nfc="${cat.id}" title="Preview iPhone NFC Wrist Tap">📱 NFC</button>
+            <button type="button" class="mp-coparent-pill ${joined ? 'joined' : ''}" data-open-coparent="${cat.id}">${joined ? '✓ Care Active' : '🥩 Care Pack · $9.9'}</button>
+          </div>
         </div>
+
+        <!-- 24h Boring Webcam -> AI Intern Condensed Digest Strip -->
+        <div class="mp-ai-digest-strip">
+          <span>🤖 <strong>AI Intern 24h Digest:</strong> Skipped 17.5h sleeping → Condensed 6s meal highlight (${cat.mealsToday} meals, FGS ${cat.comfortScore}/10)</span>
+        </div>
+
+        <!-- 10-Slot Monthly Care Scarcity Bar -->
+        ${(function () {
+          const sl = getCatSlotInfo(cat)
+          if (sl.isExclusive) {
+            return `<div class="mp-slot-box"><div class="mp-slot-top"><span>👑 Exclusively Sponsored 1-on-1 (${esc(sl.customTitleName || cat.name)})</span><span style="color:var(--emerald)">10/10 Locked</span></div><div class="mp-slot-track"><div class="mp-slot-fill full" style="width:100%"></div></div></div>`
+          }
+          if (sl.isFull && !joined) {
+            return `<div class="mp-slot-box"><div class="mp-slot-top"><span>🎉 ${esc(cat.name)}'s 10/10 Monthly Slots Full!</span><button type="button" class="mp-rail-link" data-open-coparent="${sl.overflowMate.id}">Help roommate @${esc(sl.overflowMate.handle)} →</button></div><div class="mp-slot-track"><div class="mp-slot-fill full" style="width:100%"></div></div></div>`
+          }
+          return `<div class="mp-slot-box"><div class="mp-slot-top"><span>🔥 ${sl.filled} / 10 Monthly Care Slots Filled</span><span style="color:#d62976">${sl.left === 1 ? 'Only 1 spot left!' : `${sl.left} spots left`}</span></div><div class="mp-slot-track"><div class="mp-slot-fill" style="width:${sl.filled * 10}%"></div></div></div>`
+        })()}
 
         <div class="mp-likes-line">
           <span>${formatNumber(likeCount)} boops</span>
-          <span class="mp-likes-sub">· ${getCatCoparentCount(cat)} co-parents · ${(cat.history || []).length} history photos</span>
+          <span class="mp-likes-sub">· ${(cat.history || []).length} history photos · 📿 NFC Bracelet ready</span>
         </div>
 
         <div class="mp-caption">
@@ -1031,23 +1178,237 @@
   }
 
   function renderRightRail() {
+    const nfcBox = document.getElementById('railNfcCard')
+    if (nfcBox) {
+      nfcBox.innerHTML = `
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">
+          <div style="width:54px;height:54px;border-radius:12px;background:#fff6ef;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#2b211e">
+            ${braceletSvg(activeBraceletStyle, 50)}
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:800;color:#ff9e96;letter-spacing:0.05em">BESTSELLER · $24.95</div>
+            <div style="font-size:13.5px;font-weight:800;line-height:1.25">NFC Cat-Ear Rescue Bracelet</div>
+            <div style="font-size:11.5px;opacity:0.82;margin-top:2px">Tap iPhone to wrist → daily meal + 1st Care Pack</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px">
+          <button type="button" class="mp-btn-primary" style="flex:1;justify-content:center;padding:7px 10px;font-size:12px" data-view="bracelet">Customize 📿</button>
+          <button type="button" style="padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.14);color:#fff;font-size:12px;font-weight:700" data-simulate-nfc="rusty">Tap Demo</button>
+        </div>
+      `
+    }
+
     const list = document.getElementById('railSuggestions')
     if (!list) return
     list.innerHTML = getAllCats().map((cat) => {
       const joined = isCoparent(cat.id)
+      const sl = getCatSlotInfo(cat)
       return `
         <div class="mp-rail-row">
           <button type="button" class="mp-rail-cat-btn" data-open-profile="${cat.id}">
             <img src="${esc(cat.avatar)}" alt="${esc(cat.name)}" loading="lazy" />
             <span class="mp-rail-cat-meta">
               <span class="mp-rail-cat-handle">${esc(cat.handle)} ${verifiedSvg()}</span>
-              <span class="mp-rail-cat-sub">${esc(cat.statusTag)} · ${(cat.history || []).length} photos</span>
+              <span class="mp-rail-cat-sub">${sl.isExclusive ? '👑 1-on-1 Exclusive' : `${sl.filled}/10 slots · ${sl.isFull ? 'FULL 🎉' : `${sl.left} left`}`}</span>
             </span>
           </button>
-          <button type="button" class="mp-rail-cta" data-open-coparent="${cat.id}">${joined ? 'Joined ✓' : 'Co-Parent'}</button>
+          <button type="button" class="mp-rail-cta" data-open-coparent="${sl.isFull && !joined ? sl.overflowMate.id : cat.id}">
+            ${joined ? 'Active ✓' : sl.isFull ? 'Next Cat →' : 'Pick Pack'}
+          </button>
         </div>
       `
     }).join('')
+  }
+
+  // ── 7B. Dedicated NFC Bracelet & Monthly Care Drops Studio View (#bracelet) + iOS NFC Wrist-Tap Simulator ──
+  function renderBraceletView() {
+    const wrap = document.getElementById('viewBracelet')
+    if (!wrap) return
+    const cats = getAllCats()
+    const selCat = getCatById(activeBraceletCatId) || cats[0]
+    const selItem = CARE_ITEMS.find((x) => x.id === activeCareItemId) || CARE_ITEMS[0]
+    const tagUrl = `${window.location.origin}${window.location.pathname}?nfc=1&cat=${selCat.id}`
+
+    wrap.innerHTML = `
+      <div class="mp-page-head">
+        <div>
+          <h1>📿 Mewpono NFC Cat-Ear Bracelet &amp; Care Drops</h1>
+          <p>Upgraded animal tracking: tap your iPhone to your wrist charm (no app install) to check your real rescue cat's daily meal &amp; choose physical food packs sent to their shelter.</p>
+        </div>
+        <button type="button" class="mp-btn-dark" data-simulate-nfc="${selCat.id}">📱 Test iPhone Wrist Tap</button>
+      </div>
+
+      <div class="mp-cam-hero" style="align-items:stretch">
+        <div class="mp-rec-card" style="padding:18px;align-items:center;justify-content:center;text-align:center;gap:12px">
+          <div style="width:190px;height:190px;border-radius:22px;background:var(--bg-soft);border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center">
+            ${braceletSvg(activeBraceletStyle, 170)}
+          </div>
+          <div>
+            <strong style="font-size:16px">Mewpono NFC Epoxy Cat-Ear Bracelet · $24.95</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:3px">Anti-metal NTAG213 chip · Instant iOS Safari tap · Includes Polaroid ID Card + 1st Month Physical Care Pack</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            ${BRACELET_STYLES.map((st) => `
+              <button type="button" class="mp-chip ${activeBraceletStyle === st.id ? 'active' : ''}" data-pick-stone="${st.id}">${esc(st.name)}</button>
+            `).join('')}
+          </div>
+          <div style="width:100%;padding-top:10px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--muted)">
+            <div><strong>Hardware Test Ready (NTAG213 URL):</strong></div>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <input class="mp-input" id="nfcUrlReadonly" value="${esc(tagUrl)}" readonly style="font-size:11.5px;padding:7px 9px" />
+              <button type="button" class="mp-btn-secondary" id="copyNfcUrlBtn" style="white-space:nowrap;font-size:12px">Copy NFC URL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mp-rec-card" style="padding:18px;gap:12px">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#d62976;letter-spacing:0.04em">AIRTAG-STYLE PAIRING + MONTHLY ITEM PICKER</div>
+            <h2 style="margin:4px 0 0;font-size:18px">1. Pair Your Rescue Cat (Re-bindable Anytime)</h2>
+          </div>
+          <div class="mp-quick-chips" style="padding:0">
+            ${cats.map((c) => {
+              const sl = getCatSlotInfo(c)
+              return `<button type="button" class="mp-chip ${c.id === selCat.id ? 'active' : ''}" data-pick-bcat="${c.id}">${esc(c.name)} (${sl.filled}/10)</button>`
+            }).join('')}
+          </div>
+
+          <div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:4px">2. Choose Physical Item Sent to ${esc(selCat.shelter)}</div>
+            <div class="mp-care-items" style="margin-bottom:6px">
+              ${CARE_ITEMS.map((it) => `
+                <button type="button" class="mp-care-card ${it.id === selItem.id ? 'active' : ''}" data-pick-bitem="${it.id}">
+                  <div style="font-size:18px">${it.icon}</div>
+                  <div style="font-size:12px;font-weight:800;margin-top:3px">${esc(it.title)}</div>
+                  <span class="mp-care-retail">${esc(it.retailAnchor)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+            <button type="button" class="mp-btn-primary" style="flex:1;justify-content:center;padding:12px" data-open-coparent="${selCat.id}">
+              📿 Order NFC Bracelet + ${esc(selItem.icon)} Pack ($24.95)
+            </button>
+            <button type="button" class="mp-btn-secondary" data-simulate-nfc="${selCat.id}">📱 Preview Tap</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Mewpono Beats Legacy Tracking Bracelets + Unboxing Proof -->
+      <div class="mp-recovery-list">
+        <div class="mp-rec-card" style="padding:16px;gap:10px">
+          <strong style="font-size:15px">⚡ Legacy GPS Bracelets vs. Mewpono NFC + AI</strong>
+          <div class="mp-lab-box"><strong>100% Living Cat Proof (Not a Delayed Map Dot)</strong><div style="font-size:12px;color:var(--muted);margin-top:2px">Free live/snapshot bowl cams prove your cat is alive &amp; gaining weight — AI skips 18h of boring sleep to deliver the 6s meal highlight.</div></div>
+          <div class="mp-lab-box"><strong>10 Co-Parent Slots (Not 4,000 Strangers Sharing 1 Turtle)</strong><div style="font-size:12px;color:var(--muted);margin-top:2px">Max 10 slots per cat ($9.9/mo each covers 3 full days of meals), or $99/mo 1-on-1 Exclusive Guardian with official English naming right.</div></div>
+          <div class="mp-lab-box"><strong>Tangible Monthly Food Choice + AI Intern DMs</strong><div style="font-size:12px;color:var(--muted);margin-top:2px">You pick cans, kibble, or dewormer every month — and your cat's AI Intern remembers your name and sends unboxing photos.</div></div>
+        </div>
+
+        <div class="mp-rec-card" style="padding:16px;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:15px">📦 Latest Shelter Physical Unboxing Proof</strong>
+            <span class="mp-status-online">0% CASH · 100% ITEMS</span>
+          </div>
+          <div style="display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center">
+            <img src="${esc(selCat.avatar)}" alt="Shelter proof" style="width:96px;height:96px;border-radius:10px;object-fit:cover" />
+            <div style="font-size:12.5px">
+              <strong>Dec 2026 Consolidated Care Drop · ${esc(selCat.shelter)}</strong>
+              <div style="color:var(--muted);margin-top:3px">Delivered directly from brand warehouse: <strong>264 Chicken Wet Cans + 22 Baked Kibble Bags + 18 Dewormer Kits</strong>. Verified w/ handwritten date sign &amp; cats sniffing boxes.</div>
+            </div>
+          </div>
+          <button type="button" class="mp-btn-secondary" style="justify-content:center" data-open-shelter="${selCat.shelterId || 'hangzhou'}">View All Shelter Drop Proofs →</button>
+        </div>
+      </div>
+    `
+
+    wrap.querySelectorAll('[data-pick-stone]').forEach((b) => { b.onclick = () => { activeBraceletStyle = b.getAttribute('data-pick-stone'); renderBraceletView() } })
+    wrap.querySelectorAll('[data-pick-bcat]').forEach((b) => { b.onclick = () => { activeBraceletCatId = b.getAttribute('data-pick-bcat'); renderBraceletView() } })
+    wrap.querySelectorAll('[data-pick-bitem]').forEach((b) => { b.onclick = () => { activeCareItemId = b.getAttribute('data-pick-bitem'); renderBraceletView() } })
+    const copyBtn = document.getElementById('copyNfcUrlBtn')
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tagUrl).then(() => showToast('Copied NFC NTAG213 URL! Write via NFC Tools 📱'))
+        } else {
+          showToast(tagUrl)
+        }
+      }
+    }
+  }
+
+  function simulateIphoneNfcTap(catId) {
+    const cat = getCatById(catId) || getAllCats()[0]
+    const banner = document.getElementById('nfcIosBanner')
+    if (banner) {
+      banner.classList.remove('hidden')
+      banner.innerHTML = `
+        <img src="./brand/mewpono-icon.svg" alt="" style="width:36px;height:36px;border-radius:9px;flex-shrink:0" />
+        <div style="flex:1;min-width:0">
+          <div style="font-size:11px;opacity:0.7;font-weight:700">WEBSITE NFC TAG · MEWPONO</div>
+          <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bracelet #MP-8F3K → Connected to @${esc(cat.handle)}</div>
+        </div>
+        <span style="font-size:11px;color:#ff9e96;font-weight:800">LIVE</span>
+      `
+      setTimeout(() => banner.classList.add('hidden'), 3200)
+    }
+
+    const modal = document.getElementById('nfcTapModal')
+    if (!modal) return
+    const existing = state.coparentCats.find((x) => x.catId === cat.id)
+    const chosenItem = CARE_ITEMS.find((i) => i.id === (existing && existing.careItemId ? existing.careItemId : activeCareItemId)) || CARE_ITEMS[0]
+
+    modal.classList.remove('hidden')
+    modal.innerHTML = `
+      <div class="mp-dialog">
+        <div class="mp-dialog-head">
+          <h2>📱 NFC Wrist Tap · Bracelet #MP-8F3K</h2>
+          <button type="button" class="mp-close-btn" data-close-modal="nfcTapModal">×</button>
+        </div>
+        <div class="mp-dialog-body" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--emerald-bg);color:var(--emerald);font-size:12.5px;font-weight:700">
+            <span>✓ Instant iPhone NFC Read (Zero App Needed)</span>
+            <span>${shelterClockNow()}</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center">
+            <img src="${esc(cat.avatar)}" alt="${esc(cat.name)}" style="width:86px;height:86px;border-radius:14px;object-fit:cover" />
+            <div>
+              <div style="font-size:16px;font-weight:800">${esc(cat.name)} <span style="font-size:12.5px;color:var(--muted);font-weight:500">@${esc(cat.handle)}</span></div>
+              <div style="font-size:12px;color:var(--muted)">${esc(cat.shelter)} · ${esc(cat.camName)}</div>
+              <div style="margin-top:5px;font-size:12px;font-weight:700;color:var(--emerald)">🤖 24h Cam Digest: Ate ${cat.mealsToday} meals today · Comfort ${cat.comfortScore}/10</div>
+            </div>
+          </div>
+
+          <div class="mp-lab-box" style="font-size:13px">
+            <strong>💬 Personal Greeting from ${esc(cat.name)}'s AI Intern:</strong>
+            <div style="margin-top:4px">"Hey ${esc(state.userName || 'Friend')}! Thanks for tapping your bracelet to check on me. I slept 17.5 hours today, woke up at 4:12 PM to lick Bowl #2 clean, and my recovery is on Day ${cat.recoveryDays}!"</div>
+          </div>
+
+          <div class="mp-lab-box">
+            <div style="font-size:12px;font-weight:700;color:var(--muted)">YOUR SELECTED PHYSICAL CARE DROP FOR ${esc(cat.name.toUpperCase())}:</div>
+            <div style="font-size:13.5px;font-weight:800;margin-top:3px">${chosenItem.icon} ${esc(chosenItem.title)} → ${esc(cat.shelter)}</div>
+          </div>
+
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px">AirTag-Style Re-Pairing (Switch Bracelet to Any Rescue Cat):</div>
+            <div class="mp-quick-chips" style="padding:0">
+              ${getAllCats().map((c) => `<button type="button" class="mp-quick-chip" data-nfc-switch="${c.id}" style="${c.id === cat.id ? 'background:var(--ink);color:var(--bg)' : ''}">${esc(c.name)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <button type="button" class="mp-btn-primary" style="flex:1;justify-content:center" id="nfcModalOrderBtn">🥩 Pick Monthly Care Pack / Bracelet</button>
+            <button type="button" class="mp-btn-secondary" id="nfcModalDmBtn">💬 Reply DM</button>
+          </div>
+        </div>
+      </div>
+    `
+
+    modal.querySelectorAll('[data-nfc-switch]').forEach((b) => {
+      b.onclick = () => simulateIphoneNfcTap(b.getAttribute('data-nfc-switch'))
+    })
+    document.getElementById('nfcModalOrderBtn').onclick = () => { closeModal('nfcTapModal'); openCoparentModal(cat.id) }
+    document.getElementById('nfcModalDmBtn').onclick = () => { closeModal('nfcTapModal'); openDmWithCat(cat.id) }
   }
 
   // ── 8. Explore Mosaic View (All 49 Real Same-Cat Photos!) ──
@@ -1371,8 +1732,10 @@
     if (activeAccountTab === 'coparents') {
       tabHtml = state.coparentCats.length ? `<div class="mp-recovery-list">${state.coparentCats.map((entry) => {
         const cat = getCatById(entry.catId); if (!cat) return ''
-        return `<div class="mp-rec-card"><div class="mp-rec-head"><button type="button" class="mp-post-author" data-open-profile="${cat.id}"><span class="mp-avatar-sm"><img src="${esc(cat.avatar)}" alt="" /></span><span class="mp-author-meta"><span class="mp-handle-row"><span class="mp-handle">${esc(cat.name)}</span> ${verifiedSvg()}</span><span class="mp-location-line">${esc(entry.tierLabel)} · ${esc(cat.shelter)}</span></span></button><span class="mp-status-online">ACTIVE</span></div><div class="mp-rec-body"><div class="mp-lab-box"><strong>Fund Split Transparency</strong><div class="mp-fund-bar"><div style="width:72%;background:#0ea960"></div><div style="width:20%;background:#0095f6"></div><div style="width:8%;background:#f59e0b"></div></div><div style="font-size:11.5px;color:var(--muted)">72% Wet Food &amp; Litter · 20% Vet Labs · 8% Live Cams</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mp-btn-blue" data-open-dm="${cat.id}">💬 Open DM</button><button type="button" class="mp-btn-secondary" data-open-story="${cat.id}" data-story-mode="cam">📹 Live Cam</button><button type="button" class="mp-btn-secondary" data-pin-widget="${cat.id}">📱 Pin Widget</button></div></div></div>`
-      }).join('')}</div>` : `<div style="border:1px solid var(--border);border-radius:16px;padding:28px 20px;text-align:center;background:var(--bg-soft)"><div style="font-size:34px;margin-bottom:6px">💛</div><h3 style="margin:0 0 6px">No Co-Parented Cats Yet</h3><p style="margin:0 auto 14px;max-width:420px;color:var(--muted)">Pick a rescue cat to preview Co-Parent perks (demo mode — no card charged).</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${cats.slice(0, 3).map((c) => `<button type="button" class="mp-btn-primary" data-open-coparent="${c.id}">💛 Co-Parent ${esc(c.name)}</button>`).join('')}</div></div>`
+        const cItem = CARE_ITEMS.find((i) => i.id === entry.careItemId) || CARE_ITEMS[0]
+        const sh = SHELTERS[entry.shelterId] || SHELTERS[cat.shelterId] || SHELTERS.hangzhou
+        return `<div class="mp-rec-card"><div class="mp-rec-head"><button type="button" class="mp-post-author" data-open-profile="${cat.id}"><span class="mp-avatar-sm"><img src="${esc(cat.avatar)}" alt="" /></span><span class="mp-author-meta"><span class="mp-handle-row"><span class="mp-handle">${esc(cat.name)}${entry.customCatName ? ` ("${esc(entry.customCatName)}")` : ''}</span> ${verifiedSvg()}</span><span class="mp-location-line">${esc(entry.tierLabel || 'Monthly Care Pack')} · ${esc(sh.name)}</span></span></button><span class="mp-status-online">ACTIVE</span></div><div class="mp-rec-body"><div class="mp-lab-box"><strong>📦 Queued Monthly Physical Care Drop</strong><div style="margin-top:4px;font-size:12.5px;font-weight:700">${cItem.icon} ${esc(cItem.title)} → 📍 ${esc(sh.name)}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px">Consolidated shelter warehouse drop · Monthly unboxing photo w/ handwritten date sign (0% personal cash transfers)</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mp-btn-dark" data-simulate-nfc="${cat.id}">📱 Tap NFC Wrist</button><button type="button" class="mp-btn-blue" data-open-dm="${cat.id}">💬 Open DM</button><button type="button" class="mp-btn-secondary" data-open-coparent="${cat.id}">🥩 Change Item</button><button type="button" class="mp-btn-secondary" data-open-story="${cat.id}" data-story-mode="cam">📹 Live Cam</button><button type="button" class="mp-btn-secondary" data-pin-widget="${cat.id}">📱 Pin Widget</button></div></div></div>`
+      }).join('')}</div>` : `<div style="border:1px solid var(--border);border-radius:16px;padding:28px 20px;text-align:center;background:var(--bg-soft)"><div style="font-size:34px;margin-bottom:6px">📿</div><h3 style="margin:0 0 6px">No Active Care Slots or NFC Bracelets Yet</h3><p style="margin:0 auto 14px;max-width:440px;color:var(--muted)">Pair an NFC Cat-Ear Bracelet or pick a monthly physical Care Pack (6 cans, 1.5kg kibble, or dewormer) for a real rescue cat (DEMO mode — no card charged).</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${cats.slice(0, 3).map((c) => `<button type="button" class="mp-btn-primary" data-open-coparent="${c.id}">🥩 Care Pack · ${esc(c.name)}</button>`).join('')}</div></div>`
     } else if (activeAccountTab === 'saved') {
       tabHtml = savedPosts.length ? `<div class="mp-grid-3">${savedPosts.map((p) => `<div class="mp-grid-tile" data-open-post="${p.id}"><img src="${esc(p.images[0])}" alt="" /><span class="mp-tile-badge">🔖 Saved</span></div>`).join('')}</div>` : '<div style="text-align:center;padding:30px;color:var(--muted)">Bookmark posts to save them here.</div>'
     } else {
@@ -1536,13 +1899,14 @@
         <div>
           <div class="mp-profile-top-row">
             <h1 class="mp-profile-handle">${esc(cat.handle)} ${verifiedSvg()}</h1>
-            <button type="button" class="mp-btn-primary ${joined ? 'joined' : ''}" data-open-coparent="${cat.id}">${joined ? '✓ Co-Parenting' : '💛 Co-Parent · $9.9/mo'}</button>
+            <button type="button" class="mp-btn-primary ${joined ? 'joined' : ''}" data-open-coparent="${cat.id}">${joined ? '✓ Care Pack Active' : '🥩 Send Care Pack · $9.9'}</button>
+            <button type="button" class="mp-btn-dark" data-simulate-nfc="${cat.id}">📱 NFC Tap</button>
             <button type="button" class="mp-btn-blue" data-open-dm="${cat.id}">💬 Message</button>
             <button type="button" class="mp-btn-secondary" data-toggle-follow="${cat.id}">${following ? 'Following' : 'Follow'}</button>
           </div>
           <div class="mp-profile-stats">
             <span><strong>${catPosts.length}</strong> posts</span>
-            <span><strong>${getCatCoparentCount(cat)}</strong> co-parents</span>
+            <span><strong>${getCatSlotInfo(cat).filled}/10</strong> care slots</span>
             <span><strong>Day ${cat.recoveryDays}</strong> recovery</span>
           </div>
           <div class="mp-profile-bio">
@@ -1730,7 +2094,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
               <button type="button" class="mp-act-btn ${liked ? 'liked' : ''}" data-modal-like="${post.id}">♥ <span style="margin-left:5px;font-weight:700;font-size:13px">${formatNumber(post.likes + (liked ? 1 : 0))} boops</span></button>
-              <button type="button" class="mp-coparent-pill ${joined ? 'joined' : ''}" data-modal-coparent="${cat.id}">${joined ? '✓ Co-Parenting' : '💛 Co-Parent · $9.9/mo'}</button>
+              <button type="button" class="mp-coparent-pill ${joined ? 'joined' : ''}" data-modal-coparent="${cat.id}">${joined ? '✓ Care Pod Active' : '🥩 Care Pack · $9.9/mo'}</button>
             </div>
             <form class="mp-inline-comment" id="postModalForm" style="margin-top:0;padding-top:6px">
               <input type="text" name="text" placeholder="Reply to hear from ${esc(cat.name)}'s AI Agent..." autocomplete="off" />
@@ -1876,56 +2240,172 @@
     const cat = getCatById(catId)
     const modal = document.getElementById('coparentModal')
     if (!cat || !modal) return
-    let selectedTier = 'basic'
     const existing = state.coparentCats.find((x) => x.catId === cat.id)
-    const wall = cat.coparentWall.concat(existing ? [`${existing.name || state.userName} 💛`] : [])
+    let selectedMode = existing ? (existing.mode || 'bracelet') : 'bracelet'
+    let selectedItem = existing ? (existing.careItemId || 'cans6') : 'cans6'
+    let selectedShelter = existing ? (existing.shelterId || cat.shelterId || 'hangzhou') : (cat.shelterId || 'hangzhou')
+    let giftRecipient = ''
+    let customCatName = existing && existing.customCatName ? existing.customCatName : ''
+
     function draw() {
+      const sl = getCatSlotInfo(cat)
+      const itemObj = CARE_ITEMS.find((i) => i.id === selectedItem) || CARE_ITEMS[0]
+      const shObj = SHELTERS[selectedShelter] || SHELTERS.hangzhou
+      const wall = cat.coparentWall.concat(existing ? [`${existing.name || state.userName} (${existing.itemShort || 'Care Pack'}) 💛`] : [])
+
       modal.classList.remove('hidden')
       modal.innerHTML = `
         <div class="mp-dialog">
-          <div class="mp-dialog-head"><h2>💛 Co-Parent ${esc(cat.name)}</h2><button type="button" class="mp-close-btn" data-close-modal="coparentModal">×</button></div>
+          <div class="mp-dialog-head">
+            <h2>📿 Care Pack &amp; NFC Bracelet · ${esc(cat.name)}</h2>
+            <button type="button" class="mp-close-btn" data-close-modal="coparentModal">×</button>
+          </div>
           <div class="mp-dialog-body">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><img src="${esc(cat.avatar)}" alt="" style="width:54px;height:54px;border-radius:50%;object-fit:cover" /><div><div style="font-weight:800;font-size:15px">${esc(cat.name)} <span style="color:var(--muted);font-weight:500">@${esc(cat.handle)}</span></div><div style="font-size:12.5px;color:var(--muted)">${esc(cat.shelter)} · ${esc(cat.statusTag)}</div></div></div>
-            <div class="mp-tier-grid">
-              <button type="button" class="mp-tier-card ${selectedTier === 'basic' ? 'active' : ''}" data-pick-tier="basic"><div style="font-size:12px;font-weight:700;color:var(--muted)">Digital Co-Parent</div><div class="mp-tier-price">$9.90<span style="font-size:12px;font-weight:500">/mo</span></div><div style="font-size:11.5px;color:var(--muted);margin-top:3px">Wet food, litter &amp; HD cam</div></button>
-              <button type="button" class="mp-tier-card ${selectedTier === 'hero' ? 'active' : ''}" data-pick-tier="hero"><div style="font-size:12px;font-weight:700;color:#d62976">Medical Hero ⭐</div><div class="mp-tier-price">$19.90<span style="font-size:12px;font-weight:500">/mo</span></div><div style="font-size:11.5px;color:var(--muted);margin-top:3px">Vet labs &amp; dental/FIP care</div></button>
+            <!-- Cat Header + 10-Slot Scarcity Bar -->
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+              <img src="${esc(cat.avatar)}" alt="" style="width:54px;height:54px;border-radius:50%;object-fit:cover" />
+              <div style="flex:1">
+                <div style="font-weight:800;font-size:15px">${esc(cat.name)} <span style="color:var(--muted);font-weight:500">@${esc(cat.handle)}</span></div>
+                <div style="font-size:12px;color:var(--muted)">${esc(cat.shelter)} · Each slot covers 3 full days of meals &amp; care</div>
+              </div>
             </div>
-            <ul class="mp-perk-list">
-              <li><span>📹</span><span><strong>24/7 HD Live Bowl &amp; Room Cam</strong> access</span></li>
-              <li><span>📩</span><span><strong>Weekly English DM Report</strong> + vet milestones from ${esc(cat.name)}</span></li>
-              <li><span>📱</span><span><strong>iPhone Home Screen Live Widget</strong> (preview in Profile)</span></li>
-              <li><span>🧾</span><span><strong>Transparent Split:</strong> 72% food · 20% vet · 8% cams</span></li>
-            </ul>
+
+            <div class="mp-slot-box" style="margin:0 0 12px">
+              <div class="mp-slot-top">
+                <span>${sl.isExclusive ? '👑 Exclusively Sponsored 1-on-1' : `🔥 ${sl.filled} / 10 Monthly Care Slots Filled`}</span>
+                <span style="color:#d62976">${sl.isFull ? '10/10 Full' : `${sl.left} spot${sl.left > 1 ? 's' : ''} left!`}</span>
+              </div>
+              <div class="mp-slot-track"><div class="mp-slot-fill ${sl.isFull ? 'full' : ''}" style="width:${sl.filled * 10}%"></div></div>
+              ${sl.isFull && !existing ? `<div style="margin-top:6px;font-size:12px">Slots full! You can still send an extra Care Pack or <button type="button" class="mp-rail-link" id="jumpOverflowCat">help roommate @${esc(sl.overflowMate.handle)} →</button></div>` : ''}
+            </div>
+
+            <!-- Step 1: Choose Tier (NFC Bracelet / $9.9 Monthly Slot / $99 1-on-1 / $39 Gift) -->
+            <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">1. Choose Experience</div>
+            <div class="mp-tier-grid" style="margin:6px 0 12px">
+              <button type="button" class="mp-tier-card ${selectedMode === 'bracelet' ? 'active' : ''}" data-pick-mode="bracelet">
+                <div style="font-size:11px;font-weight:800;color:#d62976">📿 BESTSELLER KIT</div>
+                <div class="mp-tier-price">$24.95</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px">NFC Cat-Ear Bracelet + ID Card + 1st Care Pack</div>
+              </button>
+              <button type="button" class="mp-tier-card ${selectedMode === 'slot' ? 'active' : ''}" data-pick-mode="slot">
+                <div style="font-size:11px;font-weight:800;color:var(--muted)">🥩 MONTHLY SLOT (1/10)</div>
+                <div class="mp-tier-price">$9.90<span style="font-size:11px;font-weight:500">/mo</span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px">Monthly physical food drop + AI Intern DMs</div>
+              </button>
+              <button type="button" class="mp-tier-card ${selectedMode === 'exclusive' ? 'active' : ''}" data-pick-mode="exclusive">
+                <div style="font-size:11px;font-weight:800;color:#b45309">👑 1-ON-1 EXCLUSIVE</div>
+                <div class="mp-tier-price">$99<span style="font-size:11px;font-weight:500">/mo</span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px">All 10 slots + English Naming Right + solo sign photo</div>
+              </button>
+              <button type="button" class="mp-tier-card ${selectedMode === 'gift' ? 'active' : ''}" data-pick-mode="gift">
+                <div style="font-size:11px;font-weight:800;color:var(--emerald)">🎁 3-MO GIFT BOX</div>
+                <div class="mp-tier-price">$39</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px">NFC Bracelet + 3-mo Care Drops + Gift Certificate</div>
+              </button>
+            </div>
+
+            <!-- Step 2: User Chooses Which Shelter & What Physical Item Lands on the Cat -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">2. Pick Physical Item &amp; Shelter</span>
+              <select class="mp-select" id="cpShelterSelect" style="width:auto;padding:4px 8px;font-size:12px">
+                ${Object.values(SHELTERS).map((s) => `<option value="${s.id}" ${s.id === selectedShelter ? 'selected' : ''}>📍 ${esc(s.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="mp-care-items">
+              ${CARE_ITEMS.map((it) => `
+                <button type="button" class="mp-care-card ${selectedItem === it.id ? 'active' : ''}" data-pick-citem="${it.id}">
+                  <div style="font-size:18px">${it.icon}</div>
+                  <div style="font-size:11.5px;font-weight:800;margin-top:2px">${esc(it.title)}</div>
+                  <span class="mp-care-retail">${esc(it.retailAnchor)}</span>
+                </button>
+              `).join('')}
+            </div>
+
             <form id="coparentForm" style="display:flex;flex-direction:column;gap:9px">
-              <input class="mp-input" type="text" name="name" placeholder="Name & city (e.g. Alex · Austin)" value="${esc(state.userName || '')}" required />
-              <input class="mp-input" type="email" name="email" placeholder="Email for weekly DM & cam access" value="${esc(state.userEmail || '')}" required />
-              <button type="submit" class="mp-btn-primary" style="justify-content:center;padding:12px">${existing ? 'Update Co-Parenting' : `Start Co-Parenting (${selectedTier === 'basic' ? '$9.90/mo' : '$19.90/mo'})`}</button>
+              ${selectedMode === 'exclusive' ? `
+                <input class="mp-input" type="text" name="customCatName" placeholder="👑 Optional: Grant official English nickname (e.g. Sir Barnaby)" value="${esc(customCatName)}" />
+              ` : ''}
+              ${selectedMode === 'gift' ? `
+                <input class="mp-input" type="text" name="giftTo" placeholder="🎁 Recipient's Name (e.g. For Emma · Happy Birthday!)" value="${esc(giftRecipient)}" required />
+              ` : ''}
+              <input class="mp-input" type="text" name="name" placeholder="Your name & city (e.g. Alex · Austin)" value="${esc(state.userName || '')}" required />
+              <input class="mp-input" type="email" name="email" placeholder="Email for unboxing proof & NFC link" value="${esc(state.userEmail || '')}" required />
+              <button type="submit" class="mp-btn-primary" style="justify-content:center;padding:12px">
+                Send ${itemObj.icon} ${esc(itemObj.title.split(' ').slice(0, 3).join(' '))} to ${esc(shObj.name)} →
+              </button>
             </form>
-            <div style="margin-top:8px;font-size:11.5px;color:var(--muted);text-align:center">DEMO Preview · Stripe Checkout ships in v1.1 · No card charged today.</div>
-            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-soft)"><div style="font-size:12px;font-weight:700;color:var(--muted)">Co-Parent Wall (${getCatCoparentCount(cat)} active)</div><div class="mp-wall-chips">${wall.map((w) => `<span class="mp-wall-chip">${esc(w)}</span>`).join('')}</div></div>
+
+            ${selectedMode === 'gift' ? `
+              <div class="mp-polaroid">
+                <img src="${esc(cat.avatar)}" alt="${esc(cat.name)}" />
+                <div style="font-size:10px;font-weight:800;color:#d62976;letter-spacing:0.06em">MEWPONO GIFT CERTIFICATE</div>
+                <div style="font-size:15px;font-weight:800;margin:3px 0">${esc(cat.name)} · 3-Month Care &amp; NFC Bracelet</div>
+                <div style="font-size:12px;color:#665e5b">Includes ${itemObj.icon} ${esc(itemObj.title)} delivered to ${esc(shObj.name)}</div>
+              </div>
+            ` : ''}
+
+            <div style="margin-top:8px;font-size:11.5px;color:var(--muted);text-align:center">
+              Monthly consolidated unboxing photo w/ handwritten date sign sent to your inbox · DEMO Preview (no card charged).
+            </div>
+
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-soft)">
+              <div style="font-size:12px;font-weight:700;color:var(--muted)">Active Care Pod (${sl.filled}/10 Slots)</div>
+              <div class="mp-wall-chips">${wall.map((w) => `<span class="mp-wall-chip">${esc(w)}</span>`).join('')}</div>
+            </div>
           </div>
         </div>
       `
-      modal.querySelectorAll('[data-pick-tier]').forEach((b) => { b.onclick = () => { selectedTier = b.getAttribute('data-pick-tier'); draw() } })
+
+      const jumpOver = document.getElementById('jumpOverflowCat')
+      if (jumpOver) jumpOver.onclick = () => openCoparentModal(sl.overflowMate.id)
+      document.getElementById('cpShelterSelect').onchange = (e) => { selectedShelter = e.target.value; draw() }
+      modal.querySelectorAll('[data-pick-mode]').forEach((b) => { b.onclick = () => { selectedMode = b.getAttribute('data-pick-mode'); draw() } })
+      modal.querySelectorAll('[data-pick-citem]').forEach((b) => { b.onclick = () => { selectedItem = b.getAttribute('data-pick-citem'); draw() } })
+
       document.getElementById('coparentForm').onsubmit = (e) => {
         e.preventDefault()
         const name = (e.target.name.value || '').trim()
         const email = (e.target.email.value || '').trim()
+        const cName = e.target.customCatName ? (e.target.customCatName.value || '').trim() : ''
+        const gTo = e.target.giftTo ? (e.target.giftTo.value || '').trim() : ''
         state.userName = name; state.userEmail = email
-        const tierLabel = selectedTier === 'basic' ? 'Digital Co-Parent · $9.90/mo' : 'Medical Hero · $19.90/mo'
+        const modeLabels = {
+          bracelet: '📿 NFC Bracelet Kit ($24.95)',
+          slot: '🥩 Monthly Care Slot ($9.90/mo)',
+          exclusive: '👑 1-on-1 Exclusive Guardian ($99/mo)',
+          gift: `🎁 3-Mo Gift for ${gTo || 'Friend'} ($39)`,
+        }
+        const record = {
+          catId: cat.id,
+          name,
+          email,
+          mode: selectedMode,
+          careItemId: selectedItem,
+          itemShort: `${itemObj.icon} ${itemObj.title.split(' ').slice(0, 2).join(' ')}`,
+          shelterId: selectedShelter,
+          customCatName: cName,
+          tierLabel: `${modeLabels[selectedMode]} · ${itemObj.icon} ${itemObj.title}`,
+        }
         const idx = state.coparentCats.findIndex((x) => x.catId === cat.id)
-        if (idx >= 0) state.coparentCats[idx] = { catId: cat.id, name, email, tierLabel }
-        else state.coparentCats.push({ catId: cat.id, name, email, tierLabel })
+        if (idx >= 0) state.coparentCats[idx] = record
+        else state.coparentCats.push(record)
         activeWidgetCatId = cat.id
         if (!state.dms[cat.id]) state.dms[cat.id] = []
-        state.dms[cat.id].push({ from: 'cat', text: `Welcome to my Co-Parent Wall, ${name}!! 💛 I just unlocked your weekly English DM check-ins and pinned myself to your iPhone Widget preview.`, photo: cat.avatar, time: 'just now' })
+        state.dms[cat.id].push({
+          from: 'cat',
+          text: `THANK YOU ${name}!! 💛 Your "${itemObj.title}" is queued for ${shObj.name}'s monthly unboxing drop! Tap your NFC Bracelet anytime to see me eat.`,
+          photo: cat.avatar,
+          time: 'just now',
+        })
         if (!state.unreadDms.includes(cat.id)) state.unreadDms.push(cat.id)
-        pushNotification(cat.id, `<strong>${esc(cat.handle)}</strong> sent you a Co-Parent welcome DM! 💛`, { goDm: true })
-        saveState(); updateBadges(); closeModal('coparentModal'); showToast(`Now co-parenting ${cat.name}! Check Messages 💛`)
-        if (currentView === 'home') { renderFeed(); renderRightRail() }
+        pushNotification(cat.id, `<strong>${esc(cat.handle)}</strong> queued your ${esc(itemObj.title)} for ${esc(shObj.name)}!`, { goDm: true })
+        saveState(); updateBadges(); closeModal('coparentModal')
+        showToast(`Queued ${itemObj.icon} ${itemObj.title} for ${cat.name}! 🎉`)
+        if (currentView === 'home') { renderHomeHero(); renderFeed(); renderRightRail() }
         else if (currentView === 'profile') renderProfileView(cat.id)
         else if (currentView === 'account') renderAccountView()
         else if (currentView === 'recovery') renderRecoveryView()
+        else if (currentView === 'bracelet') renderBraceletView()
       }
     }
     draw()
@@ -1950,11 +2430,36 @@
     const modal = document.getElementById('infoModal')
     if (!modal) return
     modal.classList.remove('hidden')
+    const drops = [
+      { id: 'hangzhou', batch: 'Batch #HZ-2026-12', items: '264 Chicken Wet Cans · 22 Baked Kibble Bags (1.5kg) · 18 Dewormers', img: './demo/series/jule-09.jpg', sign: 'Handwritten Sign: "Mewpono · Dec 2026 Hangzhou Drop"' },
+      { id: 'chengdu', batch: 'Batch #CD-2026-12', items: '186 Chicken Wet Cans · 16 Baked Kibble Bags (1.5kg) · 14 Dewormers', img: './demo/series/cola-07.jpg', sign: 'Handwritten Sign: "Mewpono · Dec 2026 Chengdu Drop"' },
+    ]
     modal.innerHTML = `
       <div class="mp-dialog">
-        <div class="mp-dialog-head"><h2>🏠 Verified Partner Shelters &amp; Funds</h2><button type="button" class="mp-close-btn" data-close-modal="infoModal">×</button></div>
+        <div class="mp-dialog-head"><h2>📦 Shelter Physical Care Drops &amp; Unboxing Proof</h2><button type="button" class="mp-close-btn" data-close-modal="infoModal">×</button></div>
         <div class="mp-dialog-body" style="display:flex;flex-direction:column;gap:14px">
-          ${Object.values(SHELTERS).map((s) => `<div class="mp-lab-box" style="padding:14px;${s.id === shelterId ? 'border-color:var(--ig-blue)' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:15px">${esc(s.name)} ${verifiedSvg()}</strong><span class="mp-status-online">${esc(s.verifiedId)}</span></div><div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(s.city)} · Vet Partner: ${esc(s.vetPartner)}</div><p style="margin:8px 0;font-size:13px">${esc(s.bio)}</p><div class="mp-fund-bar"><div style="width:${s.allocation.food}%;background:#0ea960"></div><div style="width:${s.allocation.vet}%;background:#0095f6"></div><div style="width:${s.allocation.cams}%;background:#f59e0b"></div></div><div style="font-size:11.5px;color:var(--muted)">${s.allocation.food}% Wet Food · ${s.allocation.vet}% Vet Labs · ${s.allocation.cams}% Live Cams</div></div>`).join('')}
+          <div style="font-size:13px;color:var(--muted)">
+            <strong>100% Tangible Items Land on Cats:</strong> Every month you pick exact physical items (6 Wet Cans, 1.5kg Kibble, or Dewormer) and target shelter. We ship consolidated pallets directly from brand warehouses — <strong>0% personal cash transfers</strong> — and post handwritten-date unboxing photos with the cats.
+          </div>
+          ${Object.values(SHELTERS).map((s) => {
+            const d = drops.find((x) => x.id === s.id) || drops[0]
+            return `
+              <div class="mp-lab-box" style="padding:14px;${s.id === shelterId ? 'border-color:#ff7a70' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <strong style="font-size:15px">${esc(s.name)} ${verifiedSvg()}</strong>
+                  <span class="mp-status-online">${esc(d.batch)}</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(s.city)} · Vet Partner: ${esc(s.vetPartner)}</div>
+                <div style="display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:center;margin-top:10px">
+                  <img src="${esc(d.img)}" alt="" style="width:80px;height:80px;border-radius:9px;object-fit:cover" />
+                  <div style="font-size:12.5px">
+                    <div style="font-weight:700">${esc(d.items)}</div>
+                    <div style="color:var(--emerald);font-size:11.5px;font-weight:700;margin-top:3px">✓ ${esc(d.sign)}</div>
+                  </div>
+                </div>
+              </div>
+            `
+          }).join('')}
         </div>
       </div>
     `
@@ -1966,12 +2471,13 @@
     modal.classList.remove('hidden')
     modal.innerHTML = `
       <div class="mp-dialog">
-        <div class="mp-dialog-head"><h2>🛡️ Proof of Real Cat · How Mewpono Works</h2><button type="button" class="mp-close-btn" data-close-modal="infoModal">×</button></div>
+        <div class="mp-dialog-head"><h2>🛡️ How Mewpono Works · Where AI Works for Pets</h2><button type="button" class="mp-close-btn" data-close-modal="infoModal">×</button></div>
         <div class="mp-dialog-body" style="display:flex;flex-direction:column;gap:11px;font-size:13.5px">
-          <p style="margin:0"><strong>Mewpono — Where AI Works for Pets.</strong> Every account belongs to a <strong>100% real rescue cat</strong> — zero AI-generated cat photos, ever. Pets don't have thumbs, so their AI interns run their accounts 24/7.</p>
-          <div class="mp-lab-box"><strong>1. Live Shelter Bowl Cams</strong><div style="color:var(--muted);margin-top:2px">Every bowl visit triggers computer vision cat-ID + FGS facial comfort scoring.</div></div>
-          <div class="mp-lab-box"><strong>2. A Dedicated AI Intern per Cat</strong><div style="color:var(--muted);margin-top:2px">Each cat's AI intern turns real camera moments &amp; vet labs into daily English stories, roommate banter, and DM check-ins.</div></div>
-          <div class="mp-lab-box"><strong>3. Transparent Open-Licensed DEMO</strong><div style="color:var(--muted);margin-top:2px">This preview uses 49 verified Wikimedia Commons CC real same-cat photos until live shelter cameras switch on.</div></div>
+          <p style="margin:0"><strong>Traditionally, AI works for humans. On Mewpono, AI works for pets.</strong> Every account belongs to a <strong>100% real rescue cat</strong> — zero AI-generated cat photos, ever.</p>
+          <div class="mp-lab-box"><strong>1. 📿 Physical NFC Cat-Ear Bracelet ($24.95)</strong><div style="color:var(--muted);margin-top:2px">Tap your iPhone against the non-metal Cat-Ear NFC charm on your wrist — no QR scan, no app search — to pop open your cat's latest bowl-cam meal clip and AI Intern greeting. Re-bind anytime like an AirTag.</div></div>
+          <div class="mp-lab-box"><strong>2. 🥩 Tangible Monthly Care Drops ($9.90/mo · Max 10 Slots/Cat)</strong><div style="color:var(--muted);margin-top:2px">You pick WHICH shelter and WHAT physical item lands on your cat each month (6 Wet Cans, 1.5kg Kibble, or Dewormer) — or claim 1-on-1 Exclusive Guardian ($99/mo + English Naming Right). Shipped directly from brand warehouses with monthly handwritten-date unboxing photos.</div></div>
+          <div class="mp-lab-box"><strong>3. 🤖 AI Intern 24h Boring-Cam Digest</strong><div style="color:var(--muted);margin-top:2px">24h raw shelter streams are mostly empty bowls and naps. Each cat's AI Intern skips 18h of sleeping to condense 6s crunch highlights, write English diaries, and remember your name in DMs.</div></div>
+          <div class="mp-lab-box"><strong>4. 📜 Transparent Open-Licensed DEMO</strong><div style="color:var(--muted);margin-top:2px">This preview uses 60 verified open-licensed Wikimedia Commons CC &amp; NineLivesCat real same-cat camera photos until live partner shelter streams go public.</div></div>
         </div>
       </div>
     `
@@ -2108,6 +2614,9 @@
     const shBtn = t.closest('[data-open-shelter]')
     if (shBtn) { openShelterModal(shBtn.getAttribute('data-open-shelter')); return }
 
+    const nfcSimBtn = t.closest('[data-simulate-nfc]')
+    if (nfcSimBtn) { simulateIphoneNfcTap(nfcSimBtn.getAttribute('data-simulate-nfc')); return }
+
     const postBtn = t.closest('[data-open-post]')
     if (postBtn) { openPostModal(postBtn.getAttribute('data-open-post')); return }
 
@@ -2152,7 +2661,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDrawer(); closeStory()
-      ;['postModal', 'recoveryModal', 'coparentModal', 'createModal', 'infoModal'].forEach(closeModal)
+      ;['postModal', 'recoveryModal', 'coparentModal', 'createModal', 'infoModal', 'nfcTapModal'].forEach(closeModal)
     } else if (currentView === 'reels' && !openDrawerType) {
       if (e.key === 'ArrowDown') { activeReelIndex += 1; reelShowRawCam = false; renderReelsView() }
       else if (e.key === 'ArrowUp') { activeReelIndex -= 1; reelShowRawCam = false; renderReelsView() }
@@ -2198,7 +2707,8 @@
       const h = decodeURIComponent(hash.slice(5))
       const cat = getCatByHandle(h) || getCatById(h)
       if (cat) { openProfile(cat.id); return }
-    } else if (hash === '#explore') { setView('explore'); return }
+    } else if (hash === '#bracelet' || hash === '#nfc') { setView('bracelet'); return }
+    else if (hash === '#explore') { setView('explore'); return }
     else if (hash === '#reels') { setView('reels'); return }
     else if (hash === '#recovery') { setView('recovery'); return }
     else if (hash === '#live') { setView('live'); return }
@@ -2213,4 +2723,13 @@
   updateBadges()
   bootFromHash()
   tickClocks()
+
+  // Auto-trigger iPhone NFC Wrist-Tap experience when scanned from a real NTAG213 bracelet (?nfc=1&cat=rusty)
+  try {
+    const qs = new URLSearchParams(window.location.search)
+    if (qs.get('nfc') === '1') {
+      const nfcCat = getCatById(qs.get('cat') || '') || getCatByHandle(qs.get('cat') || '') || getAllCats()[0]
+      setTimeout(() => simulateIphoneNfcTap(nfcCat.id), 350)
+    }
+  } catch (e) {}
 })()

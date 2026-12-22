@@ -10,7 +10,7 @@
   <meta property="og:description" content="Every account is a 100% real rescue cat backed by live shelter cams and vet recovery logs—with an AI Agent posting their daily story." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./brand/mewpono-icon.svg" />
-  <link rel="stylesheet" href="./plaza.css?v=26" />
+  <link rel="stylesheet" href="./plaza.css?v=27" />
 </head>
 <body>
   <div class="mp-app" id="mpApp">
@@ -32,6 +32,14 @@
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
             </span>
             <span class="mp-nav-label">Home</span>
+          </button>
+
+          <button type="button" class="mp-nav-item" data-view="bracelet">
+            <span class="mp-nav-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M9.5 6.5L10.5 4l2 1.5L14.5 4l1 2.5"/><circle cx="12" cy="13" r="2.2"/></svg>
+            </span>
+            <span class="mp-nav-label">NFC Bracelet</span>
+            <span class="mp-nav-pill" style="background:#ff7a70">NEW</span>
           </button>
 
           <button type="button" class="mp-nav-item" data-drawer="search">
@@ -113,8 +121,8 @@
               <span id="themeLabel">Switch to Dark Mode</span>
             </button>
             <button type="button" class="mp-more-item" id="openSheltersBtn">
-              <span>🏠</span>
-              <span>Verified Shelters &amp; Funds</span>
+              <span>📦</span>
+              <span>Shelter Care Drops &amp; Proofs</span>
             </button>
             <button type="button" class="mp-more-item" id="openHowItWorksBtn">
               <span>🛡️</span>
@@ -154,6 +162,9 @@
         <span class="mp-mobile-pill">LIVE</span>
       </a>
       <div class="mp-mobile-actions">
+        <button type="button" class="mp-icon-btn" data-view="bracelet" aria-label="NFC Bracelet" title="NFC Bracelet">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M9.5 6.5L10.5 4l2 1.5L14.5 4l1 2.5"/><circle cx="12" cy="13" r="2.2"/></svg>
+        </button>
         <button type="button" class="mp-icon-btn" id="mobileCreateBtn" aria-label="Create Post">
           <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         </button>
@@ -179,9 +190,12 @@
           <!-- Transparent DEMO Preview Banner -->
           <div class="mp-demo-banner">
             <span class="mp-demo-pill">DEMO PREVIEW · Open-Licensed Sample Profiles</span>
-            <span>Real same-cat series (Wikimedia Commons CC + own real cat archives) · Includes vet cone &amp; scale recovery arcs</span>
+            <span>Real same-cat series (Wikimedia Commons CC + own real cat archives)</span>
             <button type="button" class="mp-demo-link" id="demoCreditsBtn">Credits</button>
           </div>
+
+          <!-- Core Mewpono Positioning Hero: NFC Bracelet + Monthly Physical Care Drops + AI Interns -->
+          <div class="mp-home-hero" id="homeMewponoHero"></div>
 
           <!-- IG Stories Tray: Live Shelter & Bowl Cams + AI Intros -->
           <div class="mp-stories-wrap" aria-label="Live rescue cat stories">
@@ -212,10 +226,12 @@
             <button type="button" class="mp-rail-link" id="railSwitchBtn">Switch</button>
           </div>
 
+          <div class="mp-rail-nfc-card" id="railNfcCard"></div>
+
           <div class="mp-rail-section">
             <div class="mp-rail-header">
-              <span>Rescue cats needing Co-Parents</span>
-              <button type="button" class="mp-rail-seeall" data-jump="explore">See All</button>
+              <span>Monthly Care Slots (Max 10 / Cat)</span>
+              <button type="button" class="mp-rail-seeall" data-jump="bracelet">Bracelets</button>
             </div>
             <div class="mp-rail-list" id="railSuggestions"></div>
           </div>
@@ -223,28 +239,28 @@
           <div class="mp-rail-shelter-box">
             <div class="mp-rail-shelter-title">
               <span class="mp-live-dot"></span>
-              <span>Live Shelter Telemetry</span>
+              <span>Monthly Physical Care Drops</span>
               <span class="mp-rail-clock" id="railClock">--:--</span>
             </div>
             <div class="mp-rail-shelter-rows">
               <button type="button" class="mp-telemetry-row" data-open-shelter="hangzhou">
                 <div>
                   <strong>Hangzhou Cat Haven</strong>
-                  <span>4 verified cats · Bowl Cam #1 &amp; #2</span>
+                  <span>264 Wet Cans · 22 Kibble Bags queued</span>
                 </div>
-                <span class="mp-status-online">LIVE</span>
+                <span class="mp-status-online">PROOF ✓</span>
               </button>
               <button type="button" class="mp-telemetry-row" data-open-shelter="chengdu">
                 <div>
                   <strong>Chengdu Alley Rescue</strong>
-                  <span>3 verified cats · Feeder Cam #3</span>
+                  <span>186 Wet Cans · 18 Dewormers queued</span>
                 </div>
-                <span class="mp-status-online">LIVE</span>
+                <span class="mp-status-online">PROOF ✓</span>
               </button>
             </div>
             <div class="mp-rail-shelter-foot">
-              <span>100% real camera cats · Zero AI photos</span>
-              <button type="button" class="mp-rail-link" id="railTransparencyBtn">Funds</button>
+              <span>100% physical food drops · Unboxing photos</span>
+              <button type="button" class="mp-rail-link" id="railTransparencyBtn">See Boxes</button>
             </div>
           </div>
 
@@ -262,6 +278,9 @@
 
       <!-- EXPLORE 3-COLUMN MOSAIC VIEW -->
       <section class="mp-page-view hidden" id="viewExplore"></section>
+
+      <!-- NFC BRACELET & MONTHLY CARE DROPS STUDIO VIEW -->
+      <section class="mp-page-view hidden" id="viewBracelet"></section>
 
       <!-- REELS FULL VERTICAL PLAYER VIEW -->
       <section class="mp-reels-view hidden" id="viewReels"></section>
@@ -320,9 +339,13 @@
   <!-- Verified Shelters / Proof / Account Info Modal -->
   <div class="mp-modal hidden" id="infoModal" role="dialog" aria-modal="true" aria-label="Mewpono Info"></div>
 
+  <!-- iOS Native NFC Wrist-Tap Simulation Banner & Connected Modal -->
+  <div class="mp-nfc-banner hidden" id="nfcIosBanner" role="status"></div>
+  <div class="mp-modal hidden" id="nfcTapModal" role="dialog" aria-modal="true" aria-label="NFC Bracelet Tap"></div>
+
   <!-- Subtle Toast -->
   <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
 
-  <script src="./plaza.js?v=26"></script>
+  <script src="./plaza.js?v=27"></script>
 </body>
 </html>

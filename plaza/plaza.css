@@ -467,6 +467,266 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
 }
 
+/* ── #home Mewpono Differentiator Hero (NFC Bracelet + Care Drops + AI Interns) ── */
+.mp-home-hero {
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(255, 122, 112, 0.08) 0%, rgba(255, 246, 239, 0.65) 100%);
+  padding: 16px;
+}
+
+[data-theme="dark"] .mp-home-hero {
+  background: linear-gradient(135deg, rgba(255, 122, 112, 0.14) 0%, rgba(30, 24, 22, 0.9) 100%);
+}
+
+.mp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #c83e4d;
+  background: rgba(255, 122, 112, 0.16);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .mp-hero-eyebrow {
+  color: #ff9e96;
+}
+
+.mp-hero-grid {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.mp-hero-bracelet-art {
+  width: 118px;
+  height: 118px;
+  border-radius: 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(43, 33, 30, 0.07);
+}
+
+.mp-hero-title {
+  margin: 0 0 5px;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.mp-hero-sub {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+.mp-hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+
+.mp-pillar-chip {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  line-height: 1.32;
+}
+
+.mp-pillar-chip strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 1px;
+}
+
+.mp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-btn-dark {
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: #2b211e;
+  color: #fff6ef;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-theme="dark"] .mp-btn-dark {
+  background: #fff6ef;
+  color: #2b211e;
+}
+
+/* 24h AI Cam Digest Strip & 10-Slot Scarcity Bar on Feed Cards */
+.mp-ai-digest-strip {
+  margin: 8px 2px 4px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.mp-slot-box {
+  margin: 6px 2px 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 122, 112, 0.07);
+  border: 1px solid rgba(255, 122, 112, 0.24);
+}
+
+.mp-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.mp-slot-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.mp-slot-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--coparent-grad);
+}
+
+.mp-slot-fill.full {
+  background: var(--emerald);
+}
+
+/* Right Rail NFC Bracelet Promo Card */
+.mp-rail-nfc-card {
+  background: linear-gradient(145deg, #2b211e 0%, #3d2c27 100%);
+  color: #fff6ef;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 22px rgba(43, 33, 30, 0.16);
+}
+
+/* Care Item Picker Cards */
+.mp-care-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+
+.mp-care-card {
+  text-align: left;
+  padding: 10px;
+  border-radius: 11px;
+  border: 2px solid var(--border);
+  background: var(--bg-soft);
+  transition: all 0.14s ease;
+}
+
+.mp-care-card.active {
+  border-color: #ff7a70;
+  background: rgba(255, 122, 112, 0.1);
+}
+
+.mp-care-retail {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* iOS Native NFC Notification Drop-down Banner */
+.mp-nfc-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 140;
+  width: min(92vw, 390px);
+  padding: 11px 14px;
+  border-radius: 18px;
+  background: rgba(28, 28, 30, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  animation: mpNfcSlide 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes mpNfcSlide {
+  from { opacity: 0; transform: translate(-50%, -24px) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* Polaroid Gift Certificate Card */
+.mp-polaroid {
+  max-width: 310px;
+  margin: 10px auto;
+  background: #fffdf9;
+  color: #2b211e;
+  padding: 14px 14px 18px;
+  border-radius: 12px;
+  border: 1px solid #e6ddd5;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  text-align: center;
+}
+
+.mp-polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 767px) {
+  .mp-home-hero { margin: 4px 12px 10px; width: calc(100% - 24px); padding: 13px; }
+  .mp-hero-grid { grid-template-columns: 88px 1fr; gap: 11px; }
+  .mp-hero-bracelet-art { width: 88px; height: 88px; }
+  .mp-hero-pillars, .mp-care-items { grid-template-columns: 1fr; }
+  .mp-ai-digest-strip, .mp-slot-box { margin-left: 12px; margin-right: 12px; }
+}
+
 /* ── IG Stories Tray ── */
 .mp-stories-wrap {
   width: 100%;
