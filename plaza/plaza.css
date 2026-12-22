@@ -565,7 +565,20 @@ html[data-theme="night"] .ig-seat-badge {
   background: var(--coral);
 }
 
-/* Objective Bowl-Cam Log Box (With Large Readable Cam Receipt Thumbnail!) */
+/* Post Caption + Vision-Grounded Roommate [CAM] Comment Card + Human Comments */
+.ig-post-caption {
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: var(--ink);
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+
+.ig-post-caption strong {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
 .ig-camlog-box {
   display: flex;
   align-items: center;
@@ -576,6 +589,32 @@ html[data-theme="night"] .ig-seat-badge {
   border-radius: 16px;
   padding: 9px 10px;
   margin-bottom: 10px;
+}
+
+.ig-mate-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  min-width: 0;
+}
+
+.ig-mate-av {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--coral);
+  flex-shrink: 0;
+}
+
+.ig-mate-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ig-camlog-copy {

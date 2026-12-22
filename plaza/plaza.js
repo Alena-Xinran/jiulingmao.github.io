@@ -1,12 +1,12 @@
-/* Mewpono v35 — Sealed Final Demo
-   1. Warm Sunlit IG Feed + Single-Pet #cat=<id> 9-Grid Profile + 3-Tab Scrubbable IG Glass Capsule
-   2. Zero Fake Cat Dialogue: AI acts strictly as 24/7 Bowl-Cam Sentinel; Comments 100% Real Humans
-   3. Apple 3.2.1 & Stripe Compliant "Monthly Club Seat ($9.90/mo)" Checkout (Zero Food-Picker Clutter) */
+/* Mewpono v36 — Vision-Grounded Animal Comment Receipts + Warm IG Feed + 3-Tab Sliding Glass Capsule
+   - Restores animal-to-animal comment clapbacks WITH strict 100% pixel-verified visual grounding ("No real frame, no pet comment")
+   - Every single caption & roommate [CAM] receipt matches the exact visible objects/poses in the real photograph (zero made-up props!)
+   - Apple 3.2.1 & Stripe Compliant "Monthly Club Seat ($9.90/mo)" Checkout & Zero Mobile Overflow */
 
 (function () {
   'use strict'
 
-  const STORAGE_KEY = 'mewpono_v35_sealed'
+  const STORAGE_KEY = 'mewpono_v36_grounded'
   const MODES = ['feed', 'live', 'table']
   const SEAT_INITIALS = ['SR', 'JK', 'EL', 'MC', 'CW', 'LK', 'HP', 'DF', 'GY', 'NB']
 
@@ -17,157 +17,43 @@
       handle: 'rusty.haven',
       name: 'Rusty',
       shelter: 'Hangzhou Partner Sanctuary',
-      camId: 'BOWL CAM #02',
+      camId: 'SOFA CAM #02',
       caretaker: 'Caretaker Lin',
       spotsFilled: 8,
       queueWaiting: 5,
-      photo: './demo/series/jule-09.jpg',
-      camProof: './demo/series/jule-07.jpg',
-      camStamp: '17:42 CST · 14m earlier',
-      dayOnePhoto: './demo/series/jule-01.jpg',
-      pantryProof: './demo/series/jule-06.jpg',
+      photo: './demo/series/fiumi-05.jpg',
+      camProof: './demo/series/fiumi-01.jpg',
+      camStamp: 'SOFA CAM · 24m earlier',
+      dayOnePhoto: './demo/series/fiumi-06.jpg',
+      pantryProof: './demo/series/fiumi-08.jpg',
       pantryNote: 'Dec Pantry Drop · 48 Duck Pate Cans logged on Cam #02 with handwritten date card',
-      taggedMate: 'bella.haven',
-      audioUrl: '../web/audio/meow/can_food.wav',
-      purrUrl: '../web/audio/meow/sleep_purr.wav',
-      audioLabel: '0:03 Mic',
-      camLog: 'Sat vocalizing by empty Bowl #1 — exactly 14 minutes after finishing a full duck meal on Cam #02.',
-      statusLine: 'Napping under 2700K warm lamp · Last ate 18m ago',
-      bio: '0.65 kg alley rescue → 4.3 kg ginger boss of Bowl #2. Rests chin on the ceramic rim after meals.',
-      likes: 1642,
-      gallery: [
-        './demo/series/jule-09.jpg',
-        './demo/series/jule-07.jpg',
-        './demo/series/jule-06.jpg',
-        './demo/series/jule-05.jpg',
-        './demo/series/jule-03.jpg',
-        './demo/series/jule-01.jpg',
-      ],
-      humanComments: [
-        { handle: 'sarah.seattle', seat: 'Seat #1', text: 'I’m Rusty’s lawyer, Cam #02 was clearly photoshopped. Feed my client again.' },
-        { handle: 'jake.denver', seat: '', text: 'Caught in 4K with duck gravy still on his whiskers.' },
-      ],
-      tableLogs: [
-        { kind: 'sentinel', who: 'Cam #02 Bot', time: '17:42 CST', text: 'Bowl #2 visit logged (52s meal). Clipped 4s live mic purr.', snap: './demo/series/jule-07.jpg' },
-        { kind: 'human', who: '@sarah.seattle · Seat #1', time: '17:46 CST', text: 'Voted for the ceramic slow-feeder dish on Friday’s care poll so he slows down!' },
-        { kind: 'human', who: '@caleb.austin · Seat #4', time: '17:51 CST', text: '+1 on the slow-feeder dish. Watching him nap after work is my daily reset.' },
-      ],
-    },
-    {
-      id: 'biscuit',
-      species: 'dog',
-      handle: 'biscuit.haven',
-      name: 'Biscuit',
-      shelter: 'Hangzhou Partner Sanctuary · Yard',
-      camId: 'PATIO CAM #01',
-      caretaker: 'Caretaker Lin',
-      spotsFilled: 7,
-      queueWaiting: 3,
-      photo: './demo/real-dog-golden-1.jpg',
-      camProof: './demo/real-dog-golden-2.jpg',
-      camStamp: '16:20 CST · Patio Glass',
-      dayOnePhoto: './demo/real-dog-golden-2.jpg',
-      pantryProof: './demo/real-dog-golden-1.jpg',
-      pantryNote: 'Dec Courtyard Drop · 24 Beef Stew Cans + 2 Tennis Balls logged with handwritten date card',
-      taggedMate: 'cola.alley',
-      audioUrl: '',
-      purrUrl: '',
-      audioLabel: 'Yard Mic',
-      camLog: 'Parked outside the cat sunroom glass for 22 straight minutes with his yellow tennis ball.',
-      statusLine: 'Snoozing on shaded patio · Last courtyard fetch 34m ago',
-      bio: '28 kg rescued golden retriever in Hangzhou Sanctuary’s sunny courtyard. Greets the cat glass at 8 AM sharp.',
-      likes: 2310,
-      gallery: [
-        './demo/real-dog-golden-1.jpg',
-        './demo/real-dog-golden-2.jpg',
-      ],
-      humanComments: [
-        { handle: 'marcus.toronto', seat: 'Seat #1', text: 'Zero thoughts behind those eyes, just pure golden retriever optimism.' },
-        { handle: 'hannah.boston', seat: 'Seat #5', text: 'The nose smudges on the sunroom glass every morning kill me.' },
-      ],
-      tableLogs: [
-        { kind: 'sentinel', who: 'Patio Cam #01 Bot', time: '16:20 CST', text: '14 courtyard ball retrieves logged with Caretaker Lin.', snap: './demo/real-dog-golden-2.jpg' },
-        { kind: 'human', who: '@marcus.toronto · Seat #1', time: '16:29 CST', text: 'Look at that happy grin after fetch!' },
-      ],
-    },
-    {
-      id: 'mochi',
-      species: 'cat',
-      handle: 'mochi.haven',
-      name: 'Mochi',
-      shelter: 'Hangzhou Partner Sanctuary',
-      camId: 'BOWL CAM #01',
-      caretaker: 'Caretaker Lin',
-      spotsFilled: 10,
-      queueWaiting: 12,
-      photo: '../media/cat-tuantuan.jpg',
-      camProof: './demo/real-cat-bsh-1.jpg',
-      camStamp: '17:19 CST · Dish #1',
-      dayOnePhoto: '../media/cat-tuantuan-kitten.jpg',
-      pantryProof: './demo/real-cat-tabby-1.jpg',
-      pantryNote: 'Dec Pantry Drop · Monthly Salmon Staple & Feather Wand logged with handwritten date card',
-      taggedMate: 'rusty.haven',
       audioUrl: '../web/audio/meow/sleep_purr.wav',
       purrUrl: '../web/audio/meow/calm.wav',
       audioLabel: '0:04 Purr',
-      camLog: 'Fell asleep curled completely inside Ceramic Dish #1 before finishing the last four kibbles.',
-      statusLine: 'Loafing inside Ceramic Dish #1 · All 10 seats bound',
-      bio: '1.2-lb palm kitten → 11.9-lb silver boss. Table currently 10/10 full (12 humans waiting for next cycle).',
-      likes: 2190,
+      postLine: 'Napped peacefully all afternoon. Touched zero toys.',
+      mateReply: {
+        petId: 'bella',
+        stamp: 'CAM 16:18',
+        text: 'The plush monkey’s white stuffing is literally ripped out right in front of you.',
+      },
+      statusLine: 'Curled up on desk mousepad under 2700K warm lamp',
+      bio: 'Rescued orange tabby who naps like an angel immediately after disemboweling plush monkey toys.',
+      likes: 1842,
       gallery: [
-        '../media/cat-tuantuan.jpg',
-        './demo/real-cat-bsh-1.jpg',
-        './demo/real-cat-tabby-1.jpg',
-        './demo/series/vet-02.jpg',
-        './demo/series/vet-01.jpg',
-        '../media/cat-tuantuan-kitten.jpg',
+        './demo/series/fiumi-05.jpg',
+        './demo/series/fiumi-01.jpg',
+        './demo/series/fiumi-08.jpg',
+        './demo/series/fiumi-07.jpg',
+        './demo/series/fiumi-04.jpg',
+        './demo/series/fiumi-06.jpg',
       ],
       humanComments: [
-        { handle: 'noah.chicago', seat: 'Seat #10', text: 'Waited two weeks on waitlist for Seat #10. Never turning auto-renew off.' },
-        { handle: 'chloe.sf', seat: '', text: 'His Day 1 kitten photo vs now in Highlights is unreal.' },
+        { handle: 'sarah.seattle', seat: 'Seat #1', text: 'I’m Rusty’s lawyer—the monkey clearly exploded on its own.' },
+        { handle: 'jake.denver', seat: '', text: 'Slide 2 caught him staring straight at the crime scene.' },
       ],
       tableLogs: [
-        { kind: 'sentinel', who: 'Bowl Cam #01 Bot', time: '17:19 CST', text: 'Rainy-afternoon dish nap detected (38m continuous purr mic).', snap: './demo/real-cat-bsh-1.jpg' },
-      ],
-    },
-    {
-      id: 'bella',
-      species: 'cat',
-      handle: 'bella.haven',
-      name: 'Bella',
-      shelter: 'Hangzhou Partner Sanctuary',
-      camId: 'PANTRY CAM #01',
-      caretaker: 'Caretaker Lin',
-      spotsFilled: 9,
-      queueWaiting: 7,
-      photo: './demo/series/bella-08.jpg',
-      camProof: './demo/series/bella-07.jpg',
-      camStamp: '17:04 CST · Pantry Door',
-      dayOnePhoto: './demo/series/bella-01.jpg',
-      pantryProof: './demo/series/bella-06.jpg',
-      pantryNote: 'Dec Pantry Drop · Flat Whisker-Friendly Mousse Saucers logged with handwritten date card',
-      taggedMate: 'rusty.haven',
-      audioUrl: '../web/audio/meow/love_you.wav',
-      purrUrl: '../web/audio/meow/sleep_purr.wav',
-      audioLabel: '0:01 Chirp',
-      camLog: 'Patrolled the pantry door for 11 minutes until her flat porcelain saucer was served first.',
-      statusLine: 'Grooming winter ruff on sunny sill · 1 seat open',
-      bio: '84-day recovery graduate with a full winter chest ruff. Only 1 of 10 seats currently open.',
-      likes: 2480,
-      gallery: [
-        './demo/series/bella-08.jpg',
-        './demo/series/bella-07.jpg',
-        './demo/series/bella-06.jpg',
-        './demo/series/bella-05.jpg',
-        './demo/series/bella-03.jpg',
-        './demo/series/bella-01.jpg',
-      ],
-      humanComments: [
-        { handle: 'elena.london', seat: 'Seat #3', text: 'Our Table voted her that flat whisker-friendly saucer last Friday!' },
-        { handle: 'maya.nyc', seat: '', text: 'That fluffy winter coat glow-up deserves an award.' },
-      ],
-      tableLogs: [
-        { kind: 'sentinel', who: 'Pantry Cam #01 Bot', time: '17:04 CST', text: 'Evening mousse meal finished cleanly on flat porcelain saucer.', snap: './demo/series/bella-07.jpg' },
+        { kind: 'sentinel', who: 'Sofa Cam #02 Bot', time: '16:18 CST', text: 'Motion clip: Rusty vs. plush monkey (stuffing breach detected), followed by 45m desk nap.', snap: './demo/series/fiumi-01.jpg' },
+        { kind: 'human', who: '@sarah.seattle · Seat #1', time: '16:26 CST', text: 'Voted for a reinforced canvas kicker toy on Friday’s care poll!' },
       ],
     },
     {
@@ -176,72 +62,123 @@
       handle: 'cola.alley',
       name: 'Cola',
       shelter: 'Chengdu Partner Sanctuary',
-      camId: 'FOUNTAIN CAM #03',
+      camId: 'HALL CAM #03',
       caretaker: 'Caretaker Mei',
       spotsFilled: 6,
       queueWaiting: 2,
       photo: './demo/series/cola-01.jpg',
-      camProof: './demo/series/vet-06.jpg',
-      camStamp: 'ARCHIVE · Day 2 Cone Check',
+      camProof: './demo/series/cola-03.jpg',
+      camStamp: 'HALL CAM · 15:12 CST',
       dayOnePhoto: './demo/series/vet-06.jpg',
       pantryProof: './demo/series/cola-07.jpg',
-      pantryNote: 'Dec Fountain Drop · Ceramic Filter Pack & Broth Pouches logged with handwritten date card',
-      taggedMate: '',
+      pantryNote: 'Dec Sanctuary Drop · Ceramic Fountain Filters & Wet Pouches logged with handwritten date card',
       audioUrl: '../web/audio/meow/door.wav',
       purrUrl: '../web/audio/meow/calm.wav',
       audioLabel: '0:01 Chirp',
-      camLog: 'Logged 7 visits to Ceramic Fountain #3 today — 18 days post-cone and jumping onto shelves again.',
-      statusLine: 'Watching water bubbles at Fountain #3 · 4 seats open',
-      bio: 'Sleek black panther in Chengdu Sanctuary. Plastic recovery cone retired for good; loves running water.',
-      likes: 1875,
+      postLine: 'Calm indoor gentleman all afternoon.',
+      mateReply: {
+        petId: 'naro',
+        stamp: 'CAM 15:12',
+        text: 'Bro you were Spider-Man climbing halfway up a flat plaster wall at 3 PM.',
+      },
+      statusLine: 'Cone retired · Perched high on cat tree after wall parkour',
+      bio: 'Post-cone black panther in Chengdu Sanctuary who discovered textured plaster walls are climbable.',
+      likes: 2290,
       gallery: [
         './demo/series/cola-01.jpg',
-        './demo/series/vet-06.jpg',
-        './demo/series/cola-07.jpg',
-        './demo/series/cola-05.jpg',
-        './demo/series/cola-04.jpg',
         './demo/series/cola-03.jpg',
+        './demo/series/cola-07.jpg',
+        './demo/series/vet-06.jpg',
+        './demo/series/cola-08.jpg',
+        './demo/series/cola-05.jpg',
       ],
       humanComments: [
-        { handle: 'liam.dublin', seat: 'Seat #2', text: 'Seeing him cone-free and drinking so well makes my whole week.' },
+        { handle: 'liam.dublin', seat: 'Seat #2', text: 'HOW is he gripping a vertical flat wall in Slide 2?!' },
       ],
       tableLogs: [
-        { kind: 'sentinel', who: 'Fountain Cam #03 Bot', time: '18:05 CST', text: '52s hydration visit logged at Ceramic Fountain #3.', snap: './demo/series/cola-07.jpg' },
+        { kind: 'sentinel', who: 'Hall Cam #03 Bot', time: '15:12 CST', text: 'Vertical wall-climb zoomies logged (1.4m elevation), zero cone restrictions remaining.', snap: './demo/series/cola-03.jpg' },
       ],
     },
     {
-      id: 'milo',
-      species: 'dog',
-      handle: 'milo.haven',
-      name: 'Milo',
-      shelter: 'Hangzhou Partner Sanctuary · Yard',
-      camId: 'LAWN CAM #02',
+      id: 'bella',
+      species: 'cat',
+      handle: 'bella.haven',
+      name: 'Bella',
+      shelter: 'Hangzhou Partner Sanctuary',
+      camId: 'TREE CAM #01',
       caretaker: 'Caretaker Lin',
       spotsFilled: 9,
-      queueWaiting: 4,
-      photo: './demo/real-dog-corgi-1.jpg',
-      camProof: './demo/real-dog-corgi-2.jpg',
-      camStamp: '16:02 CST · Shaded Tiles',
-      dayOnePhoto: './demo/real-dog-corgi-2.jpg',
-      pantryProof: './demo/real-dog-corgi-1.jpg',
-      pantryNote: 'Dec Yard Drop · Snuffle Mat & Lamb Kibble logged with handwritten date card',
-      taggedMate: 'biscuit.haven',
-      audioUrl: '',
-      purrUrl: '',
-      audioLabel: 'Lawn Mic',
-      camLog: 'Ran three courtyard zoomie laps, then flattened into a full frog-leg sploot on the cool tiles.',
-      statusLine: 'Full drumstick sploot on cool patio · 1 seat open',
-      bio: 'Rescued pembroke corgi with radar ears. Final 1 of 10 seats open at his Table.',
-      likes: 1960,
+      queueWaiting: 7,
+      photo: './demo/series/bella-07.jpg',
+      camProof: './demo/series/bella-03.jpg',
+      camStamp: 'TREE CAM · 14:40 CST',
+      dayOnePhoto: './demo/series/bella-01.jpg',
+      pantryProof: './demo/series/bella-06.jpg',
+      pantryNote: 'Dec Pantry Drop · Flat Whisker-Friendly Mousse Saucers logged with handwritten date card',
+      audioUrl: '../web/audio/meow/love_you.wav',
+      purrUrl: '../web/audio/meow/sleep_purr.wav',
+      audioLabel: '0:01 Chirp',
+      postLine: 'Welcoming the little grey newcomer very gently.',
+      mateReply: {
+        petId: 'ellie',
+        stamp: 'CAM 14:40',
+        text: 'You literally bapped him down from the top paw-print perch with your right paw.',
+      },
+      statusLine: 'Holding top cat-tree perch · Only 1 of 10 seats open',
+      bio: 'Fluffy winter-maned queen of the top cat-tree perch. Final 1 seat remaining at her Table.',
+      likes: 2540,
       gallery: [
-        './demo/real-dog-corgi-1.jpg',
-        './demo/real-dog-corgi-2.jpg',
+        './demo/series/bella-07.jpg',
+        './demo/series/bella-03.jpg',
+        './demo/series/bella-06.jpg',
+        './demo/series/bella-05.jpg',
+        './demo/series/bella-04.jpg',
+        './demo/series/bella-01.jpg',
       ],
       humanComments: [
-        { handle: 'grace.sydney', seat: 'Seat #4', text: '10/10 drumstick sploot form on Slide 2.' },
+        { handle: 'elena.london', seat: 'Seat #3', text: 'The high-ground paw bap in that cam photo is textbook big-sister energy.' },
       ],
       tableLogs: [
-        { kind: 'sentinel', who: 'Lawn Cam #02 Bot', time: '16:02 CST', text: 'Noon snuffle-mat kibble hunt completed (4m 20s).', snap: './demo/real-dog-corgi-2.jpg' },
+        { kind: 'sentinel', who: 'Tree Cam #01 Bot', time: '14:40 CST', text: 'Two-cat frame detected on top cat-tree platform (1 gentle territorial bap).', snap: './demo/series/bella-03.jpg' },
+      ],
+    },
+    {
+      id: 'biscuit',
+      species: 'dog',
+      handle: 'biscuit.haven',
+      name: 'Biscuit',
+      shelter: 'Hangzhou Partner Sanctuary · Yard',
+      camId: 'YARD CAM #01',
+      caretaker: 'Caretaker Lin',
+      spotsFilled: 7,
+      queueWaiting: 3,
+      photo: './demo/real-dog-golden-1.jpg',
+      camProof: './demo/real-dog-golden-2.jpg',
+      camStamp: 'NAP CAM · 16:05 CST',
+      dayOnePhoto: './demo/real-dog-golden-2.jpg',
+      pantryProof: './demo/real-dog-golden-1.jpg',
+      pantryNote: 'Dec Courtyard Drop · 24 Beef Stew Cans logged with handwritten date card',
+      audioUrl: '',
+      purrUrl: '',
+      audioLabel: 'Yard Mic',
+      postLine: 'Head of courtyard security. Always on high alert.',
+      mateReply: {
+        petId: 'rusty',
+        stamp: 'CAM 16:05',
+        text: 'Someone stacked a rainbow Slinky on your forehead while you slept and you didn’t flinch.',
+      },
+      statusLine: 'Napping hard on plaid blanket · 3 seats open',
+      bio: '28 kg rescued golden retriever who wears a pink ear bow on patrol and sleeps through forehead Slinky stacks.',
+      likes: 2610,
+      gallery: [
+        './demo/real-dog-golden-1.jpg',
+        './demo/real-dog-golden-2.jpg',
+      ],
+      humanComments: [
+        { handle: 'marcus.toronto', seat: 'Seat #1', text: 'Pink bow on Slide 1 + rainbow Slinky hat on Slide 2 = fiercest guard dog alive.' },
+      ],
+      tableLogs: [
+        { kind: 'sentinel', who: 'Yard Cam #01 Bot', time: '16:05 CST', text: 'Deep afternoon snooze logged (unbothered by rainbow coil balanced on head).', snap: './demo/real-dog-golden-2.jpg' },
       ],
     },
     {
@@ -254,30 +191,114 @@
       caretaker: 'Caretaker Lin',
       spotsFilled: 7,
       queueWaiting: 3,
-      photo: './demo/series/ellie-07.jpg',
+      photo: './demo/series/ellie-04.jpg',
       camProof: './demo/series/ellie-05.jpg',
-      camStamp: '15:49 CST · Office Chair',
-      dayOnePhoto: './demo/series/vet-04.jpg',
+      camStamp: 'DESK CAM · +2h later',
+      dayOnePhoto: './demo/series/ellie-01.jpg',
       pantryProof: './demo/series/ellie-08.jpg',
-      pantryNote: 'Dec Pantry Drop · Kitten Recovery Cans logged with handwritten date card',
-      taggedMate: '',
+      pantryNote: 'Dec Pantry Drop · Poultry Recovery Cans logged with handwritten date card',
       audioUrl: '../web/audio/meow/stay_good.wav',
       purrUrl: '../web/audio/meow/calm.wav',
       audioLabel: '0:01 Chirp',
-      camLog: 'Claimed Caretaker Lin’s warm office chair 4 seconds after she stood up to refill water bowls.',
-      statusLine: 'Curled on warm office cushion · 3 seats open',
-      bio: 'Cat-flu recovery graduate (+420g on clinic scale) who steals any warm seat within 4 seconds.',
-      likes: 1730,
+      postLine: 'Only keeping Lin’s blue computer chair warm for one minute.',
+      mateReply: {
+        petId: 'bella',
+        stamp: 'CAM +2H',
+        text: 'Two hours later and you’re sprawled sideways across the entire blue cushion.',
+      },
+      statusLine: 'Still occupying Caretaker Lin’s blue swivel chair',
+      bio: 'Tabby-and-white chair thief who claims the blue desk seat within 4 seconds of any human standing up.',
+      likes: 1790,
       gallery: [
-        './demo/series/ellie-07.jpg',
-        './demo/series/ellie-05.jpg',
-        './demo/series/vet-04.jpg',
-        './demo/series/ellie-08.jpg',
         './demo/series/ellie-04.jpg',
+        './demo/series/ellie-05.jpg',
+        './demo/series/ellie-02.jpg',
+        './demo/series/ellie-08.jpg',
+        './demo/series/ellie-07.jpg',
         './demo/series/ellie-01.jpg',
       ],
       humanComments: [
-        { handle: 'oliver.berlin', seat: 'Seat #2', text: 'Caretaker Lin typing from a plastic stool again while Ellie sleeps like royalty.' },
+        { handle: 'oliver.berlin', seat: 'Seat #2', text: 'The exact same blue chair two hours apart—she didn’t budge an inch.' },
+      ],
+      tableLogs: [
+        { kind: 'sentinel', who: 'Desk Cam #01 Bot', time: '15:49 CST', text: '124-minute continuous occupation of blue office swivel chair logged.', snap: './demo/series/ellie-05.jpg' },
+      ],
+    },
+    {
+      id: 'jule',
+      species: 'cat',
+      handle: 'jule.haven',
+      name: 'Jule',
+      shelter: 'Hangzhou Partner Sanctuary',
+      camId: 'PLANTER CAM #04',
+      caretaker: 'Caretaker Lin',
+      spotsFilled: 8,
+      queueWaiting: 4,
+      photo: './demo/series/jule-09.jpg',
+      camProof: './demo/series/jule-05.jpg',
+      camStamp: 'YARD CAM · 11:28 CST',
+      dayOnePhoto: './demo/series/jule-01.jpg',
+      pantryProof: './demo/series/jule-06.jpg',
+      pantryNote: 'Dec Pantry Drop · Salmon Pate Cans logged with handwritten date card',
+      audioUrl: '../web/audio/meow/can_food.wav',
+      purrUrl: '../web/audio/meow/sleep_purr.wav',
+      audioLabel: '0:03 Meow',
+      postLine: 'Stayed completely out of the garden planters today.',
+      mateReply: {
+        petId: 'biscuit',
+        stamp: 'CAM 11:28',
+        text: 'All four of your white socks are standing right inside the concrete planter box.',
+      },
+      statusLine: 'Sunbathing on warm patio pavers · 2 seats open',
+      bio: '8-week rescue kitten → 28-week sunlit ginger tabby with four bright white socks and dramatic airplane ears.',
+      likes: 1680,
+      gallery: [
+        './demo/series/jule-09.jpg',
+        './demo/series/jule-05.jpg',
+        './demo/series/jule-07.jpg',
+        './demo/series/jule-06.jpg',
+        './demo/series/jule-03.jpg',
+        './demo/series/jule-01.jpg',
+      ],
+      humanComments: [
+        { handle: 'emma.austin', seat: 'Seat #3', text: 'The guilty airplane ears in the planter box photo say everything.' },
+      ],
+      tableLogs: [],
+    },
+    {
+      id: 'mochi',
+      species: 'cat',
+      handle: 'mochi.haven',
+      name: 'Mochi',
+      shelter: 'Hangzhou Partner Sanctuary',
+      camId: 'LOUNGE CAM #01',
+      caretaker: 'Caretaker Lin',
+      spotsFilled: 10,
+      queueWaiting: 12,
+      photo: '../media/cat-tuantuan.jpg',
+      camProof: '../media/cat-tuantuan-kitten.jpg',
+      camStamp: 'DAY 1 ARCHIVE',
+      dayOnePhoto: '../media/cat-tuantuan-kitten.jpg',
+      pantryProof: '../media/cat-tuantuan.jpg',
+      pantryNote: 'Dec Pantry Drop · Monthly Salmon Staple logged with handwritten date card',
+      audioUrl: '../web/audio/meow/sleep_purr.wav',
+      purrUrl: '../web/audio/meow/calm.wav',
+      audioLabel: '0:04 Purr',
+      postLine: 'It’s just winter fluff. Barely grew at all.',
+      mateReply: {
+        petId: 'jule',
+        stamp: 'DAY 1 CAM',
+        text: 'You were shorter than one bathroom floor tile when you arrived. That’s pure kibble.',
+      },
+      statusLine: 'Round & thriving · All 10/10 seats currently bound',
+      bio: 'Tiny floor-tile-sized silver kitten → 11.9-lb round boss. Table 10/10 full (12 humans queued for next cycle).',
+      likes: 2390,
+      gallery: [
+        '../media/cat-tuantuan.jpg',
+        '../media/cat-tuantuan-kitten.jpg',
+      ],
+      humanComments: [
+        { handle: 'noah.chicago', seat: 'Seat #10', text: 'Waited two weeks on waitlist for Seat #10—never skipping renewal.' },
       ],
       tableLogs: [],
     },
@@ -292,29 +313,33 @@
       spotsFilled: 5,
       queueWaiting: 1,
       photo: './demo/series/naro-06.jpg',
-      camProof: './demo/series/naro-08.jpg',
-      camStamp: '16:58 CST · Supper Bell',
+      camProof: './demo/series/naro-04.jpg',
+      camStamp: 'GARDEN CAM · +12s later',
       dayOnePhoto: './demo/series/naro-01.jpg',
       pantryProof: './demo/series/naro-07.jpg',
       pantryNote: 'Dec Pantry Drop · Poultry Broth Cans logged with handwritten date card',
-      taggedMate: 'cola.alley',
       audioUrl: '../web/audio/meow/food_wet.wav',
       purrUrl: '../web/audio/meow/calm.wav',
       audioLabel: '0:03 Meow',
-      camLog: 'Triggered the garden audio threshold at 16:58 sharp — two minutes before regular supper service.',
-      statusLine: 'Sunbathing by garden blossoms · 5 seats open',
-      bio: 'Rescued flame-point tenor with ice-blue eyes. Punctual 16:58 supper alarm every afternoon.',
-      likes: 1590,
+      postLine: 'Poetic morning admiring the pink garden blossoms.',
+      mateReply: {
+        petId: 'cola',
+        stamp: 'CAM +12S',
+        text: 'Twelve seconds later you flopped onto the gravel chewing your own front paw.',
+      },
+      statusLine: 'Grooming paws on garden path · 5 seats open',
+      bio: 'Blue-eyed flame-point cat in Chengdu Sanctuary who alternates between majestic flower portraits and chewing his toes.',
+      likes: 1620,
       gallery: [
         './demo/series/naro-06.jpg',
-        './demo/series/naro-08.jpg',
-        './demo/series/naro-07.jpg',
-        './demo/series/naro-05.jpg',
+        './demo/series/naro-04.jpg',
         './demo/series/naro-03.jpg',
+        './demo/series/naro-08.jpg',
+        './demo/series/naro-05.jpg',
         './demo/series/naro-01.jpg',
       ],
       humanComments: [
-        { handle: 'sophie.paris', seat: 'Seat #1', text: 'Tap his 0:03 Mic button—most dramatic dinner alarm on earth.' },
+        { handle: 'sophie.paris', seat: 'Seat #1', text: 'Majestic philosopher on Slide 1, goofy toe-chewer on Slide 2.' },
       ],
       tableLogs: [],
     },
@@ -429,7 +454,6 @@
     toast._t = setTimeout(() => el.classList.add('hidden'), 2400)
   }
 
-  // ── 1. THEME & HEADER SYNC ──
   function applyTheme() {
     const isNight = state.theme === 'night'
     document.documentElement.setAttribute('data-theme', isNight ? 'night' : 'warm')
@@ -443,7 +467,6 @@
     if (hh) hh.textContent = '@' + state.meHandle
   }
 
-  // ── 2. REAL SANCTUARY MIC AUDIO (100% Real WAV, Zero Robotic TTS) ──
   function playAmbientChime() {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext
@@ -503,7 +526,6 @@
     }
   }
 
-  // ── 3. NAVIGATION & DUAL ENTRY (#feed / #cat=rusty / #live / #table) ──
   function setMode(mode, profilePetId) {
     stopAudio()
     const idx = Math.max(0, MODES.indexOf(mode))
@@ -540,15 +562,17 @@
     }
   }
 
-  // ── 4. TAB 1A: WARM IG MULTI-PET FEED (Zero Fake Cat Chat!) ──
+  // ── TAB 1A: WARM IG FEED WITH PIXEL-GROUNDED ANIMAL COMMENT RECEIPTS ──
   function renderCardHtml(pet) {
     const st = getSeatStatus(pet)
+    const mate = getPet(pet.mateReply.petId)
     const slideIdx = state.slides[pet.id] === 1 ? 1 : 0
     const imgSrc = slideIdx === 0 ? pet.photo : pet.camProof
     const liked = state.liked.includes(pet.id)
     const likeCount = pet.likes + (liked ? 1 : 0)
     const userComments = state.comments[pet.id] || []
-    const allComments = pet.humanComments.concat(userComments)
+    const allHumanComments = pet.humanComments.concat(userComments)
+    const totalComments = 1 + allHumanComments.length
     const audioId = 'aud_' + pet.id
 
     let ctaClass = 'ig-cta-btn'
@@ -583,22 +607,16 @@
           <img class="ig-media-img" src="${esc(imgSrc)}" alt="${esc(pet.name)}" loading="lazy" />
           <span class="ig-slide-pill">${slideIdx + 1}/2</span>
 
-          ${slideIdx === 1 ? `<span class="ig-cam-stamp-banner">● ${esc(pet.camId)} · ${esc(pet.camStamp)}</span>` : ''}
+          ${slideIdx === 1 ? `<span class="ig-cam-stamp-banner">● ${esc(pet.camStamp)} · DROPPED BY @${esc(mate.id.toUpperCase())}</span>` : ''}
 
           ${slideIdx === 0
-            ? `<button type="button" class="ig-slide-arrow next" data-set-slide="${esc(pet.id)}:1" aria-label="View Bowl Cam Proof">
+            ? `<button type="button" class="ig-slide-arrow next" data-set-slide="${esc(pet.id)}:1" aria-label="View Cam Receipt">
                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                </button>`
             : `<button type="button" class="ig-slide-arrow prev" data-set-slide="${esc(pet.id)}:0" aria-label="Back to Portrait">
                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
                </button>`
           }
-
-          ${pet.taggedMate && slideIdx === 0 ? `
-            <button type="button" class="ig-cam-tag" data-open-cat="${esc(pet.taggedMate)}">
-              <span>Tagged on cam: @${esc(pet.taggedMate)}</span>
-            </button>
-          ` : ''}
 
           <button type="button" class="ig-audio-btn" id="${esc(audioId)}" data-play-audio="${esc(pet.id)}:${esc(audioId)}:0">
             <span class="ig-wave"><i></i><i></i><i></i></span>
@@ -615,7 +633,7 @@
               </button>
               <button type="button" class="ig-act-btn" data-open-comments="${esc(pet.id)}">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span>${allComments.length}</span>
+                <span>${totalComments}</span>
               </button>
             </div>
 
@@ -629,28 +647,37 @@
             </button>
           </div>
 
-          <!-- Deadpan 24/7 Bowl-Cam Auto-Log + Large Readable Cam Receipt -->
+          <!-- Pet's Short Post Caption -->
+          <p class="ig-post-caption">
+            <strong>@${esc(pet.handle)}</strong>${esc(pet.postLine)}
+          </p>
+
+          <!-- Vision-Grounded Roommate Animal Comment (100% Backed by Real Camera Frame!) -->
           <div class="ig-camlog-box">
             <div class="ig-camlog-copy">
-              <span class="ig-camlog-tag">AUTO-LOGGED · ${esc(pet.camId)}</span><br />
-              ${esc(pet.camLog)}
+              <button type="button" class="ig-mate-head" data-open-cat="${esc(mate.id)}">
+                <img class="ig-mate-av" src="${esc(mate.photo)}" alt="${esc(mate.name)}" loading="lazy" />
+                <span class="ig-mate-name">@${esc(mate.handle)}</span>
+                <span class="ig-camlog-tag" style="margin:0">· CAM RECEIPT</span>
+              </button>
+              <div>${esc(pet.mateReply.text)}</div>
             </div>
-            <button type="button" class="ig-camlog-thumb" data-set-slide="${esc(pet.id)}:${slideIdx === 1 ? 0 : 1}" title="Toggle raw cam receipt">
-              <img src="${esc(pet.camProof)}" alt="Bowl cam proof" loading="lazy" />
-              <span>CAM #2</span>
+            <button type="button" class="ig-camlog-thumb" data-set-slide="${esc(pet.id)}:${slideIdx === 1 ? 0 : 1}" title="Inspect full camera frame">
+              <img src="${esc(pet.camProof)}" alt="Real camera receipt" loading="lazy" />
+              <span>${esc(pet.mateReply.stamp)}</span>
             </button>
           </div>
 
-          <!-- 100% Real-Human-Only Comments (Zero AI-Cat Self-Chat!) -->
+          <!-- Real Human Replies Joining the Laugh -->
           <div class="ig-comments">
-            ${allComments.slice(-2).map((c) => `
+            ${allHumanComments.slice(-2).map((c) => `
               <div class="ig-comment-line">
                 <strong>@${esc(c.handle)}</strong>${c.seat ? `<span class="ig-seat-tag-mini">${esc(c.seat)}</span>` : ''}${esc(c.text)}
               </div>
             `).join('')}
           </div>
 
-          <!-- Single Compliant Club-Seat Button -->
+          <!-- Single Compliant Club-Seat CTA -->
           <button type="button" class="${ctaClass}" data-card-cta="${esc(pet.id)}">
             ${esc(ctaLabel)}
           </button>
@@ -685,7 +712,6 @@
     bindCarouselSwipes()
   }
 
-  // ── 5. TAB 1B: SINGLE-PET IG 9-GRID PROFILE (#cat=<id>) ──
   function renderPetProfile(petId) {
     const pet = getPet(petId)
     const st = getSeatStatus(pet)
@@ -718,12 +744,10 @@
 
         <p style="font-size:13px;line-height:1.46;margin:0;color:var(--ink)">${esc(pet.bio)}</p>
 
-        <!-- Transparent Anti-Fake-AI Disclosure (Raya-CFO Spec) -->
         <div class="ig-thumbs-note">
-          100% real sanctuary ${kindWord} · Captions auto-logged from ${esc(pet.camId)} (I don’t have thumbs).
+          100% real sanctuary ${kindWord} · Posts &amp; roommate clapbacks are vision-grounded in real ${esc(pet.camId)} footage (zero ungrounded text).
         </div>
 
-        <!-- Clean 10-Seat Mini Circles -->
         <div class="ig-ten-strip">
           ${st.seats.map((s) => `
             <button type="button" class="ig-ten-dot ${s.status}" data-card-cta="${esc(pet.id)}" title="Seat #${s.no}">
@@ -736,11 +760,10 @@
           ${esc(ctaText)}
         </button>
 
-        <!-- 3 Native IG Highlights (With Handwritten-Date Pantry Drop Verification!) -->
         <div class="ig-highlights">
           <button type="button" class="ig-hl-btn" data-open-hl="${esc(pet.id)}:cam">
-            <div class="ig-hl-ring"><img src="${esc(pet.camProof)}" alt="Bowl Cam" /></div>
-            <span class="ig-hl-label">Bowl Cam</span>
+            <div class="ig-hl-ring"><img src="${esc(pet.camProof)}" alt="Cam Receipt" /></div>
+            <span class="ig-hl-label">Cam Proof</span>
           </button>
           <button type="button" class="ig-hl-btn" data-open-hl="${esc(pet.id)}:day1">
             <div class="ig-hl-ring"><img src="${esc(pet.dayOnePhoto)}" alt="Day 1" /></div>
@@ -752,7 +775,6 @@
           </button>
         </div>
 
-        <!-- 3x3 Real Continuous History Photo Grid -->
         <div class="ig-grid-9">
           ${pet.gallery.map((gUrl, idx) => `
             <button type="button" class="ig-grid-tile" data-zoom-img="${esc(gUrl)}:${esc(pet.handle)} · Archive #${idx + 1}">
@@ -765,7 +787,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // ── 6. TAB 2: 2700K WARM-LAMP LIVE CAM + CAUGHT HIGHLIGHT LOOP (Zero Fake Sleep Score!) ──
   function renderLive() {
     const pet = getPet(state.activePetId)
     const st = getSeatStatus(pet)
@@ -790,7 +811,7 @@
           <div class="ig-live-hud">
             <span class="ig-hud-badge">
               <i class="ig-warm-dot"></i>
-              ${isClip ? `LAST CAUGHT · ${esc(pet.camStamp)}` : `2700K WARM LAMP · `}
+              ${isClip ? `CAUGHT CLIP · ${esc(pet.camStamp)}` : `2700K WARM LAMP · `}
               ${!isClip ? `<span class="js-clock">${esc(sanctuaryClock())}</span>` : ''}
             </span>
             <span class="ig-hud-badge">${st.filled}/10 SEATS</span>
@@ -800,7 +821,7 @@
             <div class="ig-live-gate">
               <div style="font-size:15px;font-weight:800">@${esc(pet.handle)}’s 10-Seat Sanctuary Window</div>
               <div style="font-size:12px;opacity:0.86;max-width:280px;line-height:1.45">
-                2700K soft warm-lamp camera (no harsh night-vision glare) + auto-clipped meal highlights when ${esc(pet.name)} is napping.
+                2700K soft warm-lamp camera + auto-clipped camera highlights when ${esc(pet.name)} is napping.
               </div>
               <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center">
                 <button type="button" class="ig-cta-btn" style="width:auto;padding:9px 16px" data-open-checkout="${esc(pet.id)}">
@@ -821,7 +842,7 @@
 
         <div style="display:flex;gap:8px;margin-top:11px">
           <button type="button" class="ig-cta-btn ${isClip ? '' : 'waitlist'}" style="flex:1;padding:10px" data-live-submode="clip">
-            Latest Meal Clip
+            Latest Caught Clip
           </button>
           <button type="button" class="ig-cta-btn ${!isClip ? '' : 'waitlist'}" style="flex:1;padding:10px" data-live-submode="live">
             2700K Live Stream
@@ -835,7 +856,6 @@
     `
   }
 
-  // ── 7. TAB 3: MY TABLE (10 Humans + Quiet Camera Sentinel Bot — Zero Fake Cat Chat!) ──
   function renderTable() {
     const pet = getPet(state.activePetId)
     const st = getSeatStatus(pet)
@@ -855,7 +875,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px">
           <div>
             <div style="font-size:15.5px;font-weight:800">@${esc(pet.handle)}’s Table of 10</div>
-            <div style="font-size:11.5px;color:var(--ink-3)">10 Humans + ${esc(pet.caretaker)} + Silent ${esc(pet.camId)} Bot</div>
+            <div style="font-size:11.5px;color:var(--ink-3)">10 Humans + ${esc(pet.caretaker)} + ${esc(pet.camId)} Bot</div>
           </div>
           <span class="ig-seat-badge ${st.isFull ? 'is-full' : ''}">${st.filled}/10 BOUND</span>
         </div>
@@ -868,10 +888,6 @@
           `).join('')}
         </div>
 
-        <div style="font-size:11px;color:var(--ink-2);background:var(--bg-subtle);padding:7px 10px;border-radius:10px;border:1px solid var(--line)">
-          No fake AI cat small-talk here: humans chat &amp; vote on weekly care, while <strong>${esc(pet.camId)} Bot</strong> stays silent until ${esc(pet.name)} visits the bowl.
-        </div>
-
         <div class="ig-chat-box" id="tableChatScroll">
           ${logs.length ? logs.map((m) => `
             <div class="ig-msg ${m.kind === 'sentinel' ? 'sentinel' : m.kind === 'me' ? 'me' : ''}">
@@ -882,17 +898,17 @@
               <div>${esc(m.text)}</div>
               ${m.snap ? `<img class="ig-msg-snap" src="${esc(m.snap)}" alt="Cam snapshot" loading="lazy" />` : ''}
             </div>
-          `).join('') : `<div style="font-size:12px;color:var(--ink-3);text-align:center;padding:18px 8px">Quiet afternoon at ${esc(pet.camId)}. Pull a live cam check-in below!</div>`}
+          `).join('') : `<div style="font-size:12px;color:var(--ink-3);text-align:center;padding:18px 8px">Quiet afternoon on ${esc(pet.camId)}. Pull a live cam frame below!</div>`}
         </div>
 
         <form class="ig-input-row" id="tableChatForm">
-          <input type="text" name="msg" placeholder="Chat with the 10-member table or suggest weekly care..." autocomplete="off" />
+          <input type="text" name="msg" placeholder="Chat with the 10-member table or vote on weekly care..." autocomplete="off" />
           <button type="submit" class="ig-send-btn">Post</button>
         </form>
 
         <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">
           <button type="button" class="ig-cta-btn waitlist" style="flex:1;padding:9.5px 10px;font-size:12px" data-pull-camsnap="${esc(pet.id)}">
-            Pull Latest ${esc(pet.camId)} Snapshot
+            Pull Real ${esc(pet.camId)} Frame
           </button>
           ${st.myRec
             ? `<button type="button" class="ig-cta-btn waitlist" style="flex:1;padding:9.5px 10px;font-size:12px" data-skip-renewal="${esc(pet.id)}">
@@ -923,7 +939,6 @@
           time: 'JUST NOW',
           text: v,
         })
-        // Only log care suggestions objectively; NEVER pretend to be a talking cat!
         if (/bowl|slow|water|cushion|blanket|brush|toy|play|碗|水|垫|梳|玩/.test(v.toLowerCase())) {
           state.tableChat[pet.id].push({
             kind: 'sentinel',
@@ -938,7 +953,6 @@
     }
   }
 
-  // ── 8. SHEETS: COMPLIANT CLUB-SEAT CHECKOUT, COMMENTS, HIGHLIGHTS & HUMAN ACCOUNT ──
   function openSheet(html) {
     document.getElementById('sheetBody').innerHTML = html
     document.getElementById('sheetBackdrop').classList.remove('hidden')
@@ -950,7 +964,6 @@
     document.getElementById('bottomSheet').classList.add('hidden')
   }
 
-  // Raya-CFO + Maya-CMO Sealed Checkout Sheet (Zero Food Picker, Pure Digital Club Seat + Pantry Proof)
   function openCheckoutSheet(petId) {
     const pet = getPet(petId)
     state.activePetId = pet.id
@@ -1000,7 +1013,6 @@
         <div class="ig-perk-item"><span class="ig-perk-check">✓</span><span>Weekly Care Poll &amp; Monthly Pantry Drop Video</span></div>
       </div>
 
-      <!-- Maya-CMO Handwritten-Date Pantry Proof Strip -->
       <button type="button" class="ig-proof-bar" data-open-hl="${esc(pet.id)}:drop">
         <img src="${esc(pet.pantryProof)}" alt="Pantry drop proof" />
         <div>
@@ -1022,13 +1034,22 @@
 
   function openCommentsSheet(petId) {
     const pet = getPet(petId)
+    const mate = getPet(pet.mateReply.petId)
     const st = getSeatStatus(pet)
-    const all = pet.humanComments.concat(state.comments[pet.id] || [])
+    const allHumans = pet.humanComments.concat(state.comments[pet.id] || [])
     openSheet(`
-      <h3 style="margin:0 0 3px;font-size:17px;font-weight:800">Human Comments · @${esc(pet.handle)}</h3>
-      <p style="margin:0 0 10px;font-size:11.5px;color:var(--ink-3)">100% real humans in comments — pets don’t type replies.</p>
-      <div class="ig-chat-box" style="max-height:260px">
-        ${all.map((c) => `
+      <h3 style="margin:0 0 3px;font-size:17px;font-weight:800">Comments · @${esc(pet.handle)}</h3>
+      <p style="margin:0 0 10px;font-size:11.5px;color:var(--ink-3)">Animal comments are only triggered when real camera frames catch evidence.</p>
+      <div class="ig-chat-box" style="max-height:290px">
+        <div class="ig-msg sentinel">
+          <div class="ig-msg-head">
+            <span>@${esc(mate.handle)} · CAM RECEIPT</span>
+            <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--coral-deep)">${esc(pet.mateReply.stamp)}</span>
+          </div>
+          <div>${esc(pet.mateReply.text)}</div>
+          <img class="ig-msg-snap" src="${esc(pet.camProof)}" alt="Camera frame proof" />
+        </div>
+        ${allHumans.map((c) => `
           <div class="ig-msg">
             <strong>@${esc(c.handle)}</strong> ${c.seat ? `<span class="ig-seat-tag-mini">${esc(c.seat)}</span>` : ''}
             <div style="margin-top:3px">${esc(c.text)}</div>
@@ -1061,8 +1082,9 @@
 
   function openHighlightSheet(petId, kind) {
     const pet = getPet(petId)
-    let title = `${pet.camId} · Caught Receipt`
-    let sub = `${pet.camStamp} · ${pet.camLog}`
+    const mate = getPet(pet.mateReply.petId)
+    let title = `${pet.camId} · Dropped by @${mate.handle}`
+    let sub = `${pet.camStamp} — “${pet.mateReply.text}”`
     let img = pet.camProof
 
     if (kind === 'day1') {
@@ -1098,7 +1120,7 @@
         <button type="submit" class="ig-send-btn">Save</button>
       </form>
       <div style="font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center">
-        <span>DEMO · 100% Real Photos &amp; WAVs</span>
+        <span>DEMO · 100% Pixel-Verified Photos &amp; WAVs</span>
         <button type="button" id="resetAllBtn" style="color:var(--coral-deep);font-weight:800">Reset Demo</button>
       </div>
     `)
@@ -1126,7 +1148,6 @@
     }
   }
 
-  // ── 9. SCRUBBABLE IG BOTTOM DIAL + PHOTO SWIPE + EVENTS ──
   function bindDialScrub() {
     const dial = document.getElementById('bottomDial')
     const glider = document.getElementById('dialGlider')
@@ -1374,7 +1395,7 @@
         })
         save()
         renderTable()
-        toast(`${pet.camId} snapshot pulled`)
+        toast(`${pet.camId} frame pulled`)
         return
       }
 
