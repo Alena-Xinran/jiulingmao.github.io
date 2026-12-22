@@ -27,8 +27,8 @@
       dayOnePhoto: './demo/series/fiumi-06.jpg',
       pantryProof: './demo/series/fiumi-08.jpg',
       pantryNote: 'Dec Pantry Drop · 48 Duck Pate Cans logged on Cam #02 with handwritten date card',
-      audioUrl: '../web/audio/meow/sleep_purr.wav',
-      purrUrl: '../web/audio/meow/calm.wav',
+      audioUrl: './audio/meow/sleep_purr.wav',
+      purrUrl: './audio/meow/calm.wav',
       audioLabel: '0:04 Purr',
       postLine: 'Napped peacefully all afternoon. Touched zero toys.',
       mateReply: {
@@ -72,8 +72,8 @@
       dayOnePhoto: './demo/series/vet-06.jpg',
       pantryProof: './demo/series/cola-07.jpg',
       pantryNote: 'Dec Sanctuary Drop · Ceramic Fountain Filters & Wet Pouches logged with handwritten date card',
-      audioUrl: '../web/audio/meow/door.wav',
-      purrUrl: '../web/audio/meow/calm.wav',
+      audioUrl: './audio/meow/door.wav',
+      purrUrl: './audio/meow/calm.wav',
       audioLabel: '0:01 Chirp',
       postLine: 'Calm indoor gentleman all afternoon.',
       mateReply: {
@@ -115,8 +115,8 @@
       dayOnePhoto: './demo/series/bella-01.jpg',
       pantryProof: './demo/series/bella-06.jpg',
       pantryNote: 'Dec Pantry Drop · Flat Whisker-Friendly Mousse Saucers logged with handwritten date card',
-      audioUrl: '../web/audio/meow/love_you.wav',
-      purrUrl: '../web/audio/meow/sleep_purr.wav',
+      audioUrl: './audio/meow/love_you.wav',
+      purrUrl: './audio/meow/sleep_purr.wav',
       audioLabel: '0:01 Chirp',
       postLine: 'Welcoming the little grey newcomer very gently.',
       mateReply: {
@@ -197,8 +197,8 @@
       dayOnePhoto: './demo/series/ellie-01.jpg',
       pantryProof: './demo/series/ellie-08.jpg',
       pantryNote: 'Dec Pantry Drop · Poultry Recovery Cans logged with handwritten date card',
-      audioUrl: '../web/audio/meow/stay_good.wav',
-      purrUrl: '../web/audio/meow/calm.wav',
+      audioUrl: './audio/meow/stay_good.wav',
+      purrUrl: './audio/meow/calm.wav',
       audioLabel: '0:01 Chirp',
       postLine: 'Only keeping Lin’s blue computer chair warm for one minute.',
       mateReply: {
@@ -240,8 +240,8 @@
       dayOnePhoto: './demo/series/jule-01.jpg',
       pantryProof: './demo/series/jule-06.jpg',
       pantryNote: 'Dec Pantry Drop · Salmon Pate Cans logged with handwritten date card',
-      audioUrl: '../web/audio/meow/can_food.wav',
-      purrUrl: '../web/audio/meow/sleep_purr.wav',
+      audioUrl: './audio/meow/can_food.wav',
+      purrUrl: './audio/meow/sleep_purr.wav',
       audioLabel: '0:03 Meow',
       postLine: 'Stayed completely out of the garden planters today.',
       mateReply: {
@@ -275,14 +275,14 @@
       caretaker: 'Caretaker Lin',
       spotsFilled: 10,
       queueWaiting: 12,
-      photo: '../media/cat-tuantuan.jpg',
-      camProof: '../media/cat-tuantuan-kitten.jpg',
+      photo: './demo/cat-tuantuan.jpg',
+      camProof: './demo/cat-tuantuan-kitten.jpg',
       camStamp: 'DAY 1 ARCHIVE',
-      dayOnePhoto: '../media/cat-tuantuan-kitten.jpg',
-      pantryProof: '../media/cat-tuantuan.jpg',
+      dayOnePhoto: './demo/cat-tuantuan-kitten.jpg',
+      pantryProof: './demo/cat-tuantuan.jpg',
       pantryNote: 'Dec Pantry Drop · Monthly Salmon Staple logged with handwritten date card',
-      audioUrl: '../web/audio/meow/sleep_purr.wav',
-      purrUrl: '../web/audio/meow/calm.wav',
+      audioUrl: './audio/meow/sleep_purr.wav',
+      purrUrl: './audio/meow/calm.wav',
       audioLabel: '0:04 Purr',
       postLine: 'It’s just winter fluff. Barely grew at all.',
       mateReply: {
@@ -294,8 +294,8 @@
       bio: 'Tiny floor-tile-sized silver kitten → 11.9-lb round boss. Table 10/10 full (12 humans queued for next cycle).',
       likes: 2390,
       gallery: [
-        '../media/cat-tuantuan.jpg',
-        '../media/cat-tuantuan-kitten.jpg',
+        './demo/cat-tuantuan.jpg',
+        './demo/cat-tuantuan-kitten.jpg',
       ],
       humanComments: [
         { handle: 'noah.chicago', seat: 'Seat #10', text: 'Waited two weeks on waitlist for Seat #10—never skipping renewal.' },
@@ -318,8 +318,8 @@
       dayOnePhoto: './demo/series/naro-01.jpg',
       pantryProof: './demo/series/naro-07.jpg',
       pantryNote: 'Dec Pantry Drop · Poultry Broth Cans logged with handwritten date card',
-      audioUrl: '../web/audio/meow/food_wet.wav',
-      purrUrl: '../web/audio/meow/calm.wav',
+      audioUrl: './audio/meow/food_wet.wav',
+      purrUrl: './audio/meow/calm.wav',
       audioLabel: '0:03 Meow',
       postLine: 'Poetic morning admiring the pink garden blossoms.',
       mateReply: {
@@ -998,7 +998,7 @@
       <div style="display:flex;align-items:center;gap:11px;margin-bottom:8px">
         <img src="${esc(pet.photo)}" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--coral)" />
         <div>
-          <h3 style="margin:0;font-size:17px;font-weight:800">${esc(pet.name)}’s Table — Monthly Club Seat</h3>
+          <h3 style="margin:0;font-size:17px;font-weight:800">${esc(pet.name)}’s Table — Digital Pet Club Membership</h3>
           <div style="font-size:12px;color:var(--ink-2)">Seat #${seatNo} of 10 · <strong>$9.90 / month</strong> (${st.left} left)</div>
         </div>
       </div>
@@ -1025,9 +1025,16 @@
         Claim Seat #${seatNo} of 10 · $9.90/mo
       </button>
 
+      <div class="ig-refund-note">
+        Cancel anytime · 7-day first-time refund guarantee ·
+        <a href="./refund/" target="_blank" rel="noopener">Refund &amp; Cancellation Policy</a>
+      </div>
+
       <div class="ig-legal-fine">
-        Digital club membership · Cancel anytime in 1 tap (seat passes to waitlist next cycle).<br />
-        Mewpono LLC allocates club revenue toward partner sanctuary meals &amp; care. Commercial service, not a charitable donation.
+        <strong>$9.90/month Digital Pet Club Membership</strong> by Mewpono LLC — commercial digital content &amp; community subscription.
+        By joining, you agree to our
+        <a href="./terms/" target="_blank" rel="noopener">Terms of Service</a> &amp;
+        <a href="./privacy/" target="_blank" rel="noopener">Privacy Policy</a>.
       </div>
     `)
   }
@@ -1106,6 +1113,10 @@
       <button type="button" class="ig-cta-btn" data-open-checkout="${esc(pet.id)}">
         Join ${esc(pet.name)}’s Table of 10 · $9.90/mo
       </button>
+      <div class="ig-refund-note">
+        Cancel anytime · 7-day first-time refund guarantee ·
+        <a href="./refund/" target="_blank" rel="noopener">Refund Policy</a>
+      </div>
     `)
   }
 
@@ -1119,9 +1130,15 @@
         <input type="text" name="h" value="${esc(state.meHandle)}" placeholder="your.handle" />
         <button type="submit" class="ig-send-btn">Save</button>
       </form>
-      <div style="font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <span>DEMO · 100% Pixel-Verified Photos &amp; WAVs</span>
         <button type="button" id="resetAllBtn" style="color:var(--coral-deep);font-weight:800">Reset Demo</button>
+      </div>
+      <div class="ig-legal-fine" style="border-top:1px solid var(--line);padding-top:10px;margin-top:0">
+        Need billing help or account deletion? Email <a href="mailto:support@mewpono.com">support@mewpono.com</a><br />
+        <a href="./terms/" target="_blank" rel="noopener">Terms of Service</a> ·
+        <a href="./privacy/" target="_blank" rel="noopener">Privacy Policy</a> ·
+        <a href="./refund/" target="_blank" rel="noopener">Refund &amp; Cancellation Policy</a>
       </div>
     `)
     const f = document.getElementById('humanForm')
