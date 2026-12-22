@@ -466,6 +466,140 @@ html[data-theme="night"] .ig-seat-badge {
   text-overflow: ellipsis;
 }
 
+/* 0-Click PiP Crime-Receipt Corner Window on Slide 1 */
+.ig-pip-btn {
+  position: absolute;
+  left: 11px;
+  bottom: 11px;
+  z-index: 3;
+  width: 68px;
+  height: 50px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  background: #14100E;
+  transition: transform 0.16s ease;
+}
+
+.ig-pip-btn:active {
+  transform: scale(0.95);
+}
+
+.ig-pip-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ig-pip-tag {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  background: rgba(20, 15, 12, 0.82);
+  color: #FF9E96;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+
+/* 1-Tap Free Viral Toy: Pet Court Jury Verdict Row (Innocent vs Guilty in 4K) */
+.ig-jury-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  width: 100%;
+}
+
+.ig-jury-btn {
+  flex: 1;
+  min-width: 0;
+  height: 31px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.ig-jury-btn span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ig-jury-pct {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.ig-jury-btn.voted-innocent {
+  background: rgba(34, 160, 107, 0.13);
+  border-color: rgba(34, 160, 107, 0.38);
+  color: var(--green);
+}
+
+.ig-jury-btn.voted-innocent .ig-jury-pct {
+  color: var(--green);
+}
+
+.ig-jury-btn.voted-guilty {
+  background: var(--coral-soft);
+  border-color: rgba(255, 122, 112, 0.45);
+  color: var(--coral-deep);
+}
+
+html[data-theme="night"] .ig-jury-btn.voted-guilty {
+  color: #FF9890;
+}
+
+.ig-jury-btn.voted-guilty .ig-jury-pct {
+  color: inherit;
+}
+
+.ig-share-case-btn {
+  height: 31px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Verified Indoor Sanctuary Trust Pill (Reddit r/HelloStreetCat Safety Anchor) */
+.ig-indoor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(34, 160, 107, 0.1);
+  border: 1px solid rgba(34, 160, 107, 0.24);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
 /* Real Cat WAV Audio Pill */
 .ig-audio-btn {
   position: absolute;

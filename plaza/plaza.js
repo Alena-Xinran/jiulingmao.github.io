@@ -6,7 +6,7 @@
 (function () {
   'use strict'
 
-  const STORAGE_KEY = 'mewpono_v36_grounded'
+  const STORAGE_KEY = 'mewpono_v38_market'
   const MODES = ['feed', 'live', 'table']
   const SEAT_INITIALS = ['SR', 'JK', 'EL', 'MC', 'CW', 'LK', 'HP', 'DF', 'GY', 'NB']
 
@@ -363,6 +363,7 @@
           opened10: s.opened10 && typeof s.opened10 === 'object' ? s.opened10 : {},
           peek: s.peek && typeof s.peek === 'object' ? s.peek : {},
           liveClipMode: s.liveClipMode === 'live' ? 'live' : 'clip',
+          verdicts: s.verdicts && typeof s.verdicts === 'object' ? s.verdicts : {},
           comments: s.comments && typeof s.comments === 'object' ? s.comments : {},
           tableChat: s.tableChat && typeof s.tableChat === 'object' ? s.tableChat : {},
         }
@@ -382,6 +383,7 @@
       opened10: {},
       peek: {},
       liveClipMode: 'clip',
+      verdicts: {},
       comments: {},
       tableChat: {},
     }
@@ -575,6 +577,13 @@
     const totalComments = 1 + allHumanComments.length
     const audioId = 'aud_' + pet.id
 
+    // Free 1-Tap Pet Court Jury Tallies (r/legalcatadvice Viral Hook)
+    const myVerdict = state.verdicts[pet.id] || ''
+    const baseInn = 68 + ((pet.likes % 17))
+    const baseGui = 100 - baseInn
+    const innPct = myVerdict === 'innocent' ? Math.min(94, baseInn + 2) : myVerdict === 'guilty' ? Math.max(12, baseInn - 2) : baseInn
+    const guiPct = 100 - innPct
+
     let ctaClass = 'ig-cta-btn'
     let ctaLabel = `Claim Seat #${st.firstOpen || 9} of 10 · $9.90/mo`
     if (st.myRec) {
@@ -595,7 +604,7 @@
                 <span>@${esc(pet.handle)}</span>
                 <i class="ig-verified-dot" title="Verified Partner Sanctuary Pet"></i>
               </div>
-              <div class="ig-author-sub">${esc(pet.shelter)} · ${esc(pet.camId)}</div>
+              <div class="ig-author-sub">Verified Indoor Sanctuary · ${esc(pet.camId)}</div>
             </div>
           </button>
           <button type="button" class="ig-seat-badge ${st.isFull ? 'is-full' : ''}" data-card-cta="${esc(pet.id)}">
@@ -610,7 +619,11 @@
           ${slideIdx === 1 ? `<span class="ig-cam-stamp-banner">● ${esc(pet.camStamp)} · DROPPED BY @${esc(mate.id.toUpperCase())}</span>` : ''}
 
           ${slideIdx === 0
-            ? `<button type="button" class="ig-slide-arrow next" data-set-slide="${esc(pet.id)}:1" aria-label="View Cam Receipt">
+            ? `<button type="button" class="ig-pip-btn" data-set-slide="${esc(pet.id)}:1" title="Tap to expand raw camera receipt">
+                 <img src="${esc(pet.camProof)}" alt="Cam receipt preview" loading="lazy" />
+                 <span class="ig-pip-tag">● CAM</span>
+               </button>
+               <button type="button" class="ig-slide-arrow next" data-set-slide="${esc(pet.id)}:1" aria-label="View Cam Receipt">
                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                </button>`
             : `<button type="button" class="ig-slide-arrow prev" data-set-slide="${esc(pet.id)}:0" aria-label="Back to Portrait">
@@ -665,6 +678,21 @@
             <button type="button" class="ig-camlog-thumb" data-set-slide="${esc(pet.id)}:${slideIdx === 1 ? 0 : 1}" title="Inspect full camera frame">
               <img src="${esc(pet.camProof)}" alt="Real camera receipt" loading="lazy" />
               <span>${esc(pet.mateReply.stamp)}</span>
+            </button>
+          </div>
+
+          <!-- 1-Tap Free Viral Jury Hook (r/legalcatadvice: Innocent vs Caught in 4K) -->
+          <div class="ig-jury-row" role="group" aria-label="Jury Verdict">
+            <button type="button" class="ig-jury-btn ${myVerdict === 'innocent' ? 'voted-innocent' : ''}" data-vote-jury="${esc(pet.id)}:innocent">
+              <span>Framed / Innocent</span>
+              <span class="ig-jury-pct">${innPct}%</span>
+            </button>
+            <button type="button" class="ig-jury-btn ${myVerdict === 'guilty' ? 'voted-guilty' : ''}" data-vote-jury="${esc(pet.id)}:guilty">
+              <span>Caught in 4K</span>
+              <span class="ig-jury-pct">${guiPct}%</span>
+            </button>
+            <button type="button" class="ig-share-case-btn" data-share-case="${esc(pet.id)}" title="Copy case link to share">
+              Share ↗
             </button>
           </div>
 
@@ -738,7 +766,8 @@
           <div style="min-width:0">
             <h1 class="ig-prof-handle">@${esc(pet.handle)}</h1>
             <div class="ig-prof-sub">${esc(pet.shelter)} · ${st.filled}/10 Club Seats</div>
-            <div style="font-size:11.5px;color:var(--green);font-weight:700;margin-top:3px">● ${esc(pet.statusLine)}</div>
+            <div class="ig-indoor-pill">✓ Verified Protected Sanctuary · ${esc(pet.camId)}</div>
+            <div style="font-size:11.5px;color:var(--ink-2);font-weight:700;margin-top:4px">● ${esc(pet.statusLine)}</div>
           </div>
         </div>
 
@@ -999,7 +1028,8 @@
         <img src="${esc(pet.photo)}" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--coral)" />
         <div>
           <h3 style="margin:0;font-size:17px;font-weight:800">${esc(pet.name)}’s Table — Digital Pet Club Membership</h3>
-          <div style="font-size:12px;color:var(--ink-2)">Seat #${seatNo} of 10 · <strong>$9.90 / month</strong> (${st.left} left)</div>
+          <div style="font-size:12px;color:var(--ink-2)">Seat #${seatNo} of 10 · <strong>$9.90 / month</strong> · Single flat price</div>
+          <div class="ig-indoor-pill">✓ Verified Indoor Sanctuary · 1-Tap Cancel Anytime</div>
         </div>
       </div>
 
@@ -1309,6 +1339,31 @@
         else state.liked.push(pid)
         save()
         renderFeed()
+        return
+      }
+
+      const vj = e.target.closest('[data-vote-jury]')
+      if (vj) {
+        const parts = vj.getAttribute('data-vote-jury').split(':')
+        const pid = parts[0]
+        const choice = parts[1]
+        state.verdicts[pid] = state.verdicts[pid] === choice ? '' : choice
+        save()
+        renderFeed()
+        if (state.verdicts[pid]) {
+          toast(choice === 'innocent' ? 'Verdict cast: Framed & Innocent!' : 'Verdict cast: Caught in 4K!')
+        }
+        return
+      }
+
+      const sc = e.target.closest('[data-share-case]')
+      if (sc) {
+        const pet = getPet(sc.getAttribute('data-share-case'))
+        const shareUrl = `${window.location.origin}${window.location.pathname}#cat=${pet.id}`
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).catch(() => {})
+        }
+        toast(`Copied @${pet.handle} case link — ready to share!`)
         return
       }
 
