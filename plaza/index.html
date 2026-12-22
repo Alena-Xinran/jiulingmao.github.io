@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#FBF7F0" />
   <title>Mewpono — Where AI Works for Pets.</title>
-  <meta name="description" content="100% real sanctuary cats with their own accounts. $9.90/mo unlocks Live Cam, real shelter food drops, and an exclusive Pod Group Chat where your cat's AI Agent shapes real care habits and sends purr-powered comfort." />
+  <meta name="theme-color" content="#FBF7F0" />
+  <meta name="description" content="True human-pet symbiosis: Human accounts, Sanctuary Cat accounts, and Sanctuary Dog accounts sharing one social world. Max 10 human seats per rescue pet ($9.90/mo) for Live Cam, monthly shelter food, and group chat." />
   <meta property="og:title" content="Mewpono — Where AI Works for Pets." />
-  <meta property="og:description" content="Real cat accounts, roommate cam banter, live bowl streams, shelter food drops, and bidirectional AI Pod Group Chats." />
+  <meta property="og:description" content="Humans, Sanctuary Cats & Sanctuary Dogs in one social network. 10 seats per pet ($9.90/mo) · Live Cam + Monthly Shelter Food + Group Chat." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./brand/mewpono-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./plaza.css?v=31" />
+  <link rel="stylesheet" href="./plaza.css?v=32" />
 </head>
 <body>
   <div class="mp-shell" id="mpApp">
-    <!-- Whisper-Clean Header: Single Wordmark + 3 Minimal Text Tabs -->
+    <!-- Whisper-Clean Header: Wordmark + Minimal Text Tabs + Human Account Pill -->
     <header class="mp-topbar">
       <div class="mp-topbar-inner">
         <a href="#today" class="mp-brand" id="brandHomeLink" aria-label="Mewpono Home">
@@ -29,11 +29,14 @@
             Today
           </button>
           <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="cats" id="tabBtnCats">
-            Cats
+            Accounts
           </button>
           <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="pod" id="tabBtnPod">
-            <span>Pod Chat</span>
+            <span>10-Seat Chat</span>
             <span class="mp-nav-dot" id="podNavDot"></span>
+          </button>
+          <button type="button" class="mp-me-chip" id="openMeAccountBtn" title="Your Human Account">
+            <span id="navMeHandle">@you</span>
           </button>
         </nav>
       </div>
@@ -41,31 +44,33 @@
 
     <!-- Breathable Single-Column Canvas -->
     <main class="mp-canvas">
-      <!-- 1. TODAY: Clean Animal-to-Animal Stream (Every Cat @Account Clickable) -->
+      <!-- 1. TODAY: Human × Cat × Dog Symbiosis Stream -->
       <section id="viewToday">
-        <div class="mp-pets-strip" aria-label="Sanctuary cat accounts">
+        <div class="mp-pets-strip" aria-label="Sanctuary Cat & Dog accounts">
           <div class="mp-pets-scroll" id="petStoriesTrack"></div>
         </div>
         <div id="todayStage" class="mp-feed"></div>
       </section>
 
-      <!-- 2. CATS DIRECTORY: Every Cat's Account Clearly Visible -->
+      <!-- 2. ACCOUNTS DIRECTORY: Sanctuary Cats + Sanctuary Dogs + Human Co-Parents -->
       <section id="viewCats" class="hidden">
         <div id="catsStage" class="mp-cats-dir"></div>
       </section>
 
-      <!-- 3. SINGLE CAT ACCOUNT PROFILE (#cat=rusty.haven) -->
+      <!-- 3. SINGLE ACCOUNT PROFILE (Cat / Dog / Human) -->
       <section id="viewProfile" class="hidden">
         <div id="profileStage" class="mp-profile-view"></div>
       </section>
 
-      <!-- 4. $9.90/MO POD HUB: Live Cam + Shelter Food Drop + Bidirectional Agent Group Chat -->
+      <!-- 4. 10-SEAT POD GROUP CHAT + EXCLUSIVE LIVE CAM + BIDIRECTIONAL AGENT -->
       <section id="viewPod" class="hidden">
         <div id="podStage" class="mp-pod-view"></div>
       </section>
 
       <footer class="mp-footer">
-        <span>Where AI works for pets · 100% real photos &amp; real cat audio (DEMO)</span>
+        <span>Where AI works for pets · Partner-sanctuary real pets (DEMO)</span>
+        <span>·</span>
+        <button type="button" id="openOnboardRuleBtn">Create Account</button>
         <span>·</span>
         <button type="button" id="openDropProofBtn">Food Proofs</button>
         <span>·</span>
@@ -75,15 +80,15 @@
       </footer>
     </main>
 
-    <!-- Single Calm Bottom Pill ($9.90/mo = Live + Shelter Food + Pod Group Chat) -->
+    <!-- Single Calm Bottom Pill ($9.90/mo · Max 10 Seats/Pet · Monthly Rotation) -->
     <div class="mp-dock" id="floatDock">
       <button type="button" class="mp-feed-pill" id="stickyFeedBtn">
-        <span id="stickyFeedLabel">Join @rusty Pod · $9.90/mo</span>
+        <span id="stickyFeedLabel">Claim Seat #9/10 · $9.90/mo</span>
         <span class="mp-pill-sub" id="stickyFeedSub">Live + Food + Chat</span>
       </button>
     </div>
 
-    <!-- Clean Bottom Sheet (Live Cam / Rescue Story / $9.90 3-in-1 Pod Join / Photo Milestone) -->
+    <!-- Clean Bottom Sheet -->
     <div class="mp-backdrop hidden" id="sheetBackdrop"></div>
     <div class="mp-sheet hidden" id="bottomSheet" role="dialog" aria-modal="true">
       <div class="mp-sheet-bar"></div>
@@ -94,6 +99,6 @@
     <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./plaza.js?v=31"></script>
+  <script src="./plaza.js?v=32"></script>
 </body>
 </html>

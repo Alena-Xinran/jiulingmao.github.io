@@ -1,34 +1,58 @@
-/* Mewpono v31 — Where AI Works for Pets
-   1. Zero robotic browser TTS: 100% real recorded cat vocalizations (meows & purrs) + live AI waveform translation
-   2. Every single cat's @account is visible & has a full chronological photo profile (#cat=handle)
-   3. $9.90/mo = 24/7 Live Cam + Physical Shelter Food Drop + Exclusive Pod Group Chat
+/* Mewpono v32 — True Human-Pet Symbiosis (Human + Cat + Dog Accounts) & The Table of 10
+   1. Three Account Types:
+      - 👤 Human Accounts (open registration; shows active Cat/Dog seats & shaped care habits)
+      - 🐱 Sanctuary Cat Accounts & 🐶 Sanctuary Dog Accounts (Phase 1 strictly limited to founder-verified partner sanctuaries!)
+   2. Hard 10-Seat Cap per Rescue Pet ($9.90/mo):
+      - Max 10 human seat-holders share exclusive 24/7 Live Cam + Monthly Rotating Shelter Food Drop + 10-Person Group Chat
+      - Monthly renewal rotation: if a seat-holder doesn't renew next month, Queue #1 immediately snatches the seat
+   3. Zero robotic browser TTS: 100% real recorded cat vocalizations (meows & purrs) + AI waveform translation
    4. Bidirectional Pod Agent:
-      (A) Parent input -> Agent Care Action Ticket -> Real shelter care / cat behavior change
-      (B) Cat's real daily habits -> Agent proactive emotional comfort + real purr audio for parents */
+      - Parent input -> Caretaker Care Action Ticket -> Real behavior/routine adjustment
+      - Pet's real daily habits -> Proactive emotional comfort for parents */
 
 (function () {
   'use strict'
 
-  const STORAGE_KEY = 'mewpono_v31_state'
+  const STORAGE_KEY = 'mewpono_v32_state'
 
-  const FOODS = [
-    { id: 'pate', emoji: '🥫', title: '6 Duck Cans', note: 'Hangzhou / Chengdu drop' },
+  const CAT_FOODS = [
+    { id: 'pate', emoji: '🥫', title: '6 Duck Cans', note: 'Wet recovery pate' },
     { id: 'kibble', emoji: '🥣', title: '1.5 kg Kibble', note: 'High-protein salmon' },
     { id: 'shield', emoji: '🛡️', title: 'Dewormer + Treats', note: 'Monthly spot-on shield' },
   ]
 
-  // 8 Full Rescue Cat Accounts (6–9 real chronological photos each) + 1 Courtyard Golden Retriever Guest (@biscuit.yard)
+  const DOG_FOODS = [
+    { id: 'stew', emoji: '🥩', title: '6 Beef Stew Cans', note: 'Chunky sanctuary dinner' },
+    { id: 'dogkibble', emoji: '🦴', title: '2 kg Dog Kibble', note: 'Roasted lamb & rice' },
+    { id: 'dogshield', emoji: '🛡️', title: 'Tick Shield + Chews', note: 'Monthly outdoor guard' },
+  ]
+
+  const BASE_HUMANS = [
+    { id: 'sarah', handle: 'sarah.seattle', name: 'Sarah M.', city: 'Seattle, US', bio: 'Apartment renter (no pets allowed) · Co-parenting @rusty.haven & @biscuit.haven from Seattle.', seats: ['rusty (#1)', 'biscuit (#2)'], shaped: 'Suggested Rusty’s ceramic slow-feeder bowl' },
+    { id: 'kenji', handle: 'kenji.seattle', name: 'Kenji S.', city: 'Seattle, US', bio: 'Night-shift software engineer · Here for Mochi’s rainy-day purrs & Milo’s corgi sploots.', seats: ['mochi (#2)', 'milo (#1)'], shaped: 'Added Mochi’s 5-min pre-dinner feather wand cardio' },
+    { id: 'elena', handle: 'elena.london', name: 'Elena R.', city: 'London, UK', bio: 'Tea drinker & rescue advocate supporting Hangzhou & Chengdu partner sanctuaries.', seats: ['bella (#3)', 'rusty (#3)'], shaped: 'Switched Bella to whisker-friendly flat porcelain saucer' },
+    { id: 'marcus', handle: 'marcus.toronto', name: 'Marcus T.', city: 'Toronto, CA', bio: 'Golden retriever & black-cat enthusiast · Seat holder in 2 sanctuary pods.', seats: ['cola (#2)', 'biscuit (#1)'], shaped: 'Added 10-min afternoon tennis-ball fetch for Biscuit' },
+    { id: 'chloe', handle: 'chloe.boston', name: 'Chloe W.', city: 'Boston, US', bio: 'Vet tech student cheering on FIP & post-op survivors.', seats: ['bella (#1)', 'cola (#4)'], shaped: 'Requested Cola’s 8 PM unsalted hydration broth' },
+    { id: 'leo', handle: 'leo.sydney', name: 'Leo K.', city: 'Sydney, AU', bio: 'Checking Hangzhou morning bowl cams before bed in Australia.', seats: ['rusty (#6)', 'fiumi (#2)'], shaped: 'Moved Fiumi’s plush monkey onto the 2 PM sun rug' },
+    { id: 'hannah', handle: 'hannah.austin', name: 'Hannah P.', city: 'Austin, US', bio: 'Gifted Mom a seat on @ellie.haven and kept one for myself.', seats: ['ellie (#1)', 'rusty (#7)'], shaped: 'Kept warm fleece pad on Ellie’s office chair' },
+    { id: 'daniel', handle: 'daniel.berlin', name: 'Daniel F.', city: 'Berlin, DE', bio: 'Opera fan co-parenting Chengdu’s loudest Siamese tenor @naro.alley.', seats: ['naro (#1)', 'mochi (#8)'], shaped: 'Warmed Naro’s 5 PM wet dinner to 38°C' },
+    { id: 'grace', handle: 'grace.taipei', name: 'Grace Y.', city: 'Taipei, TW', bio: 'Longtime NineLives viewer · Proud co-parent of Tuantuan (Mochi) & Tiedan.', seats: ['mochi (#9)', 'tiedan (#1)'], shaped: 'Tucked Tiedan’s chicken cubes into afternoon puzzle mat' },
+    { id: 'noah', handle: 'noah.chicago', name: 'Noah B.', city: 'Chicago, US', bio: 'Grabbed Seat #10 on @mochi.haven after 2 weeks on the waitlist!', seats: ['mochi (#10)'], shaped: 'Voted for salmon mousse drop batch' },
+  ]
+
+  // Partner-Sanctuary Verified Pet Accounts (8 Cats + 2 Dogs — 100% Real Camera Photos)
   const PETS = [
     {
       id: 'rusty',
+      species: 'cat',
       handle: 'rusty.haven',
       name: 'Rusty',
-      isGuestDog: false,
-      shelter: 'Hangzhou Cat Haven',
+      shelter: 'Hangzhou Partner Sanctuary',
       camName: 'Bowl Cam #2',
       caretaker: 'Caretaker Lin',
       timeAgo: '14m',
       spotsFilled: 8,
+      queueWaiting: 5,
       photo: './demo/series/jule-09.jpg',
       camAngles: ['./demo/series/jule-09.jpg', './demo/series/jule-07.jpg', './demo/series/jule-06.jpg'],
       camProof: './demo/series/jule-07.jpg',
@@ -49,7 +73,7 @@
       ],
       liveHabitNow: 'Resting chin on Bowl #2 rim after dinner · Purring 42Hz',
       defaultCareRules: [
-        'Ceramic ridge slow-feeder bowl (stops gulping)',
+        'Ceramic ridge slow-feeder bowl (by @sarah.seattle)',
         '+15ml warm water mixed into evening pate',
       ],
       likes: 1642,
@@ -68,8 +92,8 @@
       ],
       thread: [
         { petId: 'bella', text: 'You stole my duck bowl 14m ago.', proof: './demo/series/jule-07.jpg', stamp: 'BOWL CAM #2 · 17:42' },
-        { petId: 'mochi', text: 'We all heard you burp on the rug.' },
         { petId: 'biscuit', text: 'Wait there was duck today??' },
+        { humanId: 'sarah', text: 'Rusty I literally bought you a slow-feeder bowl yesterday 😂' },
       ],
       clapbacks: [
         'Wide-angle camera lens. Doesn’t count.',
@@ -78,7 +102,8 @@
       podSeed: [
         {
           kind: 'parent',
-          sender: 'Sarah · Seattle (Co-Parent #3)',
+          humanId: 'sarah',
+          sender: '@sarah.seattle (Seat #1)',
           text: 'Watched Live Cam #2 — Rusty inhaled his duck pate in 35 seconds 😅 Can we switch him to a slow-feeder bowl so he stops hiccuping?',
         },
         {
@@ -88,24 +113,101 @@
           photo: './demo/series/jule-07.jpg',
         },
         {
+          kind: 'parent',
+          humanId: 'leo',
+          sender: '@leo.sydney (Seat #6)',
+          text: 'My monthly rotation batch just renewed! Put my $9.90 toward 6 Duck Cans for Hangzhou this month 🥫',
+        },
+        {
           kind: 'emotion',
           title: 'FROM RUSTY’S 10 PM CHIN-REST HABIT',
-          text: 'Rusty just did his favorite nightly habit again: licked Bowl #2 spotless, rested his chin on the warm ceramic rim for 3 quiet minutes, and slow-blinked twice at the lens. Whatever drained you today—your little orange guy is safe, full, and already purring enough for both of you tonight.',
+          text: 'Rusty just did his favorite nightly habit again: licked Bowl #2 spotless, rested his chin on the warm ceramic rim for 3 quiet minutes, and slow-blinked twice at the lens. Whatever drained you today—your little orange guy is safe, full, and already purring enough for all 10 of you tonight.',
           audioUrl: '../web/audio/meow/sleep_purr.wav',
           audioTag: 'Play Rusty’s 3.6s Real Purr',
         },
       ],
     },
     {
+      id: 'biscuit',
+      species: 'dog',
+      handle: 'biscuit.haven',
+      name: 'Biscuit',
+      shelter: 'Hangzhou Partner Sanctuary · Courtyard',
+      camName: 'Patio Yard Cam #1',
+      caretaker: 'Caretaker Lin',
+      timeAgo: '26m',
+      spotsFilled: 7,
+      queueWaiting: 3,
+      photo: './demo/real-dog-golden-1.jpg',
+      camAngles: ['./demo/real-dog-golden-1.jpg', './demo/real-dog-golden-2.jpg'],
+      camProof: './demo/real-dog-golden-2.jpg',
+      camStamp: 'PATIO CAM #1 · 16:20:11',
+      beforePhoto: './demo/real-dog-golden-2.jpg',
+      beforeTag: 'Day 1 · Muddy Stray',
+      afterTag: 'Now · 28 kg Good Boy',
+      audioUrl: '',
+      purrUrl: '',
+      audioLabel: 'Patio Tail-Thump Mic',
+      headline: 'Guarding the cats’ snacks for safety.',
+      voiceLine: 'Cola hissed at me twice today—pretty sure we’re best friends!',
+      bio: '28 kg rescued golden retriever living in Hangzhou Sanctuary’s sunny courtyard. Gently nudges food boxes inside for the cats.',
+      habits: [
+        'Presses his nose to the cat-sunroom glass at 8 AM sharp to watch Rusty eat breakfast',
+        'Carries his yellow tennis ball everywhere—even rests his chin on it during naps',
+        'Thumps his tail 40 times a minute whenever Caretaker Lin picks up the leash',
+      ],
+      liveHabitNow: 'Chin resting on yellow tennis ball · Sunlit courtyard',
+      defaultCareRules: [
+        '10-min courtyard tennis-ball fetch at 4 PM (by @marcus.toronto)',
+        'Weekly golden undercoat brushing',
+      ],
+      likes: 2310,
+      vetSummary: 'Partner Sanctuary Canine Log #HZ-D01 → Rescued skinny with muddy coat; now 28 kg healthy courtyard guardian.',
+      license: 'Open-License Real Camera Golden Retriever Archive',
+      gallery: [
+        { day: 'Now', img: './demo/real-dog-golden-1.jpg', note: '28 kg golden smile outside the cat sunroom' },
+        { day: 'Day 14', img: './demo/real-dog-golden-2.jpg', note: 'Caught supervising the kibble delivery on Patio Cam' },
+      ],
+      thread: [
+        { petId: 'cola', text: 'Drool on the patio glass says otherwise.', proof: './demo/real-dog-golden-2.jpg', stamp: 'PATIO CAM · 16:20' },
+        { petId: 'rusty', text: 'He’s alright. He pushes cans closer.' },
+        { humanId: 'marcus', text: 'Goodest courtyard boy!! Tell Lin to throw the ball twice for me 🎾' },
+      ],
+      clapbacks: [
+        'Tail wagging intensifies!! Best friends now?!',
+        'Only sniffed the beef stew crate for quality control!',
+      ],
+      podSeed: [
+        {
+          kind: 'parent',
+          humanId: 'marcus',
+          sender: '@marcus.toronto (Seat #1)',
+          text: 'Biscuit looks so bouncy on Patio Cam today! Can Caretaker Lin toss his tennis ball for 10 extra minutes before dinner?',
+        },
+        {
+          kind: 'action',
+          code: 'CARE ACTION #HZ-D12 · SYNCED TO CARETAKER LIN',
+          text: '10-min courtyard fetch completed! Biscuit did 14 happy retrieves, drank half a bowl of cool water, and flopped onto the grass smiling.',
+          photo: './demo/real-dog-golden-1.jpg',
+        },
+        {
+          kind: 'emotion',
+          title: 'FROM BISCUIT’S 8 AM WINDOW-GREETING HABIT',
+          text: 'Even though Cola hisses at him every single morning, Biscuit still trotted up to the sunroom glass at 8 AM wagging his whole body just to say good morning. His optimism is unstoppable—sending some of that golden-retriever warmth to your day too.',
+        },
+      ],
+    },
+    {
       id: 'mochi',
+      species: 'cat',
       handle: 'mochi.haven',
       name: 'Mochi',
-      isGuestDog: false,
-      shelter: 'Hangzhou Cat Haven',
+      shelter: 'Hangzhou Partner Sanctuary',
       camName: 'Feeder Cam #1',
       caretaker: 'Caretaker Lin',
-      timeAgo: '32m',
-      spotsFilled: 9,
+      timeAgo: '38m',
+      spotsFilled: 10,
+      queueWaiting: 12,
       photo: '../media/cat-tuantuan.jpg',
       camAngles: ['../media/cat-tuantuan.jpg', './demo/real-cat-bsh-1.jpg', './demo/real-cat-tabby-1.jpg'],
       camProof: './demo/real-cat-bsh-1.jpg',
@@ -118,7 +220,7 @@
       audioLabel: 'Real Cozy Purr · 3.6s',
       headline: 'Camera lens adds four pounds.',
       voiceLine: 'Check my Day One mug photo. Being round is a triumph.',
-      bio: '1.2-lb palm kitten & cone survivor → 11.9-lb silver bowling ball. Professional ceramic-dish sleeper.',
+      bio: '1.2-lb palm kitten & cone survivor → 11.9-lb silver boss. All 10 seats currently full (12 humans waiting for a monthly drop!).',
       habits: [
         'Curls completely inside his round ceramic dish whenever it rains in Hangzhou',
         'Tucks both front paws under his chest like a silver loaf for 4-hour afternoon naps',
@@ -126,14 +228,14 @@
       ],
       liveHabitNow: 'Curled inside round dish · Deep loaf nap',
       defaultCareRules: [
-        '5-min feather wand chase before dinner (gentle cardio)',
+        '5-min feather wand chase before dinner (by @kenji.seattle)',
         'Elevated ceramic bowl for neck comfort',
       ],
       likes: 2190,
       vetSummary: 'NineLives Archive (Tuantuan) → Grew from 1.2-lb kitten & E-collar recovery into an 11.9-lb healthy boss.',
       license: 'NineLivesCat Own Real Archive (Tuantuan) + CC0 Cone Archive',
       gallery: [
-        { day: 'Now', img: '../media/cat-tuantuan.jpg', note: '11.9 lb round silver boss · spotless labs' },
+        { day: 'Now', img: '../media/cat-tuantuan.jpg', note: '11.9 lb round silver boss · 10/10 Pod Full' },
         { day: 'Day 60', img: './demo/real-cat-bsh-1.jpg', note: 'Signature habit: sleeping inside the ceramic dish' },
         { day: 'Day 40', img: './demo/real-cat-tabby-1.jpg', note: 'Locked onto the freeze-dried duck jar' },
         { day: 'Day 21', img: './demo/series/vet-02.jpg', note: '3 days before recovery cone graduation' },
@@ -142,8 +244,8 @@
       ],
       thread: [
         { petId: 'rusty', text: 'Bro you fell asleep inside the dish.', proof: './demo/real-cat-bsh-1.jpg', stamp: 'FEEDER #1 · 17:19' },
-        { petId: 'tiedan', text: 'Save three kibbles for night shift.' },
-        { petId: 'biscuit', text: 'Round means more to hug honestly.' },
+        { petId: 'milo', text: 'Low center of gravity is elite, Mochi.' },
+        { humanId: 'noah', text: 'Waited 2 weeks in queue for Seat #10—never missing my renewal!!' },
       ],
       clapbacks: [
         'Pure winter fluff. Zero evidence.',
@@ -152,7 +254,8 @@
       podSeed: [
         {
           kind: 'parent',
-          sender: 'Kenji · Seattle (Co-Parent #2)',
+          humanId: 'kenji',
+          sender: '@kenji.seattle (Seat #2)',
           text: 'Mochi is getting delightfully round 😂 Can Caretaker Lin do 5 minutes of feather-wand play before dinner so his joints stay happy?',
         },
         {
@@ -171,15 +274,73 @@
       ],
     },
     {
+      id: 'milo',
+      species: 'dog',
+      handle: 'milo.haven',
+      name: 'Milo',
+      shelter: 'Hangzhou Partner Sanctuary · Courtyard',
+      camName: 'Lawn Cam #2',
+      caretaker: 'Caretaker Lin',
+      timeAgo: '46m',
+      spotsFilled: 9,
+      queueWaiting: 4,
+      photo: './demo/real-dog-corgi-1.jpg',
+      camAngles: ['./demo/real-dog-corgi-1.jpg', './demo/real-dog-corgi-2.jpg'],
+      camProof: './demo/real-dog-corgi-2.jpg',
+      camStamp: 'LAWN CAM #2 · 16:02:45',
+      beforePhoto: './demo/real-dog-corgi-2.jpg',
+      beforeTag: 'Day 1 · Timid Pup',
+      afterTag: 'Now · Radar Ears',
+      audioUrl: '',
+      purrUrl: '',
+      audioLabel: 'Courtyard Tippy-Taps Mic',
+      headline: 'Short legs. Still outran Rusty.',
+      voiceLine: 'My ears hear the treat cupboard from forty meters out.',
+      bio: 'Rescued pembroke corgi with satellite-dish ears & drumstick sploot legs. Only 1 of 10 seats left this month!',
+      habits: [
+        'Does full frog-leg "sploot" flat on the cool patio tiles after afternoon zoomies',
+        'Tilts his head 45° left whenever Caretaker Lin says "dinner"',
+        'Trots perimeter laps with Biscuit every morning at 8:30 AM',
+      ],
+      liveHabitNow: 'Full drumstick sploot on cool patio tiles',
+      defaultCareRules: [
+        'Low-impact grass ramp (protects corgi back & joints)',
+        'Puzzle snuffle-mat kibble hunt at noon',
+      ],
+      likes: 1960,
+      vetSummary: 'Partner Sanctuary Canine Log #HZ-D02 → Healthy 11.4 kg rescue corgi; spine & joints cleared!',
+      license: 'Open-License Real Camera Pembroke Corgi Archive',
+      gallery: [
+        { day: 'Now', img: './demo/real-dog-corgi-1.jpg', note: 'Radar ears up · 9/10 seats filled' },
+        { day: 'Day 18', img: './demo/real-dog-corgi-2.jpg', note: 'Post-zoomie lawn smile caught on Lawn Cam #2' },
+      ],
+      thread: [
+        { petId: 'rusty', text: 'You tripped on a dandelion yesterday.', proof: './demo/real-dog-corgi-2.jpg', stamp: 'LAWN CAM #2 · 16:02' },
+        { petId: 'biscuit', text: 'Team courtyard dogs!! 🐾' },
+      ],
+      clapbacks: [
+        'Aerodynamic low chassis, Rusty!',
+        'Heard a beef can open from three rooms away.',
+      ],
+      podSeed: [
+        {
+          kind: 'emotion',
+          title: 'FROM MILO’S AFTERNOON SPLOOT HABIT',
+          text: 'Milo just finished three joyful laps across the lawn and immediately pancaked into his signature drumstick sploot on the cool shade tiles, grinning ear to ear. Big goals don’t require long legs—just happy momentum.',
+        },
+      ],
+    },
+    {
       id: 'bella',
+      species: 'cat',
       handle: 'bella.haven',
       name: 'Bella',
-      isGuestDog: false,
-      shelter: 'Hangzhou Cat Haven',
+      shelter: 'Hangzhou Partner Sanctuary',
       camName: 'Pantry Cam #1',
       caretaker: 'Caretaker Lin',
-      timeAgo: '51m',
-      spotsFilled: 8,
+      timeAgo: '55m',
+      spotsFilled: 9,
+      queueWaiting: 7,
       photo: './demo/series/bella-08.jpg',
       camAngles: ['./demo/series/bella-08.jpg', './demo/series/bella-07.jpg', './demo/series/bella-05.jpg'],
       camProof: './demo/series/bella-07.jpg',
@@ -192,7 +353,7 @@
       audioLabel: 'Real Sweet Meow · 0.9s',
       headline: 'Let Rusty eat first. Staying classy.',
       voiceLine: 'Eighty-four days of recovery earned me this winter mane.',
-      bio: '84-day Wet FIP survivor (A/G 0.36 → 0.78). Fluffy green-eyed queen who grooms for 12 minutes every morning.',
+      bio: '84-day Wet FIP survivor (A/G 0.36 → 0.78). Fluffy green-eyed queen — only 1 seat left in her 10-person pod!',
       habits: [
         'Sits upright in the 9 AM window sunbeam grooming her chest ruff for 12 straight minutes',
         'Politely taps the pantry door twice instead of yelling when she wants mousse',
@@ -200,8 +361,8 @@
       ],
       liveHabitNow: 'Grooming winter chest ruff by sunny window',
       defaultCareRules: [
+        'Wide flat porcelain saucer (by @elena.london)',
         'Daily 2-min gentle chest-ruff brushing',
-        'Warm chicken mousse served on flat whisker-friendly plate',
       ],
       likes: 2480,
       vetSummary: '84-Day FIP Graduation #HZ-009 → A/G ratio climbed 0.36 → 0.78; officially observation-clear!',
@@ -218,7 +379,7 @@
       ],
       thread: [
         { petId: 'ellie', text: 'You hissed at the pantry door twice.', proof: './demo/series/bella-07.jpg', stamp: 'PANTRY CAM · 17:04' },
-        { petId: 'rusty', text: 'Fine, Bowl #1 is yours tomorrow.' },
+        { humanId: 'elena', text: 'Enjoy your flat porcelain mousse plate, Queen Bella 💛' },
       ],
       clapbacks: [
         'A queen never wrestles over crumbs.',
@@ -227,7 +388,8 @@
       podSeed: [
         {
           kind: 'parent',
-          sender: 'Chloe · Boston (Co-Parent #1)',
+          humanId: 'elena',
+          sender: '@elena.london (Seat #3)',
           text: 'Bella’s whiskers are so long now! Can we serve her mousse on a flat saucer so she doesn’t get whisker fatigue?',
         },
         {
@@ -239,7 +401,7 @@
         {
           kind: 'emotion',
           title: 'FROM BELLA’S 12-MIN MORNING GROOM HABIT',
-          text: 'Bella spent 12 calm minutes in the morning sunbeam grooming her chest ruff like nothing bad ever happened to her. Eighty-four days ago she barely lifted her head—watching her take such proud care of herself is a quiet reminder that tough seasons really do pass.',
+          text: 'Bella spent 12 calm minutes in the morning sunbeam grooming her chest ruff like nothing bad ever happened to her. Eighty-four days ago she barely lifted her head—tough seasons really do pass.',
           audioUrl: '../web/audio/meow/love_you.wav',
           audioTag: 'Play Bella’s Real Sweet Chirp',
         },
@@ -247,14 +409,15 @@
     },
     {
       id: 'cola',
+      species: 'cat',
       handle: 'cola.alley',
       name: 'Cola',
-      isGuestDog: false,
-      shelter: 'Chengdu Alley Rescue',
+      shelter: 'Chengdu Partner Sanctuary',
       camName: 'Fountain Cam #3',
       caretaker: 'Caretaker Mei',
       timeAgo: '1h',
       spotsFilled: 6,
+      queueWaiting: 2,
       photo: './demo/series/cola-01.jpg',
       camAngles: ['./demo/series/cola-01.jpg', './demo/series/cola-05.jpg', './demo/series/cola-07.jpg'],
       camProof: './demo/series/vet-06.jpg',
@@ -275,8 +438,8 @@
       ],
       liveHabitNow: 'Hydration visit #6 at Fountain Cam #3',
       defaultCareRules: [
+        'Extra urinary-support moisture broth at 8 PM (by @chloe.boston)',
         'Running ceramic fountain refreshed twice daily',
-        'Extra urinary-support moisture broth at 8 PM',
       ],
       likes: 1875,
       vetSummary: 'Chengdu Feline Urinary #CD-021 → 30 days post-op, cone off, hitting 7 fountain hydration visits/day.',
@@ -294,7 +457,7 @@
       thread: [
         { petId: 'naro', text: 'Explain this lampshade photo then.', proof: './demo/series/vet-06.jpg', stamp: 'CLINIC CAM · DAY 2' },
         { petId: 'biscuit', text: 'How did you get on the fridge??' },
-        { petId: 'cola', text: 'None of your business, dog.' },
+        { petId: 'cola', text: 'None of your business, golden boy.' },
       ],
       clapbacks: [
         'Delete that cone photo or the mug drops.',
@@ -303,7 +466,8 @@
       podSeed: [
         {
           kind: 'parent',
-          sender: 'Liam · Chicago (Co-Parent #4)',
+          humanId: 'chloe',
+          sender: '@chloe.boston (Seat #4)',
           text: 'Since urinary cats need tons of hydration, can Caretaker Mei add a splash of warm duck broth to Cola’s evening water bowl?',
         },
         {
@@ -315,7 +479,7 @@
         {
           kind: 'emotion',
           title: 'FROM COLA’S FOUNTAIN-GAZING HABIT',
-          text: 'Cola just finished fountain visit #6—watched the water bubbles for half a minute, shook one wet paw, and hopped up to his favorite high perch. Go grab a sip of water for yourself right now too; Cola insists on hydrated teammates.',
+          text: 'Cola just finished fountain visit #6—watched the water bubbles for half a minute, shook one wet paw, and hopped up to his high perch. Go grab a sip of water for yourself right now too.',
           audioUrl: '../web/audio/meow/door.wav',
           audioTag: 'Play Cola’s Real Chirp',
         },
@@ -323,14 +487,15 @@
     },
     {
       id: 'fiumi',
+      species: 'cat',
       handle: 'fiumi.alley',
       name: 'Fiumi',
-      isGuestDog: false,
-      shelter: 'Chengdu Alley Rescue',
+      shelter: 'Chengdu Partner Sanctuary',
       camName: 'Sunroom Cam #2',
       caretaker: 'Caretaker Mei',
       timeAgo: '1h',
       spotsFilled: 7,
+      queueWaiting: 2,
       photo: './demo/series/fiumi-07.jpg',
       camAngles: ['./demo/series/fiumi-07.jpg', './demo/series/fiumi-08.jpg', './demo/series/fiumi-05.jpg'],
       camProof: './demo/series/fiumi-05.jpg',
@@ -347,12 +512,11 @@
       habits: [
         'Rotates 15 degrees across the rug every hour from 1 PM to 4 PM to track the sunbeam',
         'Keeps one ginger paw resting on his plush monkey buddy during deep naps',
-        'Stretches all four legs out straight like a baguette before dinner',
       ],
       liveHabitNow: 'Solar-charging on Sunroom rug · 15h sleep streak',
       defaultCareRules: [
-        'Room-temp soft pate (gentle on healed gums)',
-        'Plush monkey buddy washed & placed on sun rug',
+        'Plush monkey placed on 2 PM sun rug (by @leo.sydney)',
+        'Room-temp soft pate for healed gums',
       ],
       likes: 1530,
       vetSummary: 'Chengdu Dental Rehab #CD-015 → Gingivitis dropped Grade 3 → Grade 0; eating pain-free!',
@@ -379,7 +543,7 @@
         {
           kind: 'emotion',
           title: 'FROM FIUMI’S SUNBEAM-TRACKING HABIT',
-          text: 'Fiumi rotated three times across the sunroom rug today just to stay inside the warm light, one paw tucked over his plush monkey. He takes rest seriously—permission granted for you to slow down tonight too.',
+          text: 'Fiumi rotated three times across the sunroom rug today just to stay inside the warm light, one paw tucked over his plush monkey. Permission granted for you to slow down tonight too.',
           audioUrl: '../web/audio/meow/sleep_purr.wav',
           audioTag: 'Play Fiumi’s 3.6s Sunbeam Purr',
         },
@@ -387,14 +551,15 @@
     },
     {
       id: 'ellie',
+      species: 'cat',
       handle: 'ellie.haven',
       name: 'Ellie',
-      isGuestDog: false,
-      shelter: 'Hangzhou Cat Haven',
+      shelter: 'Hangzhou Partner Sanctuary',
       camName: 'Office Desk Cam',
       caretaker: 'Caretaker Lin',
       timeAgo: '2h',
       spotsFilled: 7,
+      queueWaiting: 3,
       photo: './demo/series/ellie-07.jpg',
       camAngles: ['./demo/series/ellie-07.jpg', './demo/series/ellie-05.jpg', './demo/series/ellie-08.jpg'],
       camProof: './demo/series/ellie-05.jpg',
@@ -407,16 +572,15 @@
       audioLabel: 'Real Polite Chirp · 1.4s',
       headline: 'Volunteer stood up. Chair is mine.',
       voiceLine: 'Four-second rule. I run administration now.',
-      bio: 'Cat-flu graduate (+420g on vet scale) who claims any warm office chair within 4 seconds of a human standing up.',
+      bio: 'Cat-flu graduate (+420g on vet scale) who claims any warm office chair within 4 seconds.',
       habits: [
         'Steals Caretaker Lin’s warm rolling chair within 4 seconds whenever he stands up',
         'Carries her green toy mouse to the food mat every morning before breakfast',
-        'Supervises volunteer laptop typing by sitting inches from the spacebar',
       ],
       liveHabitNow: 'Occupying warm office chair · Purring on cushion',
       defaultCareRules: [
-        'Warm fleece pad kept on spare desk chair',
-        'Morning green-mouse fetch session (5 throws)',
+        'Warm fleece pad kept on desk chair (by @hannah.austin)',
+        'Morning green-mouse fetch session',
       ],
       likes: 1730,
       vetSummary: 'Nebulizer & Scale Log #HZ-018 → Cleared FHV-1 cat flu; gained +420g steady muscle & fur.',
@@ -443,7 +607,7 @@
         {
           kind: 'emotion',
           title: 'FROM ELLIE’S CHAIR-WARMING HABIT',
-          text: 'Ellie carried her little green toy mouse over to the desk chair today and curled up right on the warm cushion while Caretaker Lin worked. If you’re still stuck at a desk right now, consider Ellie your tiny co-worker keeping you company.',
+          text: 'Ellie carried her little green toy mouse over to the desk chair today and curled up right on the warm cushion while Caretaker Lin worked. If you’re still stuck at a desk right now, Ellie is keeping you company.',
           audioUrl: '../web/audio/meow/stay_good.wav',
           audioTag: 'Play Ellie’s Real Co-Worker Chirp',
         },
@@ -451,14 +615,15 @@
     },
     {
       id: 'naro',
+      species: 'cat',
       handle: 'naro.alley',
       name: 'Naro',
-      isGuestDog: false,
-      shelter: 'Chengdu Alley Rescue',
+      shelter: 'Chengdu Partner Sanctuary',
       camName: 'Courtyard Cam #1',
       caretaker: 'Caretaker Mei',
       timeAgo: '3h',
       spotsFilled: 5,
+      queueWaiting: 1,
       photo: './demo/series/naro-06.jpg',
       camAngles: ['./demo/series/naro-06.jpg', './demo/series/naro-08.jpg', './demo/series/naro-07.jpg'],
       camProof: './demo/series/naro-08.jpg',
@@ -471,15 +636,14 @@
       audioLabel: 'Real Dinner Opera Meow · 2.6s',
       headline: 'Quietly enjoying flowers. Not yelling.',
       voiceLine: 'Supper was two minutes late. Someone had to speak up.',
-      bio: 'Found voiceless in a damp alley with a 39.8°C fever → ice-blue-eyed flame-point tenor who sings at 4:58 PM sharp.',
+      bio: 'Found voiceless with a 39.8°C fever → ice-blue-eyed flame-point tenor who sings at 4:58 PM sharp.',
       habits: [
         'Starts singing his dramatic dinner aria at 4:58 PM sharp—two minutes before feeding time',
         'Sniffs the pink courtyard blossoms every morning after breakfast #1',
-        'Washes both toasted-cream front paws meticulously for 5 minutes post-meal',
       ],
       liveHabitNow: 'Sniffing pink courtyard blossoms · Lungs 100% clear',
       defaultCareRules: [
-        'Dinner served promptly at 5:00 PM warmed to 38°C',
+        'Dinner warmed to 38°C at 5:00 PM (by @daniel.berlin)',
         'Daily damp-cloth eye & pink-nose wipe',
       ],
       likes: 1590,
@@ -507,7 +671,7 @@
         {
           kind: 'emotion',
           title: 'FROM NARO’S FLOWER-SNIFFING HABIT',
-          text: 'Three weeks ago Naro couldn’t even make a sound; today he sang his 4:58 PM dinner aria right on cue, ate every bite, and went outside to sniff the pink courtyard flowers. Remember to step away and take one deep breath today too.',
+          text: 'Three weeks ago Naro couldn’t even make a sound; today he sang his 4:58 PM dinner aria right on cue, ate every bite, and went outside to sniff the pink courtyard flowers. Step away and take one deep breath today too.',
           audioUrl: '../web/audio/meow/food_wet.wav',
           audioTag: 'Play Naro’s Real Dinner Meow',
         },
@@ -515,14 +679,15 @@
     },
     {
       id: 'tiedan',
+      species: 'cat',
       handle: 'tiedan.haven',
       name: 'Tiedan',
-      isGuestDog: false,
-      shelter: 'Hangzhou Cat Haven',
+      shelter: 'Hangzhou Partner Sanctuary',
       camName: 'Pantry Cam #2',
       caretaker: 'Caretaker Lin',
       timeAgo: '4h',
       spotsFilled: 7,
+      queueWaiting: 2,
       photo: '../media/cat-tiedan-1.jpg',
       camAngles: ['../media/cat-tiedan-1.jpg', '../media/cat-tiedan-2.jpg', './demo/real-cat-tabby-1.jpg'],
       camProof: '../media/cat-tiedan-2.jpg',
@@ -535,15 +700,14 @@
       audioLabel: 'Real Greeting Meow · 0.9s',
       headline: 'Just checking the cabinet latch.',
       voiceLine: 'Eleven minutes of eye contact opens any treat jar.',
-      bio: '4.9 kg Zen master of Hangzhou Haven. Never meows frantically—just stares quietly until humans open the snack cabinet.',
+      bio: '4.9 kg Zen master of Hangzhou Haven. Stares quietly until volunteers open the snack cabinet.',
       habits: [
         'Sits motionless facing the snack cabinet for 11 straight minutes until volunteers cave',
         'Head-boops newly rescued kittens gently on their first week out of quarantine',
-        'Sleeps with one paw hooked over his favorite scratching post',
       ],
       liveHabitNow: '11-minute Zen stare at snack cabinet',
       defaultCareRules: [
-        '2 freeze-dried chicken cubes tucked into puzzle mat at 2 PM',
+        '2 freeze-dried chicken cubes in puzzle mat (by @grace.taipei)',
         'Sisal scratching post anchored beside pantry',
       ],
       likes: 1680,
@@ -569,60 +733,11 @@
         {
           kind: 'emotion',
           title: 'FROM TIEDAN’S ZEN PATIENCE HABIT',
-          text: 'Tiedan sat calmly in front of the pantry for 11 quiet minutes today—zero panic, zero rushing—and sure enough got his two freeze-dried chicken cubes. Quiet persistence works; don’t rush yourself so hard today.',
+          text: 'Tiedan sat calmly in front of the pantry for 11 quiet minutes today—zero panic, zero rushing—and sure enough got his two freeze-dried chicken cubes. Quiet persistence works.',
           audioUrl: '../web/audio/meow/greeting.wav',
           audioTag: 'Play Tiedan’s Real Greeting Chirp',
         },
       ],
-    },
-    {
-      id: 'biscuit',
-      handle: 'biscuit.yard',
-      name: 'Biscuit',
-      isGuestDog: true,
-      shelter: 'Hangzhou Courtyard Neighbor',
-      camName: 'Patio Gate Cam',
-      caretaker: 'Caretaker Lin',
-      timeAgo: '2h',
-      spotsFilled: 7,
-      photo: './demo/real-dog-golden-1.jpg',
-      camAngles: ['./demo/real-dog-golden-1.jpg', './demo/real-dog-golden-2.jpg'],
-      camProof: './demo/real-dog-golden-2.jpg',
-      camStamp: 'PATIO CAM · 16:20:11',
-      beforePhoto: './demo/real-dog-golden-2.jpg',
-      beforeTag: 'Day 1 · Muddy Stray',
-      afterTag: 'Now · Patio Buddy',
-      audioUrl: '',
-      purrUrl: '',
-      audioLabel: 'Happy Tail Thump · Patio Mic',
-      headline: 'Guarding the cats’ snacks for safety.',
-      voiceLine: 'Everyone here hisses at me, yet I still love them all.',
-      bio: 'Courtyard golden retriever neighbor who presses his nose against the sunroom glass hoping Cola becomes his friend.',
-      habits: [
-        'Wags his tail against the patio glass every morning when Rusty eats breakfast',
-        'Nudges stray kibble bags closer to the cat sunroom door',
-      ],
-      liveHabitNow: 'Wagging tail outside sunroom glass · Patio Peacekeeper',
-      defaultCareRules: [
-        'Afternoon courtyard fetch & brush session',
-      ],
-      likes: 2310,
-      vetSummary: 'Courtyard Rescue Golden #HZ-D01 → 28 kg gentle giant who watches over the cat sunroom patio.',
-      license: 'Open-License Real Camera Golden Retriever Archive',
-      gallery: [
-        { day: 'Now', img: './demo/real-dog-golden-1.jpg', note: 'Patio peacekeeper smiling outside cat sunroom' },
-        { day: 'Day 14', img: './demo/real-dog-golden-2.jpg', note: 'Caught drooling near the salmon kibble delivery' },
-      ],
-      thread: [
-        { petId: 'cola', text: 'Drool on the floor says otherwise.', proof: './demo/real-dog-golden-2.jpg', stamp: 'PATIO CAM · 16:20' },
-        { petId: 'mochi', text: 'Stay on your side of the glass, big guy.' },
-        { petId: 'rusty', text: 'He’s alright. He pushes cans closer.' },
-      ],
-      clapbacks: [
-        'Tail wagging intensifies!! Best friends now?!',
-        'Only sniffed the salmon bag for safety!',
-      ],
-      podSeed: [],
     },
   ]
 
@@ -632,16 +747,44 @@
       if (s) {
         return {
           tab: ['today', 'cats', 'pod', 'profile'].includes(s.tab) ? s.tab : 'today',
+          dirFilter: ['all', 'cat', 'dog', 'human'].includes(s.dirFilter) ? s.dirFilter : 'all',
           petId: s.petId || 'rusty',
+          profileKind: s.profileKind === 'human' ? 'human' : 'pet',
+          profileHumanId: s.profileHumanId || 'me',
+          meHandle: s.meHandle || 'alex.austin',
+          meName: s.meName || 'Alex · Austin, US',
+          meBio: s.meBio || 'Human Co-Parent on Mewpono · Helping partner sanctuary cats & dogs live better.',
           liked: Array.isArray(s.liked) ? s.liked : [],
           fed: Array.isArray(s.fed) ? s.fed : [],
+          waitlist: Array.isArray(s.waitlist) ? s.waitlist : [],
+          snatchedByQueue: s.snatchedByQueue && typeof s.snatchedByQueue === 'object' ? s.snatchedByQueue : {},
+          openedSlot10: s.openedSlot10 && typeof s.openedSlot10 === 'object' ? s.openedSlot10 : {},
+          livePeek: s.livePeek && typeof s.livePeek === 'object' ? s.livePeek : {},
           replies: s.replies && typeof s.replies === 'object' ? s.replies : {},
           podMsgs: s.podMsgs && typeof s.podMsgs === 'object' ? s.podMsgs : {},
           careRules: s.careRules && typeof s.careRules === 'object' ? s.careRules : {},
         }
       }
     } catch (_) {}
-    return { tab: 'today', petId: 'rusty', liked: [], fed: [], replies: {}, podMsgs: {}, careRules: {} }
+    return {
+      tab: 'today',
+      dirFilter: 'all',
+      petId: 'rusty',
+      profileKind: 'pet',
+      profileHumanId: 'me',
+      meHandle: 'alex.austin',
+      meName: 'Alex · Austin, US',
+      meBio: 'Human Co-Parent on Mewpono · Helping partner sanctuary cats & dogs live better.',
+      liked: [],
+      fed: [],
+      waitlist: [],
+      snatchedByQueue: {},
+      openedSlot10: {},
+      livePeek: {},
+      replies: {},
+      podMsgs: {},
+      careRules: {},
+    }
   }
 
   let state = loadState()
@@ -667,18 +810,80 @@
 
   function getPet(idOrHandle) {
     const clean = String(idOrHandle || '').replace(/^@/, '').toLowerCase()
-    return (
-      PETS.find((p) => p.id === clean || p.handle.toLowerCase() === clean) ||
-      PETS[0]
-    )
+    return PETS.find((p) => p.id === clean || p.handle.toLowerCase() === clean) || PETS[0]
   }
 
-  function getCatAccounts() {
-    return PETS.filter((p) => !p.isGuestDog)
+  function getHuman(idOrHandle) {
+    const clean = String(idOrHandle || '').replace(/^@/, '').toLowerCase()
+    if (clean === 'me' || clean === 'you' || clean === state.meHandle.toLowerCase()) {
+      return {
+        id: 'me',
+        isMe: true,
+        handle: state.meHandle,
+        name: state.meName,
+        city: 'Verified Human Account',
+        bio: state.meBio,
+        seats: state.fed.map((f) => `${f.petId} (#${f.seatNo || 9})`),
+        shaped: Object.keys(state.careRules).length
+          ? Object.entries(state.careRules).map(([pid, arr]) => `@${pid}: ${arr[0]}`).join(' · ')
+          : 'Join a 10-seat pod to suggest care habit adjustments!',
+      }
+    }
+    return BASE_HUMANS.find((h) => h.id === clean || h.handle.toLowerCase() === clean) || BASE_HUMANS[0]
   }
 
-  function isFed(id) {
-    return state.fed.find((f) => f.petId === id) || null
+  function getFoodsForPet(pet) {
+    return pet.species === 'dog' ? DOG_FOODS : CAT_FOODS
+  }
+
+  function isFed(petId) {
+    return state.fed.find((f) => f.petId === petId) || null
+  }
+
+  function isWaitlisted(petId) {
+    return state.waitlist.includes(petId)
+  }
+
+  // ── THE TABLE OF 10: Compute Exact 10-Seat Roster & Monthly Rotation Status ──
+  function getSeatStatus(pet) {
+    const myRec = isFed(pet.id)
+    const baseCount = state.openedSlot10[pet.id] ? Math.min(9, pet.spotsFilled - 1) : pet.spotsFilled
+    const snatched = state.snatchedByQueue[pet.id] // e.g. { seatNo: 9, by: '@maya.toronto' }
+    const seats = []
+
+    for (let i = 1; i <= 10; i++) {
+      const h = BASE_HUMANS[(i - 1 + pet.id.length) % BASE_HUMANS.length]
+      if (myRec && myRec.seatNo === i) {
+        seats.push({ no: i, status: 'you', label: '@' + state.meHandle.split('.')[0] + ' (You)', humanId: 'me' })
+      } else if (snatched && snatched.seatNo === i) {
+        seats.push({ no: i, status: 'taken', label: snatched.by, humanId: h.id })
+      } else if (i <= baseCount) {
+        seats.push({ no: i, status: 'taken', label: '@' + h.id, humanId: h.id })
+      } else if (myRec && !myRec.seatNo && i === baseCount + 1) {
+        seats.push({ no: i, status: 'you', label: '@' + state.meHandle.split('.')[0] + ' (You)', humanId: 'me' })
+      } else {
+        seats.push({ no: i, status: 'open', label: 'OPEN', humanId: null })
+      }
+    }
+
+    const filledCount = seats.filter((s) => s.status !== 'open').length
+    const openSeats = seats.filter((s) => s.status === 'open')
+    const firstOpenNo = openSeats.length ? openSeats[0].no : null
+    const queueCount = (pet.queueWaiting || 3) + (isWaitlisted(pet.id) ? 1 : 0)
+
+    return {
+      seats,
+      filled: filledCount,
+      left: 10 - filledCount,
+      isFull: filledCount >= 10,
+      firstOpenNo,
+      queueCount,
+      myRec,
+    }
+  }
+
+  function findOpenRoommate(excludeId) {
+    return PETS.find((p) => p.id !== excludeId && !getSeatStatus(p).isFull) || PETS[0]
   }
 
   function getPetCareRules(pet) {
@@ -711,27 +916,27 @@
     el.textContent = msg
     el.classList.remove('hidden')
     clearTimeout(toast._t)
-    toast._t = setTimeout(() => el.classList.add('hidden'), 2400)
+    toast._t = setTimeout(() => el.classList.add('hidden'), 2600)
   }
 
-  // ── 1. 100% REAL CAT AUDIO ENGINE (Zero Robotic window.speechSynthesis!) ──
-  function playGentleTailChime() {
+  // ── 1. REAL ANIMAL VOCALIZATION ENGINE (Zero Robotic window.speechSynthesis!) ──
+  function playGentlePatioCue() {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext
       if (!Ctx) return
       const ctx = new Ctx()
-      ;[180, 220].forEach((freq, idx) => {
+      ;[196, 247].forEach((freq, idx) => {
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
         osc.type = 'sine'
         osc.frequency.value = freq
-        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14)
-        gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + idx * 0.14 + 0.03)
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.13)
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.13)
+        gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + idx * 0.13 + 0.03)
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.13 + 0.13)
         osc.connect(gain)
         gain.connect(ctx.destination)
-        osc.start(ctx.currentTime + idx * 0.14)
-        osc.stop(ctx.currentTime + idx * 0.14 + 0.14)
+        osc.start(ctx.currentTime + idx * 0.13)
+        osc.stop(ctx.currentTime + idx * 0.13 + 0.14)
       })
     } catch (_) {}
   }
@@ -784,23 +989,34 @@
         audio.onended = () => {
           if (playingKey === key) voTimer = setTimeout(stopVoice, 1100)
         }
-        audio.play().catch(() => {
-          toast('Tap again to enable real cat audio')
-        })
+        audio.play().catch(() => toast('Tap again to play real sanctuary audio'))
       } catch (_) {}
     } else {
-      playGentleTailChime()
+      playGentlePatioCue()
     }
 
     voTimer = setTimeout(stopVoice, 4600)
   }
 
-  // ── 2. NAVIGATION & URL HASH (#cat=rusty.haven, #cats, #pod, #today) ──
-  function setView(tab, petId, skipScroll) {
+  // ── 2. NAVIGATION ──
+  function syncHeaderMe() {
+    const el = document.getElementById('navMeHandle')
+    if (el) el.textContent = '@' + state.meHandle.split('.')[0]
+  }
+
+  function setView(tab, targetId, opts) {
+    const options = opts || {}
     stopVoice()
-    if (petId) state.petId = getPet(petId).id
+    if (options.humanId) {
+      state.profileKind = 'human'
+      state.profileHumanId = options.humanId
+    } else if (targetId) {
+      state.profileKind = 'pet'
+      state.petId = getPet(targetId).id
+    }
     state.tab = tab
     save()
+    syncHeaderMe()
 
     const isToday = tab === 'today'
     const isCats = tab === 'cats'
@@ -821,95 +1037,110 @@
       renderToday()
       history.replaceState(null, '', '#today')
     } else if (isCats) {
-      renderCatsDirectory()
-      history.replaceState(null, '', '#cats')
+      renderAccountsDirectory()
+      history.replaceState(null, '', '#accounts')
     } else if (isProfile) {
-      const pet = getPet(state.petId)
-      renderProfileView(pet)
-      history.replaceState(null, '', `#cat=${pet.handle}`)
+      if (state.profileKind === 'human') {
+        const h = getHuman(state.profileHumanId)
+        renderHumanProfileView(h)
+        history.replaceState(null, '', `#human=${h.handle}`)
+      } else {
+        const pet = getPet(state.petId)
+        renderPetProfileView(pet)
+        history.replaceState(null, '', `#pet=${pet.handle}`)
+      }
     } else if (isPod) {
       renderPodView()
       history.replaceState(null, '', '#pod')
     }
 
     syncBottomPill()
-    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (!options.skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function syncBottomPill() {
     const dock = document.getElementById('floatDock')
     if (!dock) return
-    // Hide floating dock inside Pod Chat so the chat input bar is unobstructed
-    if (state.tab === 'pod') {
+    if (state.tab === 'pod' || (state.tab === 'profile' && state.profileKind === 'human')) {
       dock.classList.add('hidden')
       return
     }
     dock.classList.remove('hidden')
 
-    const rawPet = getPet(state.petId)
-    const pet = rawPet.isGuestDog ? PETS[0] : rawPet
-    const rec = isFed(pet.id)
+    const pet = getPet(state.petId)
+    const st = getSeatStatus(pet)
     const lbl = document.getElementById('stickyFeedLabel')
     const sub = document.getElementById('stickyFeedSub')
-    if (rec) {
-      lbl.textContent = `💬 Open @${pet.id} Pod Chat`
-      sub.textContent = `Live + ${rec.foodTitle} Active`
+
+    if (st.myRec) {
+      lbl.textContent = `💬 @${pet.id} Group Chat (Seat #${st.myRec.seatNo}/10)`
+      sub.textContent = 'Live + Food Active'
+    } else if (st.isFull) {
+      lbl.textContent = `@${pet.id} 10/10 Full · Join Queue (${st.queueCount})`
+      sub.textContent = 'Grab Dropped Seat'
     } else {
-      lbl.textContent = `Join @${pet.id} Pod · $9.90/mo`
+      lbl.textContent = `Claim @${pet.id} Seat #${st.firstOpenNo}/10 · $9.90`
       sub.textContent = 'Live + Food + Chat'
     }
   }
 
-  // ── 3. TODAY STREAM (Clean v30 Aesthetic + Visible Clickable @Cat Accounts) ──
+  // ── 3. TODAY STREAM (Clean v30 Aesthetic + Human × Cat × Dog Symbiosis) ──
   function renderStories() {
     const el = document.getElementById('petStoriesTrack')
     if (!el) return
     el.innerHTML = PETS.map((p) => `
-      <button type="button" class="mp-pet-chip ${p.id === state.petId ? 'active' : ''}" data-open-account="${esc(p.id)}" title="Open @${esc(p.handle)}">
+      <button type="button" class="mp-pet-chip ${p.id === state.petId ? 'active' : ''}" data-open-pet="${esc(p.id)}" title="Open @${esc(p.handle)}">
         <span class="mp-pet-ring">
           <img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" />
           <span class="mp-live-pip" aria-hidden="true"></span>
         </span>
-        <span class="mp-pet-label">@${esc(p.id)}</span>
+        <span class="mp-pet-label">${p.species === 'dog' ? '🐶' : '🐱'} @${esc(p.id)}</span>
       </button>
     `).join('')
+  }
+
+  function renderSeatDotsHtml(st) {
+    return `<span class="mp-seat-dots">${st.seats.map((s) => `<i class="mp-seat-dot ${s.status}"></i>`).join('')}</span>`
   }
 
   function renderPostCard(pet, eager) {
     const liked = state.liked.includes(pet.id)
     const count = pet.likes + (liked ? 1 : 0)
     const userReplies = state.replies[pet.id] || []
-    const rec = isFed(pet.id)
+    const st = getSeatStatus(pet)
+    const roleLabel = pet.species === 'dog' ? '🐶 Dog' : '🐱 Cat'
+    const roleCls = pet.species === 'dog' ? 'dog' : ''
 
     return `
       <article class="mp-post" data-card-pet="${esc(pet.id)}">
-        <!-- Visible Single-Cat @Account Header -->
+        <!-- Visible @Account Header + 10-Seat Status Pill -->
         <div class="mp-post-top">
-          <button type="button" class="mp-acct-trigger" data-open-account="${esc(pet.id)}">
+          <button type="button" class="mp-acct-trigger" data-open-pet="${esc(pet.id)}">
             <img class="mp-acct-avatar" src="${esc(pet.photo)}" alt="${esc(pet.name)}" loading="lazy" />
             <span class="mp-acct-meta">
               <span class="mp-acct-name-row">
                 <h2 class="mp-post-name">${esc(pet.name)}</h2>
                 <span class="mp-acct-handle">@${esc(pet.handle)}</span>
+                <span class="mp-role-tag ${roleCls}">${roleLabel}</span>
               </span>
               <span class="mp-acct-sub">
                 <i class="mp-live-dot-sm"></i>
-                <span>${esc(pet.camName)} · ${esc(pet.timeAgo)}</span>
+                <span>${esc(pet.shelter)} · ${esc(pet.timeAgo)}</span>
               </span>
             </span>
           </button>
-          <button type="button" class="mp-acct-pill" data-open-account="${esc(pet.id)}">
-            ${rec ? '✓ My Pod' : `Profile · ${(pet.gallery || []).length}`} →
+          <button type="button" class="mp-acct-pill ${st.isFull && !st.myRec ? 'full' : ''}" data-feed="${esc(pet.id)}">
+            ${st.myRec ? `✓ Seat #${st.myRec.seatNo}/10` : st.isFull ? `10/10 Full · ${st.queueCount} wait` : `${st.filled}/10 Seats`}
           </button>
         </div>
 
-        <!-- 100% Clean Unobstructed Real Photo + Real Cat Mic Button -->
+        <!-- Clean Unobstructed Real Photo + Real Vocalization Mic -->
         <div class="mp-photo-box" data-dbl="${esc(pet.id)}">
           <img src="${esc(pet.photo)}" alt="${esc(pet.name)}" loading="${eager ? 'eager' : 'lazy'}" />
           <div class="mp-vo-toast" id="vo_${esc(pet.id)}"></div>
-          <button type="button" class="mp-sound-dot" data-vo="${esc(pet.id)}" aria-label="Hear ${esc(pet.name)} real meow">
+          <button type="button" class="mp-sound-dot" data-vo="${esc(pet.id)}" aria-label="Hear ${esc(pet.name)}">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            <span>${pet.isGuestDog ? 'Mic' : 'Meow'}</span>
+            <span>${pet.species === 'dog' ? 'Patio' : 'Meow'}</span>
             <span class="mp-wave-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
         </div>
@@ -917,18 +1148,33 @@
         <!-- Crisp 4-6 Word Title -->
         <h3 class="mp-headline">${esc(pet.headline)}</h3>
 
-        <!-- Animal-to-Animal Chat Thread (Every Commenter's @Account Clickable + [CAM] Receipt) -->
+        <!-- Symbiosis Thread: Cats, Dogs & Human Co-Parents All Interact Together! -->
         <div class="mp-thread">
           ${pet.thread.map((m) => {
+            if (m.humanId) {
+              const h = getHuman(m.humanId)
+              return `
+                <div class="mp-msg">
+                  <div class="mp-msg-left">
+                    <button type="button" class="mp-msg-you" data-open-human="${esc(h.id)}" title="Human Co-Parent Account">👤</button>
+                    <div class="mp-msg-line">
+                      <button type="button" data-open-human="${esc(h.id)}"><strong>@${esc(h.handle)}</strong></button>
+                      <span class="mp-role-tag human" style="margin-right:4px">Human</span>
+                      <span>${esc(m.text)}</span>
+                    </div>
+                  </div>
+                </div>
+              `
+            }
             const mate = getPet(m.petId)
             return `
               <div class="mp-msg">
                 <div class="mp-msg-left">
-                  <button type="button" data-open-account="${esc(mate.id)}" title="Open @${esc(mate.handle)}">
+                  <button type="button" data-open-pet="${esc(mate.id)}" title="Open @${esc(mate.handle)}">
                     <img class="mp-msg-avatar" src="${esc(mate.photo)}" alt="${esc(mate.name)}" loading="lazy" />
                   </button>
                   <div class="mp-msg-line">
-                    <button type="button" data-open-account="${esc(mate.id)}"><strong>@${esc(mate.id)}</strong></button>
+                    <button type="button" data-open-pet="${esc(mate.id)}"><strong>@${esc(mate.id)}</strong></button>
                     <span>${esc(m.text)}</span>
                   </div>
                 </div>
@@ -947,8 +1193,8 @@
               return `
                 <div class="mp-msg">
                   <div class="mp-msg-left">
-                    <button type="button" data-open-account="${esc(p.id)}"><img class="mp-msg-avatar" src="${esc(p.photo)}" alt="${esc(p.name)}" /></button>
-                    <div class="mp-msg-line"><button type="button" data-open-account="${esc(p.id)}"><strong>@${esc(p.id)}</strong></button><span>${esc(r.text)}</span></div>
+                    <button type="button" data-open-pet="${esc(p.id)}"><img class="mp-msg-avatar" src="${esc(p.photo)}" alt="${esc(p.name)}" /></button>
+                    <div class="mp-msg-line"><button type="button" data-open-pet="${esc(p.id)}"><strong>@${esc(p.id)}</strong></button><span>${esc(r.text)}</span></div>
                   </div>
                 </div>
               `
@@ -956,8 +1202,12 @@
             return `
               <div class="mp-msg">
                 <div class="mp-msg-left">
-                  <span class="mp-msg-you">YOU</span>
-                  <div class="mp-msg-line"><strong>You</strong><span>${esc(r.text)}</span></div>
+                  <button type="button" class="mp-msg-you" data-open-human="me">YOU</button>
+                  <div class="mp-msg-line">
+                    <button type="button" data-open-human="me"><strong>@${esc(state.meHandle)}</strong></button>
+                    <span class="mp-role-tag human" style="margin-right:4px">Human</span>
+                    <span>${esc(r.text)}</span>
+                  </div>
                 </div>
               </div>
             `
@@ -971,11 +1221,11 @@
               <span>${count.toLocaleString()}</span>
             </button>
             <button type="button" class="mp-story-link" data-open-live="${esc(pet.id)}">● Live Cam</button>
-            ${!pet.isGuestDog ? `<button type="button" class="mp-story-link" data-go-pod="${esc(pet.id)}">Pod Chat</button>` : ''}
+            <button type="button" class="mp-story-link" data-go-pod="${esc(pet.id)}">10-Seat Chat</button>
           </div>
 
           <form class="mp-quick-input" data-chat-form="${esc(pet.id)}">
-            <input type="text" name="q" placeholder="Tease @${esc(pet.id)}..." autocomplete="off" />
+            <input type="text" name="q" placeholder="Reply as @${esc(state.meHandle.split('.')[0])}..." autocomplete="off" />
           </form>
         </div>
       </article>
@@ -988,75 +1238,150 @@
     stage.innerHTML = PETS.map((p, idx) => renderPostCard(p, idx < 2)).join('')
   }
 
-  // ── 4. CATS DIRECTORY & SINGLE-CAT @ACCOUNT PAGE ──
-  function renderCatsDirectory() {
+  // ── 4. ACCOUNTS DIRECTORY (Sanctuary Cats + Sanctuary Dogs + Human Co-Parents + Phase-1 Governance) ──
+  function renderAccountsDirectory() {
     const stage = document.getElementById('catsStage')
     if (!stage) return
-    const cats = getCatAccounts()
+    const f = state.dirFilter
+    const catCount = PETS.filter((p) => p.species === 'cat').length
+    const dogCount = PETS.filter((p) => p.species === 'dog').length
+    const humans = [getHuman('me')].concat(BASE_HUMANS.slice(0, 5))
+
+    const showPets = f === 'all' ? PETS : f === 'cat' || f === 'dog' ? PETS.filter((p) => p.species === f) : []
+    const showHumans = f === 'all' || f === 'human' ? humans : []
 
     stage.innerHTML = `
       <div class="mp-dir-intro">
-        <h2>Sanctuary Cat Accounts</h2>
-        <p>Every rescue cat runs its own verified account. Tap any cat to inspect their timeline, habits, Live Cam &amp; $9.90/mo Pod.</p>
+        <h2>Human-Pet Symbiosis Accounts</h2>
+        <p>Humans, Sanctuary Cats &amp; Sanctuary Dogs share one social world. Max 10 human seats per rescue pet ($9.90/mo).</p>
       </div>
-      ${cats.map((c) => {
-        const rec = isFed(c.id)
-        const seatCount = Math.min(10, c.spotsFilled + (rec ? 1 : 0))
-        const thumbs = (c.gallery || []).slice(0, 3)
+
+      <!-- Phase-1 Strict Supply Governance Banner -->
+      <div class="mp-sanctuary-gate">
+        <div>
+          <strong style="color:var(--ink)">🔒 Phase-1 Account Rule:</strong> Human accounts are open to everyone. Cat &amp; Dog accounts come <strong>100% from founder-verified partner sanctuaries</strong> (zero unverified pet uploads).
+        </div>
+        <button type="button" class="mp-acct-pill" data-open-onboard="1">Join / Rules →</button>
+      </div>
+
+      <div class="mp-filter-bar">
+        <button type="button" class="mp-filter-pill ${f === 'all' ? 'active' : ''}" data-dir-filter="all">All (${PETS.length + humans.length})</button>
+        <button type="button" class="mp-filter-pill ${f === 'cat' ? 'active' : ''}" data-dir-filter="cat">🐱 Sanctuary Cats (${catCount})</button>
+        <button type="button" class="mp-filter-pill ${f === 'dog' ? 'active' : ''}" data-dir-filter="dog">🐶 Sanctuary Dogs (${dogCount})</button>
+        <button type="button" class="mp-filter-pill ${f === 'human' ? 'active' : ''}" data-dir-filter="human">👤 Humans (${humans.length})</button>
+      </div>
+
+      ${showPets.map((c) => {
+        const st = getSeatStatus(c)
+        const thumbs = (c.gallery || []).slice(0, 2)
         return `
           <div class="mp-dir-card">
             <div class="mp-dir-head">
-              <button type="button" class="mp-acct-trigger" data-open-account="${esc(c.id)}">
+              <button type="button" class="mp-acct-trigger" data-open-pet="${esc(c.id)}">
                 <img class="mp-acct-avatar" src="${esc(c.photo)}" alt="${esc(c.name)}" style="width:46px;height:46px" />
                 <span class="mp-acct-meta">
                   <span class="mp-acct-name-row">
                     <strong class="mp-post-name" style="font-size:18px">${esc(c.name)}</strong>
                     <span class="mp-acct-handle" style="color:var(--coral-deep)">@${esc(c.handle)}</span>
+                    <span class="mp-role-tag ${c.species === 'dog' ? 'dog' : ''}">${c.species === 'dog' ? '🐶 Partner Dog' : '🐱 Partner Cat'}</span>
                   </span>
-                  <span class="mp-acct-sub"><i class="mp-live-dot-sm"></i> ${esc(c.shelter)} · Pod ${seatCount}/10</span>
+                  <span class="mp-acct-sub"><i class="mp-live-dot-sm"></i> ${esc(c.shelter)}</span>
                 </span>
               </button>
-              <button type="button" class="mp-acct-pill" data-open-account="${esc(c.id)}">
-                ${rec ? '✓ Joined' : 'Open Account →'}
+              <button type="button" class="mp-acct-pill ${st.isFull && !st.myRec ? 'full' : ''}" data-feed="${esc(c.id)}">
+                ${st.myRec ? `✓ Seat #${st.myRec.seatNo}` : st.isFull ? `10/10 · Queue (${st.queueCount})` : `Claim #${st.firstOpenNo}/10`}
               </button>
             </div>
-            <div style="font-size:12.5px;color:var(--ink-2);line-height:1.42">
-              <strong>Habit:</strong> ${esc((c.habits && c.habits[0]) || c.bio)}
+
+            <div class="mp-seat-strip" style="margin:0">
+              ${renderSeatDotsHtml(st)}
+              <span style="font-weight:700;color:${st.isFull ? 'var(--coral-deep)' : 'var(--ink-2)'}">
+                ${st.isFull ? `Full · ${st.queueCount} waiting for next month's drop` : `${st.left} of 10 seats open · $9.90/mo`}
+              </span>
             </div>
-            <button type="button" class="mp-dir-thumbs" data-open-account="${esc(c.id)}">
-              ${thumbs.map((t) => `<img src="${esc(t.img)}" alt="${esc(t.note)}" loading="lazy" />`).join('')}
-            </button>
+
+            ${thumbs.length > 1 ? `
+              <button type="button" class="mp-dir-thumbs" style="grid-template-columns:repeat(2,1fr)" data-open-pet="${esc(c.id)}">
+                ${thumbs.map((t) => `<img src="${esc(t.img)}" alt="${esc(t.note)}" style="aspect-ratio:16/10" loading="lazy" />`).join('')}
+              </button>
+            ` : ''}
           </div>
         `
       }).join('')}
+
+      ${showHumans.map((h) => `
+        <div class="mp-dir-card">
+          <div class="mp-dir-head">
+            <button type="button" class="mp-acct-trigger" data-open-human="${esc(h.id)}">
+              <span class="mp-cmsg-av-badge" style="width:44px;height:44px;font-size:13px">${h.isMe ? 'YOU' : '👤'}</span>
+              <span class="mp-acct-meta">
+                <span class="mp-acct-name-row">
+                  <strong class="mp-post-name" style="font-size:17px">${esc(h.name)}</strong>
+                  <span class="mp-acct-handle">@${esc(h.handle)}</span>
+                  <span class="mp-role-tag human">👤 Human</span>
+                </span>
+                <span class="mp-acct-sub">${esc(h.city)} · Seats: ${esc((h.seats && h.seats.length ? h.seats.join(', ') : 'None yet'))}</span>
+              </span>
+            </button>
+            <button type="button" class="mp-acct-pill" data-open-human="${esc(h.id)}">View →</button>
+          </div>
+          <div style="font-size:12px;color:var(--ink-2)"><strong>Care Impact:</strong> ${esc(h.shaped)}</div>
+        </div>
+      `).join('')}
     `
   }
 
-  function renderProfileView(pet) {
+  // ── 5. SINGLE ACCOUNT PROFILES (PET PROFILE + HUMAN PROFILE) ──
+  function render10SeatsGridHtml(pet, st) {
+    return `
+      <div class="mp-seats-grid">
+        ${st.seats.map((s) => {
+          if (s.status === 'open') {
+            return `
+              <button type="button" class="mp-seat-box open" data-feed="${esc(pet.id)}">
+                <div class="mp-seat-num">SEAT #${s.no}</div>
+                <div class="mp-seat-holder">+ Claim</div>
+              </button>
+            `
+          }
+          return `
+            <button type="button" class="mp-seat-box ${s.status}" ${s.humanId ? `data-open-human="${esc(s.humanId)}"` : ''}>
+              <div class="mp-seat-num">SEAT #${s.no}</div>
+              <div class="mp-seat-holder">${esc(s.label)}</div>
+            </button>
+          `
+        }).join('')}
+      </div>
+    `
+  }
+
+  function renderPetProfileView(pet) {
     const stage = document.getElementById('profileStage')
     if (!stage) return
-    const rec = isFed(pet.id)
-    const seatCount = Math.min(10, pet.spotsFilled + (rec ? 1 : 0))
+    const st = getSeatStatus(pet)
     const gal = pet.gallery || []
 
     stage.innerHTML = `
       <div class="mp-back-row">
-        <button type="button" class="mp-back-btn" data-back-today="1">← Today Feed</button>
-        <button type="button" class="mp-acct-pill" data-open-cats="1">All Cat Accounts (${getCatAccounts().length})</button>
+        <button type="button" class="mp-back-btn" data-back-today="1">← Today</button>
+        <button type="button" class="mp-acct-pill" data-open-cats="1">All Accounts</button>
       </div>
 
       <div class="mp-prof-card">
         <div class="mp-prof-top">
-          <button type="button" class="mp-prof-avatar-btn" data-open-live="${esc(pet.id)}" title="Watch Live Cam">
+          <button type="button" class="mp-prof-avatar-btn" data-open-live="${esc(pet.id)}" title="10-Seat Live Cam">
             <img src="${esc(pet.photo)}" alt="${esc(pet.name)}" />
             <span class="mp-prof-live-tag">● LIVE</span>
           </button>
           <div>
-            <h1 class="mp-prof-title">${esc(pet.name)}</h1>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <h1 class="mp-prof-title">${esc(pet.name)}</h1>
+              <span class="mp-role-tag ${pet.species === 'dog' ? 'dog' : ''}">${pet.species === 'dog' ? '🐶 Partner Sanctuary Dog' : '🐱 Partner Sanctuary Cat'}</span>
+            </div>
             <div class="mp-prof-handle">@${esc(pet.handle)} · ${esc(pet.shelter)}</div>
             <div class="mp-prof-stats">
-              <span><strong>${gal.length}</strong> photos</span>
-              <span><strong>${seatCount}/10</strong> pod parents</span>
+              <span><strong>${st.filled}/10</strong> seats</span>
+              <span><strong>${st.queueCount}</strong> in queue</span>
               <span><strong>${esc(pet.camName)}</strong></span>
             </div>
           </div>
@@ -1064,7 +1389,6 @@
 
         <p class="mp-prof-bio">${esc(pet.bio)}</p>
 
-        <!-- Real Cat Vocalization + AI Translation Pill (Zero Robotic TTS) -->
         <div style="margin-bottom:12px">
           <button type="button" class="mp-audio-pill" data-prof-vo="${esc(pet.id)}">
             <span>🔊 ${esc(pet.audioLabel)}</span>
@@ -1072,24 +1396,38 @@
           </button>
         </div>
 
-        <!-- Cat's Observed Daily Habits (Used by Agent to Support Parents) -->
+        <!-- Visual Table of 10 Seats + Monthly Drop Rotation Rule -->
+        <div class="mp-habit-title">🪑 The Table of 10 ($9.90/mo · Unrenewed Seats Drop to Queue #1)</div>
+        ${render10SeatsGridHtml(pet, st)}
+
+        ${st.myRec ? `
+          <div class="mp-rotation-banner">
+            <strong>✓ You hold Seat #${st.myRec.seatNo}/10</strong> (${esc(st.myRec.foodTitle)} queued). ${st.queueCount} people are waiting outside—if you skip next month, Queue #1 immediately takes Seat #${st.myRec.seatNo}.
+            <div style="margin-top:6px">
+              <button type="button" class="mp-acct-pill full" data-skip-renewal="${esc(pet.id)}">⏭️ Test: Skip Next Month (Watch Queue Snatch It)</button>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Observed Daily Habits -->
         <div class="mp-habit-box">
           <div class="mp-habit-title">🐾 Observed Daily Habits (${esc(pet.caretaker)} &amp; Cam AI)</div>
           ${(pet.habits || []).map((h) => `<div>• ${esc(h)}</div>`).join('')}
         </div>
 
         <div class="mp-prof-actions">
-          ${!pet.isGuestDog ? (
-            rec
-              ? `<button type="button" class="mp-btn-coral" data-go-pod="${esc(pet.id)}">💬 Enter @${esc(pet.id)} Pod Group Chat</button>`
-              : `<button type="button" class="mp-btn-coral" data-feed="${esc(pet.id)}">Join $9.90/mo Pod (Live + Food + Chat)</button>`
-          ) : ''}
+          ${st.myRec
+            ? `<button type="button" class="mp-btn-coral" data-go-pod="${esc(pet.id)}">💬 Enter 10-Seat Group Chat &amp; Live</button>`
+            : st.isFull
+              ? `<button type="button" class="mp-btn-coral" data-feed="${esc(pet.id)}">⏳ 10/10 Full · Join Queue (${st.queueCount} Waiting)</button>`
+              : `<button type="button" class="mp-btn-coral" data-feed="${esc(pet.id)}">Claim Seat #${st.firstOpenNo}/10 · $9.90/mo</button>`
+          }
           <button type="button" class="mp-btn-outline" data-open-live="${esc(pet.id)}">📹 Live Cam</button>
-          <button type="button" class="mp-btn-outline" data-open-story="${esc(pet.id)}">🩺 Day 1 → Now</button>
+          <button type="button" class="mp-btn-outline" data-open-story="${esc(pet.id)}">🩺 Rescue Arc</button>
         </div>
       </div>
 
-      <div class="mp-grid-title">@${esc(pet.handle)} · Chronological Real Photos (${gal.length})</div>
+      <div class="mp-grid-title">@${esc(pet.handle)} · Verified Real Photos (${gal.length})</div>
       <div class="mp-photo-grid">
         ${gal.map((g, idx) => `
           <button type="button" class="mp-grid-cell" data-open-gallery="${esc(pet.id)}" data-gal-idx="${idx}">
@@ -1101,67 +1439,130 @@
     `
   }
 
-  // ── 5. $9.90/MO POD GROUP CHAT: Live Cam + Shelter Food + Bidirectional Agent ──
+  function renderHumanProfileView(h) {
+    const stage = document.getElementById('profileStage')
+    if (!stage) return
+
+    stage.innerHTML = `
+      <div class="mp-back-row">
+        <button type="button" class="mp-back-btn" data-back-today="1">← Today</button>
+        <button type="button" class="mp-acct-pill" data-open-cats="1">All Accounts</button>
+      </div>
+
+      <div class="mp-prof-card">
+        <div class="mp-prof-top">
+          <div class="mp-cmsg-av-badge" style="width:72px;height:72px;font-size:18px;border:2px solid var(--emerald)">
+            ${h.isMe ? 'YOU' : '👤'}
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <h1 class="mp-prof-title">${esc(h.name)}</h1>
+              <span class="mp-role-tag human">👤 Human Co-Parent</span>
+            </div>
+            <div class="mp-prof-handle" style="color:var(--emerald)">@${esc(h.handle)} · ${esc(h.city)}</div>
+          </div>
+        </div>
+
+        <p class="mp-prof-bio">${esc(h.bio)}</p>
+
+        <div class="mp-habit-box">
+          <div class="mp-habit-title">🪑 Bound $9.90/mo Sanctuary Seats</div>
+          <div>${h.seats && h.seats.length ? esc(h.seats.join(' · ')) : 'No active seats yet — claim an open 1/10 seat on any Sanctuary Cat or Dog!'}</div>
+          <div class="mp-habit-title" style="margin-top:8px">📋 Real Pet Habits Shaped via Agent</div>
+          <div>${esc(h.shaped)}</div>
+        </div>
+
+        <div class="mp-prof-actions">
+          ${h.isMe ? `<button type="button" class="mp-btn-outline" data-open-onboard="1">✏️ Edit My Human Account</button>` : ''}
+          <button type="button" class="mp-btn-coral" data-open-cats="1">Browse Cat &amp; Dog Seats →</button>
+        </div>
+      </div>
+    `
+  }
+
+  // ── 6. 10-SEAT EXCLUSIVE GROUP CHAT + LIVE CAM + BIDIRECTIONAL AGENT ──
   function renderPodView() {
     const stage = document.getElementById('podStage')
     if (!stage) return
-    const cats = getCatAccounts()
-    let activeCat = getPet(state.petId)
-    if (activeCat.isGuestDog) activeCat = cats[0]
-    state.petId = activeCat.id
-
-    const rec = isFed(activeCat.id)
-    const rules = getPetCareRules(activeCat)
-    const msgs = getPodMessages(activeCat)
-    const angles = activeCat.camAngles || [activeCat.photo]
+    const activePet = getPet(state.petId)
+    const st = getSeatStatus(activePet)
+    const rules = getPetCareRules(activePet)
+    const msgs = getPodMessages(activePet)
+    const angles = activePet.camAngles || [activePet.photo]
     const curCamImg = angles[camAngleIndex % angles.length]
-    const seatCount = Math.min(10, activeCat.spotsFilled + (rec ? 1 : 0))
+    const canWatchLive = !!st.myRec || !!state.livePeek[activePet.id]
 
     stage.innerHTML = `
-      <!-- Switch Between Rescue Cat Pods -->
-      <div class="mp-pod-switcher" role="tablist" aria-label="Switch Cat Pod">
-        ${cats.map((c) => {
-          const joined = isFed(c.id)
+      <!-- Switch Between Partner-Sanctuary Cat & Dog 10-Seat Pods -->
+      <div class="mp-pod-switcher" role="tablist" aria-label="Switch Pet Pod">
+        ${PETS.map((c) => {
+          const cst = getSeatStatus(c)
           return `
-            <button type="button" class="mp-pod-tab ${c.id === activeCat.id ? 'active' : ''}" data-switch-pod="${esc(c.id)}">
+            <button type="button" class="mp-pod-tab ${c.id === activePet.id ? 'active' : ''}" data-switch-pod="${esc(c.id)}">
               <img src="${esc(c.photo)}" alt="${esc(c.name)}" />
-              <span>@${esc(c.id)}${joined ? ' ✓' : ''}</span>
+              <span>${c.species === 'dog' ? '🐶' : '🐱'} @${esc(c.id)} (${cst.filled}/10)</span>
             </button>
           `
         }).join('')}
       </div>
 
-      <!-- 1. Included Live Sanctuary Cam Stream -->
+      <!-- 1. 10-Seat Exclusive Live Sanctuary Cam -->
       <div class="mp-live-card">
-        <img src="${esc(curCamImg)}" alt="${esc(activeCat.name)} live sanctuary cam" />
-        <div class="mp-live-top">
-          <span class="mp-live-badge">
-            <i class="mp-live-pulse"></i>
-            <span>${esc(activeCat.camName.toUpperCase())} · <span class="js-sanctuary-clock">${esc(sanctuaryTimeNow())}</span></span>
-          </span>
-          <button type="button" class="mp-live-angle-btn" data-cycle-cam="1">Switch Angle ↻</button>
-        </div>
-        <div class="mp-live-bottom">
-          <span class="mp-live-habit-pill">🐾 Habit now: ${esc(activeCat.liveHabitNow)}</span>
-          <button type="button" class="mp-live-angle-btn" data-pod-purr="${esc(activeCat.id)}">🔊 Purr Mic</button>
-        </div>
+        <img src="${esc(curCamImg)}" alt="${esc(activePet.name)} live sanctuary cam" />
+        ${!canWatchLive ? `
+          <div class="mp-live-lock">
+            <div style="font-size:13px;font-weight:800">🔒 10-Seat Exclusive Live Cam · @${esc(activePet.handle)}</div>
+            <div style="font-size:11.5px;opacity:0.88;max-width:320px">
+              Reserved for ${esc(activePet.name)}’s 10 monthly co-parents (${st.filled}/10 bound · ${st.queueCount} in queue).
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+              <button type="button" class="mp-pod-send" data-feed="${esc(activePet.id)}">
+                ${st.isFull ? `Join Waitlist (${st.queueCount})` : `Claim Seat #${st.firstOpenNo}/10 · $9.90`}
+              </button>
+              <button type="button" class="mp-live-angle-btn" data-peek-live="${esc(activePet.id)}">👀 10s Free Peek</button>
+            </div>
+          </div>
+        ` : `
+          <div class="mp-live-top">
+            <span class="mp-live-badge">
+              <i class="mp-live-pulse"></i>
+              <span>${esc(activePet.camName.toUpperCase())} · 10-SEAT LIVE · <span class="js-sanctuary-clock">${esc(sanctuaryTimeNow())}</span></span>
+            </span>
+            <button type="button" class="mp-live-angle-btn" data-cycle-cam="1">Angle ↻</button>
+          </div>
+          <div class="mp-live-bottom">
+            <span class="mp-live-habit-pill">🐾 Habit now: ${esc(activePet.liveHabitNow)}</span>
+            <button type="button" class="mp-live-angle-btn" data-pod-purr="${esc(activePet.id)}">🔊 Mic</button>
+          </div>
+        `}
       </div>
 
-      <!-- 2 & 3. Shelter Food Drop + Bidirectional Exclusive Pod Group Chat -->
+      <!-- 2 & 3. 10-Seat Roster + Rotating Shelter Food Pool + Bidirectional Group Chat -->
       <div class="mp-chat-shell">
         <div class="mp-chat-head">
           <div>
-            <h2 class="mp-chat-title">@${esc(activeCat.handle)} · Pod Group Chat</h2>
-            <div class="mp-chat-sub">${esc(activeCat.name)}’s Habit Agent · ${esc(activeCat.caretaker)} · ${seatCount}/10 Co-Parents</div>
+            <h2 class="mp-chat-title">@${esc(activePet.handle)} · 10-Seat Family Group</h2>
+            <div class="mp-chat-sub">
+              ${st.filled}/10 Seats Bound · ${st.queueCount} Waiting · Monthly Rotating Drop to ${esc(activePet.shelter)}
+            </div>
           </div>
-          <button type="button" class="mp-food-badge" data-feed="${esc(activeCat.id)}">
-            ${rec ? `🥫 ${esc(rec.foodTitle)} ✓` : '🔓 Join $9.90/mo'}
+          <button type="button" class="mp-food-badge" data-feed="${esc(activePet.id)}">
+            ${st.myRec ? `Seat #${st.myRec.seatNo} · ${esc(st.myRec.foodTitle)} ✓` : st.isFull ? `10/10 Full (${st.queueCount} wait)` : `Claim #${st.firstOpenNo}/10`}
           </button>
         </div>
 
-        <!-- Direction 1 Proof: Active Parent-Shaped Care Habits synced to Shelter -->
+        ${render10SeatsGridHtml(activePet, st)}
+
+        ${st.myRec ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;background:var(--amber-bg);padding:7px 10px;border-radius:11px">
+            <span>🔄 Seat #${st.myRec.seatNo} auto-renews monthly (${st.queueCount} queued behind you).</span>
+            <button type="button" style="font-weight:800;color:var(--coral-deep)" data-skip-renewal="${esc(activePet.id)}">Skip Next Month →</button>
+          </div>
+        ` : ''}
+
+        <!-- Active Parent-Shaped Care Habits -->
         <div class="mp-rules-box">
-          <div class="mp-rules-label">📋 Parent-Shaped Care Rules Active at ${esc(activeCat.shelter)}</div>
+          <div class="mp-rules-label">📋 Parent-Shaped Care Habits Active at ${esc(activePet.shelter)}</div>
           <div class="mp-rules-list">
             ${rules.map((r) => `<span class="mp-rule-pill">✓ ${esc(r)}</span>`).join('')}
           </div>
@@ -1169,19 +1570,19 @@
 
         <!-- Group Chat Stream -->
         <div class="mp-chat-list" id="podChatList">
-          ${msgs.map((m, idx) => renderPodMessageHtml(activeCat, m, idx)).join('')}
+          ${msgs.map((m, idx) => renderPodMessageHtml(activePet, m, idx)).join('')}
         </div>
 
-        <!-- One-Tap Prompts to Experience Both Agent Directions -->
+        <!-- One-Tap Prompts for Both Agent Directions -->
         <div class="mp-prompt-row">
-          <button type="button" class="mp-prompt-chip" data-pod-prompt="Add 2 spoons of warm water to dinner so ${esc(activeCat.name)} drinks more">💧 +Warm water at dinner</button>
-          <button type="button" class="mp-prompt-chip" data-pod-prompt="Play 5 mins of feather wand after nap so ${esc(activeCat.name)} exercises">🪶 +5m feather-wand play</button>
-          <button type="button" class="mp-prompt-chip" data-pod-prompt="Move ${esc(activeCat.name)}'s fleece bed closer to the sunny window">☀️ Move bed to sunbeam</button>
-          <button type="button" class="mp-prompt-chip" data-pod-prompt="Long exhausting day at work today, how is ${esc(activeCat.name)} doing?">😮‍💨 Exhausted today — comfort me</button>
+          <button type="button" class="mp-prompt-chip" data-pod-prompt="Add warm water to dinner so ${esc(activePet.name)} stays hydrated">💧 +Warm water at dinner</button>
+          <button type="button" class="mp-prompt-chip" data-pod-prompt="Do 5 mins of active playtime after nap for ${esc(activePet.name)}">🎾 +5m afternoon play</button>
+          <button type="button" class="mp-prompt-chip" data-pod-prompt="Move ${esc(activePet.name)}'s bed into the sunny spot">☀️ Move bed to sunbeam</button>
+          <button type="button" class="mp-prompt-chip" data-pod-prompt="Exhausting day at work today, how is ${esc(activePet.name)}?">😮‍💨 Exhausted today — comfort me</button>
         </div>
 
-        <form class="mp-pod-form" id="podChatForm" data-pod-pet="${esc(activeCat.id)}">
-          <input type="text" name="msg" placeholder="Suggest a care habit change, or share your mood (EN / 中文)..." autocomplete="off" />
+        <form class="mp-pod-form" id="podChatForm" data-pod-pet="${esc(activePet.id)}">
+          <input type="text" name="msg" placeholder="Chat with the 10-seat pod, shape ${esc(activePet.name)}’s routine, or share your mood..." autocomplete="off" />
           <button type="submit" class="mp-pod-send">Send</button>
         </form>
       </div>
@@ -1200,10 +1601,17 @@
         </div>
       `
     }
+    if (m.kind === 'system') {
+      return `
+        <div class="mp-rotation-banner" style="margin:0;text-align:center;font-weight:700">
+          ${esc(m.text)}
+        </div>
+      `
+    }
     if (m.kind === 'parent') {
       return `
         <div class="mp-cmsg">
-          <span class="mp-cmsg-av-badge">POD</span>
+          <button type="button" class="mp-cmsg-av-badge" ${m.humanId ? `data-open-human="${esc(m.humanId)}"` : ''}>👤</button>
           <div class="mp-cmsg-bubble">
             <div class="mp-cmsg-sender">${esc(m.sender)}</div>
             <div>${esc(m.text)}</div>
@@ -1223,7 +1631,6 @@
         </div>
       `
     }
-    // Direction 2: Habit -> Emotional Value Card
     const audioKey = `pod_vo_${pet.id}_${idx}`
     return `
       <div class="mp-cmsg">
@@ -1234,7 +1641,7 @@
           ${m.photo ? `<img class="mp-chat-photo" src="${esc(m.photo)}" alt="${esc(pet.name)}" />` : ''}
           ${m.audioUrl ? `
             <button type="button" class="mp-audio-pill" data-chat-audio="${esc(m.audioUrl)}" data-chat-key="${esc(audioKey)}">
-              <span>🔊 ${esc(m.audioTag || 'Play Real Cat Purr')}</span>
+              <span>🔊 ${esc(m.audioTag || 'Play Real Sanctuary Audio')}</span>
             </button>
           ` : ''}
         </div>
@@ -1242,7 +1649,7 @@
     `
   }
 
-  // Bidirectional Agent Brain (Supports both English & Chinese parent messages!)
+  // Bidirectional Agent Brain (English & 中文)
   function handlePodUserMessage(petId, text) {
     const pet = getPet(petId)
     if (!state.podMsgs[pet.id]) state.podMsgs[pet.id] = []
@@ -1252,39 +1659,35 @@
 
     const lower = text.toLowerCase()
     const isCareDirective =
-      /water|drink|hydration|slow|bowl|dish|play|wand|toy|exercise|run|diet|weight|sun|window|bed|blanket|warm|brush|groom|snack|treat|pate|can|food|水|喝|慢食|碗|玩|逗猫|运动|减肥|晒|太阳|窗|窝|毯|梳毛|冻干|罐头|加餐|换|挪/.test(lower)
+      /water|drink|hydration|slow|bowl|dish|play|wand|ball|fetch|walk|toy|exercise|run|diet|weight|sun|window|bed|blanket|warm|brush|groom|snack|treat|pate|can|food|水|喝|慢食|碗|玩|逗|球|遛|运动|减肥|晒|太阳|窗|窝|毯|梳毛|冻干|罐头|加餐|换|挪/.test(lower)
 
     setTimeout(() => {
       if (isCareDirective) {
-        // Direction 1: Parent input -> Agent translates into Shelter Care Action & updates cat's real routine!
-        let shortRule = 'Custom parent care adjustment'
+        let shortRule = `Care tweak (by @${state.meHandle.split('.')[0]})`
         let outcome = ''
         if (/water|drink|hydration|水|喝/.test(lower)) {
-          shortRule = '+20ml warm water mixed into dinner'
-          outcome = `Agent synced your hydration request to ${pet.caretaker} → Added 2 spoons of 38°C warm water into ${pet.name}’s evening pate. ${pet.name} lapped up all the broth first before eating the meat—extra 25ml hydration logged!`
-        } else if (/play|wand|toy|exercise|run|玩|逗猫|运动|减肥/.test(lower)) {
-          shortRule = '5-min feather-wand play after afternoon nap'
-          outcome = `Agent scheduled a 5-min feather-wand session with ${pet.caretaker} → ${pet.name} did 7 energetic pounces after waking up, then trotted straight to ${pet.camName} looking super proud.`
+          shortRule = `+20ml warm water at dinner (by @${state.meHandle.split('.')[0]})`
+          outcome = `Agent synced your hydration note to ${pet.caretaker} → Mixed 38°C warm water into ${pet.name}’s evening meal. ${pet.name} drank every drop first before finishing the bowl!`
+        } else if (/play|wand|ball|fetch|walk|toy|exercise|run|玩|逗|球|遛|运动|减肥/.test(lower)) {
+          const game = pet.species === 'dog' ? 'courtyard ball-fetch' : 'feather-wand play'
+          shortRule = `5-min ${game} after nap (by @${state.meHandle.split('.')[0]})`
+          outcome = `Agent scheduled 5-min ${game} with ${pet.caretaker} → ${pet.name} did energetic zoomies after waking up and trotted over to ${pet.camName} beaming!`
         } else if (/sun|window|bed|blanket|warm|晒|太阳|窗|窝|毯|挪/.test(lower)) {
-          shortRule = 'Fleece bed moved into afternoon sunbeam spot'
-          outcome = `Agent notified ${pet.caretaker} → Moved ${pet.name}’s fleece pad right under the warm sunny window. Within 3 minutes ${pet.name} kneaded the blanket twice and curled into a warm loaf!`
+          shortRule = `Fleece bed moved into sunbeam (by @${state.meHandle.split('.')[0]})`
+          outcome = `Agent notified ${pet.caretaker} → Shifted ${pet.name}’s bed straight into the afternoon sunspot. Within 2 minutes ${pet.name} flopped down happily!`
         } else if (/slow|bowl|dish|慢食|碗/.test(lower)) {
-          shortRule = 'Ceramic slow-feeder bowl pacing'
-          outcome = `Agent updated feeding station for ${pet.caretaker} → Switched ${pet.name} to a shallow ceramic ridge dish. Eating pace slowed gently with zero gulping!`
-        } else if (/brush|groom|梳毛/.test(lower)) {
-          shortRule = 'Extra 3-min soft bristle brushing'
-          outcome = `Agent queued a gentle 3-min brushing with ${pet.caretaker} → ${pet.name} leaned both cheeks into the brush and purred at 42Hz the whole time.`
+          shortRule = `Slow-feeder dish pacing (by @${state.meHandle.split('.')[0]})`
+          outcome = `Agent updated meal station for ${pet.caretaker} → Switched ${pet.name} to a ridge slow-feeder dish. Mealtime stretched calmly with zero gulping!`
         } else {
-          shortRule = text.length > 34 ? text.slice(0, 32) + '…' : text
-          outcome = `Agent translated your note into Care Ticket for ${pet.caretaker} at ${pet.shelter} → Applied to ${pet.name}’s daily routine today and monitoring response on ${pet.camName}!`
+          const trimmed = text.length > 26 ? text.slice(0, 25) + '…' : text
+          shortRule = `${trimmed} (by @${state.meHandle.split('.')[0]})`
+          outcome = `Agent translated your message into a weekly Care Action for ${pet.caretaker} at ${pet.shelter} → Applied to ${pet.name}’s routine and tracked on ${pet.camName}!`
         }
 
         if (!state.careRules[pet.id]) state.careRules[pet.id] = []
-        if (!state.careRules[pet.id].includes(shortRule)) {
-          state.careRules[pet.id].unshift(shortRule)
-        }
+        state.careRules[pet.id].unshift(shortRule)
 
-        const ticketNo = Math.floor(215 + Math.random() * 70)
+        const ticketNo = Math.floor(220 + Math.random() * 75)
         state.podMsgs[pet.id].push({
           kind: 'action',
           code: `CARE ACTION #${ticketNo} · SYNCED TO ${pet.caretaker.toUpperCase()}`,
@@ -1295,30 +1698,53 @@
         if (state.tab === 'pod') renderPodView()
         toast(`Care rule synced to ${pet.caretaker} ✓`)
       } else {
-        // Direction 2: Cat's real observed habit -> Agent proactive emotional comfort + real purr audio!
         const habit = (pet.habits && pet.habits[0]) || pet.liveHabitNow
-        const comfortText = `Hearing you—long days take a lot out of you. Right before you messaged, ${pet.name} actually did his favorite sanctuary habit again: "${habit.toLowerCase()}." Zero rush, zero anxiety, completely safe in a warm room you helped build. Tap below to hear ${pet.name}’s real purr recording—let him carry half the stress tonight 💛`
+        const comfortText = `Hearing you—long days are heavy. Right before you wrote in, ${pet.name} was doing a signature sanctuary habit: "${habit.toLowerCase()}." Completely unhurried, safe, and well-fed because this 10-person pod has ${pet.name}’s back. Take a quiet breath tonight too 💛`
 
         state.podMsgs[pet.id].push({
           kind: 'emotion',
-          title: `FROM ${pet.name.toUpperCase()}’S REAL DAILY HABIT → FOR YOU`,
+          title: `FROM ${pet.name.toUpperCase()}’S REAL HABIT → FOR @${state.meHandle.toUpperCase()}`,
           text: comfortText,
           photo: pet.photo,
-          audioUrl: pet.purrUrl || '../web/audio/meow/sleep_purr.wav',
-          audioTag: `Play ${pet.name}’s Real Comfort Purr (3.6s)`,
+          audioUrl: pet.species === 'cat' ? (pet.purrUrl || '../web/audio/meow/sleep_purr.wav') : '',
+          audioTag: pet.species === 'cat' ? `Play ${pet.name}’s Real Comfort Purr (3.6s)` : '',
         })
         save()
         if (state.tab === 'pod') renderPodView()
-        playRealPetAudio(pet.id, {
-          key: 'auto_purr_' + Date.now(),
-          audioUrl: pet.purrUrl || '../web/audio/meow/sleep_purr.wav',
-          noOverlay: true,
-        })
+        if (pet.species === 'cat') {
+          playRealPetAudio(pet.id, {
+            key: 'auto_purr_' + Date.now(),
+            audioUrl: pet.purrUrl || '../web/audio/meow/sleep_purr.wav',
+            noOverlay: true,
+          })
+        }
       }
-    }, 520)
+    }, 500)
   }
 
-  // ── 6. BOTTOM SHEETS (Live Cam / Rescue Arc / Gallery / $9.90 3-in-1 Pod Unlock / Food Proofs) ──
+  // ── 7. SEAT ROTATION MECHANICS (CLAIM SEAT / WAITLIST / SKIP NEXT MONTH -> QUEUE SNATCHES SEAT!) ──
+  function simulateSkipNextMonth(petId) {
+    const pet = getPet(petId)
+    const rec = isFed(pet.id)
+    if (!rec) return
+    const droppedNo = rec.seatNo || 9
+    state.fed = state.fed.filter((f) => f.petId !== pet.id)
+    delete state.livePeek[pet.id]
+    state.snatchedByQueue[pet.id] = { seatNo: droppedNo, by: '@maya.ca (Queue #1)' }
+
+    if (!state.podMsgs[pet.id]) state.podMsgs[pet.id] = []
+    state.podMsgs[pet.id].push({
+      kind: 'system',
+      text: `🔄 Seat #${droppedNo} was not renewed for next month → Instantly claimed by Queue #1 (@maya.ca)!`,
+    })
+    save()
+    syncBottomPill()
+    if (state.tab === 'pod') renderPodView()
+    else if (state.tab === 'profile') renderPetProfileView(pet)
+    else renderToday()
+    toast(`Seat #${droppedNo} dropped → Snatched by Queue #1 (@maya.ca)!`)
+  }
+
   function openSheet(html) {
     document.getElementById('sheetContent').innerHTML = html
     document.getElementById('sheetBackdrop').classList.remove('hidden')
@@ -1330,29 +1756,189 @@
     document.getElementById('bottomSheet').classList.add('hidden')
   }
 
-  function openLiveCamSheet(petId) {
+  function openFeedSheet(petId) {
     const pet = getPet(petId)
-    const angles = pet.camAngles || [pet.photo]
-    const img = angles[camAngleIndex % angles.length]
-    const rec = isFed(pet.id)
-    openSheet(`
-      <h3 class="mp-sheet-h">@${esc(pet.handle)} · ${esc(pet.camName)}</h3>
-      <p class="mp-sheet-p">Live from ${esc(pet.shelter)} · <span class="js-sanctuary-clock">${esc(sanctuaryTimeNow())}</span></p>
-      <div class="mp-live-card" style="margin-bottom:12px">
-        <img src="${esc(img)}" alt="${esc(pet.name)} live cam" id="sheetLiveImg" />
-        <div class="mp-live-top">
-          <span class="mp-live-badge"><i class="mp-live-pulse"></i> LIVE SANCTUARY STREAM</span>
-          <button type="button" class="mp-live-angle-btn" data-sheet-angle="${esc(pet.id)}">Angle ↻</button>
+    state.petId = pet.id
+    save()
+    syncBottomPill()
+
+    const st = getSeatStatus(pet)
+    const foods = getFoodsForPet(pet)
+    if (!foods.some((f) => f.id === pickedFoodId)) pickedFoodId = foods[0].id
+    const chosen = foods.find((f) => f.id === pickedFoodId) || foods[0]
+
+    // Case A: All 10 Seats Full (and user isn't holding one) -> Waitlist Queue + Roommate Overflow + Demo Rotation!
+    if (st.isFull && !st.myRec) {
+      const mate = findOpenRoommate(pet.id)
+      const mateSt = getSeatStatus(mate)
+      const queued = isWaitlisted(pet.id)
+      openSheet(`
+        <h3 class="mp-sheet-h">@${esc(pet.handle)} · 10 / 10 Seats Full</h3>
+        <p class="mp-sheet-p">${st.queueCount} humans waiting · Unrenewed seats unlock on the 1st of next month</p>
+
+        ${render10SeatsGridHtml(pet, st)}
+
+        <div class="mp-rotation-banner">
+          <strong>🔄 Monthly Seat Rotation:</strong> Each pet binds max 10 people ($9.90/mo). The moment any of the 10 skips next month’s renewal, Queue #1 grabs their seat!
         </div>
-        <div class="mp-live-bottom">
-          <span class="mp-live-habit-pill">🐾 ${esc(pet.liveHabitNow)}</span>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button type="button" class="mp-cta-btn" data-join-queue="${esc(pet.id)}">
+            ${queued ? `✓ You’re #${st.queueCount} in Queue (Alert Active)` : `🔔 Join Seat Queue (#${st.queueCount + 1} in Line)`}
+          </button>
+          <button type="button" class="mp-btn-outline" style="width:100%;padding:11px" data-demo-drop10="${esc(pet.id)}">
+            ⚡ Demo: Simulate Seat #10 Skipping Next Month → Snatch It Now!
+          </button>
+          <button type="button" class="mp-btn-outline" style="width:100%;padding:11px;color:var(--coral-deep)" data-feed="${esc(mate.id)}">
+            Or grab open Seat #${mateSt.firstOpenNo}/10 on @${esc(mate.handle)} (${mateSt.left} left) →
+          </button>
+        </div>
+      `)
+      return
+    }
+
+    const seatNo = st.myRec ? st.myRec.seatNo : st.firstOpenNo || 9
+
+    openSheet(`
+      <h3 class="mp-sheet-h">${st.myRec ? `Your Seat #${seatNo}/10 on @${esc(pet.handle)}` : `Claim Seat #${seatNo}/10 · $9.90/mo`}</h3>
+      <p class="mp-sheet-p">Max 10 humans bound to ${esc(pet.name)} · Monthly rotating drop to ${esc(pet.shelter)}</p>
+
+      ${render10SeatsGridHtml(pet, st)}
+
+      <div class="mp-perks-strip">
+        <div class="mp-perk-pill"><span>📹</span>10-Seat Live</div>
+        <div class="mp-perk-pill"><span>🥫</span>Shelter Food</div>
+        <div class="mp-perk-pill"><span>💬</span>10-Seat Chat</div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;color:var(--ink-2);margin-bottom:7px">
+        Pick what physical food your monthly seat sends to ${esc(pet.shelter)}:
+      </div>
+      <div class="mp-food-row">
+        ${foods.map((f) => `
+          <button type="button" class="mp-food-card ${f.id === chosen.id ? 'sel' : ''}" data-pick-food="${esc(f.id)}" data-pet="${esc(pet.id)}">
+            <div style="font-size:22px;margin-bottom:3px">${f.emoji}</div>
+            <div style="font-size:12px;font-weight:800">${esc(f.title)}</div>
+            <div style="font-size:10.5px;color:var(--ink-3);margin-top:2px">${esc(f.note)}</div>
+          </button>
+        `).join('')}
+      </div>
+
+      <button type="button" class="mp-cta-btn" data-confirm-feed="${esc(pet.id)}" data-seat-no="${seatNo}">
+        ${st.myRec ? `Update Monthly Food to ${esc(chosen.title)} ✓` : `Claim Seat #${seatNo}/10 (${esc(chosen.title)}) · $9.90/mo`}
+      </button>
+      <div style="text-align:center;font-size:11px;color:var(--ink-3);margin-top:8px">
+        Keep renewing monthly to hold Seat #${seatNo}; unrenewed seats rotate to the waitlist (${st.queueCount} waiting) · DEMO
+      </div>
+    `)
+  }
+
+  function confirmFeed(petId, seatNo) {
+    const pet = getPet(petId)
+    const foods = getFoodsForPet(pet)
+    const chosen = foods.find((f) => f.id === pickedFoodId) || foods[0]
+    delete state.snatchedByQueue[pet.id]
+
+    const existing = isFed(pet.id)
+    if (existing) {
+      existing.foodTitle = chosen.title
+    } else {
+      state.fed.unshift({ petId: pet.id, foodTitle: chosen.title, seatNo: Number(seatNo) || 9 })
+    }
+
+    if (!state.podMsgs[pet.id]) state.podMsgs[pet.id] = []
+    state.podMsgs[pet.id].push({
+      kind: 'emotion',
+      title: `SEAT #${seatNo}/10 LOCKED · WELCOME @${state.meHandle.toUpperCase()}!`,
+      text: `You’re officially bound to Seat #${seatNo}/10! Exclusive Live Cam is unlocked and your ${chosen.title} is added to ${pet.shelter}’s monthly rotating food drop. Tell me anytime to adjust ${pet.name}’s daily care routine!`,
+      audioUrl: pet.species === 'cat' ? (pet.audioUrl || '../web/audio/meow/can_food.wav') : '',
+      audioTag: pet.species === 'cat' ? `Play ${pet.name}’s Real Welcome Meow` : '',
+    })
+
+    save()
+    closeSheet()
+    setView('pod', pet.id)
+    if (pet.species === 'cat') {
+      playRealPetAudio(pet.id, {
+        key: 'welcome_' + Date.now(),
+        audioUrl: pet.audioUrl || '../web/audio/meow/can_food.wav',
+        noOverlay: true,
+      })
+    }
+    toast(`Locked Seat #${seatNo}/10 on @${pet.handle}!`)
+  }
+
+  // Phase-1 Account Creation & Partner Sanctuary Policy Sheet
+  function openOnboardRuleSheet() {
+    openSheet(`
+      <h3 class="mp-sheet-h">Human × Cat × Dog Symbiosis</h3>
+      <p class="mp-sheet-p">How accounts work on Mewpono Phase 1</p>
+
+      <div class="mp-habit-box" style="background:var(--emerald-bg);color:#14492E">
+        <div class="mp-habit-title" style="color:#14492E">✅ 1. Human Accounts — Open to Everyone</div>
+        <form id="humanAccountForm" style="display:flex;flex-direction:column;gap:7px;margin-top:6px">
+          <input type="text" name="handle" value="${esc(state.meHandle)}" placeholder="Your @handle" style="padding:8px 11px;border-radius:10px;border:1px solid rgba(0,0,0,0.12);font-size:12.5px" required />
+          <input type="text" name="name" value="${esc(state.meName)}" placeholder="Your Name & City" style="padding:8px 11px;border-radius:10px;border:1px solid rgba(0,0,0,0.12);font-size:12.5px" required />
+          <button type="submit" class="mp-pod-send" style="align-self:flex-start">Save My Human Account ✓</button>
+        </form>
+      </div>
+
+      <div class="mp-habit-box" style="border:1px dashed rgba(43,33,30,0.22)">
+        <div class="mp-habit-title">🔒 2. Cat &amp; Dog Accounts — Partner Sanctuaries Only</div>
+        <div>
+          To guarantee <strong>100% real rescue animals, real live cameras, and real caretaker habit execution</strong>, Phase-1 Cat (🐱) &amp; Dog (🐶) accounts cannot be self-registered by the public—they are onboarded <strong>exclusively from founder-verified partner sanctuaries</strong>.
         </div>
       </div>
-      ${!pet.isGuestDog ? (
-        rec
-          ? `<button type="button" class="mp-cta-btn" data-go-pod="${esc(pet.id)}">💬 Discuss in @${esc(pet.id)} Pod Group Chat →</button>`
-          : `<button type="button" class="mp-cta-btn" data-feed="${esc(pet.id)}">Unlock Full Live + Food + Pod Chat · $9.90/mo</button>`
-      ) : `<button type="button" class="mp-cta-btn" data-open-account="${esc(pet.id)}">View @${esc(pet.handle)} Profile</button>`}
+    `)
+    const form = document.getElementById('humanAccountForm')
+    if (form) {
+      form.onsubmit = (e) => {
+        e.preventDefault()
+        state.meHandle = (form.handle.value || '').trim().replace(/^@/, '') || 'alex.austin'
+        state.meName = (form.name.value || '').trim() || 'Alex · Austin'
+        save()
+        syncHeaderMe()
+        closeSheet()
+        if (state.tab === 'cats') renderAccountsDirectory()
+        else if (state.tab === 'profile' && state.profileKind === 'human') renderHumanProfileView(getHuman('me'))
+        else renderToday()
+        toast(`Saved human account @${state.meHandle}!`)
+      }
+    }
+  }
+
+  function openLiveCamSheet(petId) {
+    const pet = getPet(petId)
+    const st = getSeatStatus(pet)
+    const angles = pet.camAngles || [pet.photo]
+    const img = angles[camAngleIndex % angles.length]
+    const unlocked = !!st.myRec || !!state.livePeek[pet.id]
+
+    openSheet(`
+      <h3 class="mp-sheet-h">@${esc(pet.handle)} · ${esc(pet.camName)}</h3>
+      <p class="mp-sheet-p">10-Seat Exclusive Live · ${esc(pet.shelter)} · <span class="js-sanctuary-clock">${esc(sanctuaryTimeNow())}</span></p>
+      <div class="mp-live-card" style="margin-bottom:12px">
+        <img src="${esc(img)}" alt="${esc(pet.name)} live cam" />
+        ${!unlocked ? `
+          <div class="mp-live-lock">
+            <div style="font-size:13px;font-weight:800">🔒 Reserved for ${esc(pet.name)}’s 10 Bound Seats</div>
+            <div style="font-size:11.5px;opacity:0.88">${st.filled}/10 seats bound ($9.90/mo) · ${st.queueCount} waiting</div>
+            <button type="button" class="mp-live-angle-btn" data-sheet-peek="${esc(pet.id)}">👀 Unlock 10s Free Preview</button>
+          </div>
+        ` : `
+          <div class="mp-live-top">
+            <span class="mp-live-badge"><i class="mp-live-pulse"></i> 10-SEAT LIVE STREAM</span>
+            <button type="button" class="mp-live-angle-btn" data-sheet-angle="${esc(pet.id)}">Angle ↻</button>
+          </div>
+          <div class="mp-live-bottom">
+            <span class="mp-live-habit-pill">🐾 ${esc(pet.liveHabitNow)}</span>
+          </div>
+        `}
+      </div>
+      ${st.myRec
+        ? `<button type="button" class="mp-cta-btn" data-go-pod="${esc(pet.id)}">💬 Open 10-Seat Group Chat (Seat #${st.myRec.seatNo}) →</button>`
+        : `<button type="button" class="mp-cta-btn" data-feed="${esc(pet.id)}">${st.isFull ? `10/10 Full · Join Waitlist (${st.queueCount})` : `Claim Seat #${st.firstOpenNo}/10 · $9.90/mo`}</button>`
+      }
     `)
   }
 
@@ -1360,13 +1946,13 @@
     const pet = getPet(petId)
     openSheet(`
       <h3 class="mp-sheet-h">Receipt dropped by ${esc(byName)}</h3>
-      <p class="mp-sheet-p">Unfiltered feeder camera snapshot · ${esc(pet.camStamp)}</p>
+      <p class="mp-sheet-p">Unfiltered sanctuary camera snapshot · ${esc(pet.camStamp)}</p>
       <div style="border-radius:18px;overflow:hidden;aspect-ratio:4/3.2;margin-bottom:13px">
         <img src="${esc(pet.camProof)}" alt="Raw cam proof" style="width:100%;height:100%;object-fit:cover;display:block" />
       </div>
       <div style="display:flex;gap:8px">
-        <button type="button" class="mp-btn-outline" style="flex:1" data-open-account="${esc(pet.id)}">View @${esc(pet.handle)}</button>
-        <button type="button" class="mp-btn-coral" style="flex:1.4" data-feed="${esc(pet.isGuestDog ? 'rusty' : pet.id)}">Join $9.90/mo Pod</button>
+        <button type="button" class="mp-btn-outline" style="flex:1" data-open-pet="${esc(pet.id)}">View @${esc(pet.handle)}</button>
+        <button type="button" class="mp-btn-coral" style="flex:1.4" data-feed="${esc(pet.id)}">View 10 Seats · $9.90</button>
       </div>
     `)
   }
@@ -1381,7 +1967,7 @@
       <div style="border-radius:18px;overflow:hidden;aspect-ratio:1/1;max-height:360px;margin-bottom:13px">
         <img src="${esc(item.img)}" alt="${esc(item.note)}" style="width:100%;height:100%;object-fit:cover;display:block" />
       </div>
-      <button type="button" class="mp-cta-btn" data-feed="${esc(pet.isGuestDog ? 'rusty' : pet.id)}">Join @${esc(pet.isGuestDog ? 'rusty' : pet.id)} Pod · $9.90/mo</button>
+      <button type="button" class="mp-cta-btn" data-feed="${esc(pet.id)}">Check @${esc(pet.id)}’s 10 Seats · $9.90/mo</button>
     `)
   }
 
@@ -1401,7 +1987,7 @@
       <p style="font-size:12.5px;line-height:1.48;color:var(--ink-2);background:var(--surface);padding:10px 12px;border-radius:14px;border:1px solid var(--line);margin:0 0 13px">
         ${esc(pet.vetSummary)}
       </p>
-      <button type="button" class="mp-cta-btn" data-feed="${esc(pet.isGuestDog ? 'rusty' : pet.id)}">Join $9.90/mo Pod (Live + Food + Chat)</button>
+      <button type="button" class="mp-cta-btn" data-feed="${esc(pet.id)}">Check 10-Seat Availability · $9.90/mo</button>
     `)
     const slider = document.getElementById('baSlider')
     if (slider) {
@@ -1413,92 +1999,21 @@
     }
   }
 
-  function openFeedSheet(petId) {
-    let pet = getPet(petId)
-    if (pet.isGuestDog) pet = PETS[0]
-    state.petId = pet.id
-    save()
-    syncBottomPill()
-
-    const rec = isFed(pet.id)
-    const seat = Math.min(10, pet.spotsFilled + (rec ? 0 : 1))
-    const chosen = FOODS.find((f) => f.id === pickedFoodId) || FOODS[0]
-
-    openSheet(`
-      <h3 class="mp-sheet-h">Join @${esc(pet.handle)}’s Pod · $9.90/mo</h3>
-      <p class="mp-sheet-p">Co-Parent Seat #${seat} of 10 at ${esc(pet.shelter)} · Cancel anytime (DEMO)</p>
-
-      <!-- The 3 Pillars of $9.90/mo -->
-      <div class="mp-perks-strip">
-        <div class="mp-perk-pill"><span>📹</span>24/7 Live Cam</div>
-        <div class="mp-perk-pill"><span>🥫</span>Shelter Food</div>
-        <div class="mp-perk-pill"><span>💬</span>Pod Group Chat</div>
-      </div>
-
-      <div style="font-size:11.5px;font-weight:800;color:var(--ink-2);margin-bottom:7px">
-        Pick what physical food your $9.90 sends to ${esc(pet.shelter)} this month:
-      </div>
-      <div class="mp-food-row">
-        ${FOODS.map((f) => `
-          <button type="button" class="mp-food-card ${f.id === chosen.id ? 'sel' : ''}" data-pick-food="${esc(f.id)}" data-pet="${esc(pet.id)}">
-            <div style="font-size:23px;margin-bottom:3px">${f.emoji}</div>
-            <div style="font-size:12px;font-weight:800">${esc(f.title)}</div>
-            <div style="font-size:10.5px;color:var(--ink-3);margin-top:2px">${esc(f.note)}</div>
-          </button>
-        `).join('')}
-      </div>
-
-      <button type="button" class="mp-cta-btn" data-confirm-feed="${esc(pet.id)}">
-        Send ${esc(chosen.title)} &amp; Enter Group Chat · $9.90/mo
-      </button>
-    `)
-  }
-
-  function confirmFeed(petId) {
-    const pet = getPet(petId)
-    const chosen = FOODS.find((f) => f.id === pickedFoodId) || FOODS[0]
-    const existing = isFed(pet.id)
-    if (existing) {
-      existing.foodTitle = chosen.title
-    } else {
-      state.fed.unshift({ petId: pet.id, foodTitle: chosen.title })
-    }
-
-    if (!state.podMsgs[pet.id]) state.podMsgs[pet.id] = []
-    state.podMsgs[pet.id].push({
-      kind: 'emotion',
-      title: `WELCOME TO @${pet.handle.toUpperCase()}’S POD!`,
-      text: `Your ${chosen.title} is queued for ${pet.shelter}’s monthly food drop! Tell me anytime if you want ${pet.caretaker} to tweak ${pet.name}’s bowl, water, or playtime—and I’ll keep sending you ${pet.name}’s real daily habits & purrs.`,
-      audioUrl: pet.audioUrl || '../web/audio/meow/can_food.wav',
-      audioTag: `Play ${pet.name}’s Real Welcome Meow`,
-    })
-
-    save()
-    closeSheet()
-    setView('pod', pet.id)
-    playRealPetAudio(pet.id, {
-      key: 'welcome_' + Date.now(),
-      audioUrl: pet.audioUrl || '../web/audio/meow/can_food.wav',
-      noOverlay: true,
-    })
-    toast(`Joined @${pet.handle} Pod! Live + ${chosen.title} + Group Chat active`)
-  }
-
   function openDropProofSheet() {
     openSheet(`
-      <h3 class="mp-sheet-h">Monthly Shelter Food Unboxing</h3>
-      <p class="mp-sheet-p">100% physical cans &amp; kibble shipped straight to sanctuaries · 0% personal cash</p>
+      <h3 class="mp-sheet-h">Monthly Rotating Shelter Food Drops</h3>
+      <p class="mp-sheet-p">Each pet’s 10 seats ($9.90/mo) pool into monthly physical food shipments to partner sanctuaries · 0% personal cash</p>
       <div style="position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;margin-bottom:11px">
         <img src="./demo/series/jule-06.jpg" style="width:100%;height:100%;object-fit:cover;display:block" alt="Unboxed food batch" />
-        <div class="mp-hand-placard">Hangzhou Haven · Dec 2026 ✓</div>
+        <div class="mp-hand-placard">Hangzhou Partner Haven · Dec 2026 ✓</div>
       </div>
       <p style="font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:0">
-        264 duck wet cans, 22 salmon kibble bags &amp; 18 dewormers unboxed with handwritten date placards on camera.
+        264 wet cans, 22 kibble bags &amp; 18 shields unboxed with handwritten date placards on camera.
       </p>
     `)
   }
 
-  // ── 7. EVENT BINDINGS ──
+  // ── 8. EVENT BINDINGS ──
   function bind() {
     document.querySelectorAll('[data-tab]').forEach((b) => {
       b.onclick = () => setView(b.getAttribute('data-tab'))
@@ -1509,13 +2024,18 @@
       setView('today')
     }
 
+    document.getElementById('openMeAccountBtn').onclick = () => {
+      setView('profile', null, { humanId: 'me' })
+    }
+
+    document.getElementById('openOnboardRuleBtn').onclick = openOnboardRuleSheet
+
     document.getElementById('stickyFeedBtn').onclick = () => {
       const pet = getPet(state.petId)
-      const target = pet.isGuestDog ? PETS[0] : pet
-      if (isFed(target.id)) {
-        setView('pod', target.id)
+      if (isFed(pet.id)) {
+        setView('pod', pet.id)
       } else {
-        openFeedSheet(target.id)
+        openFeedSheet(pet.id)
       }
     }
 
@@ -1525,10 +2045,10 @@
 
     document.getElementById('openCreditsBtn').onclick = () => {
       openSheet(`
-        <h3 class="mp-sheet-h">100% Real Photos &amp; Real Cat Audio</h3>
-        <p class="mp-sheet-p">Zero AI pet images, zero robotic browser TTS. Open-licensed &amp; own archives:</p>
-        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink-2);margin-bottom:10px">
-          ${PETS.map((p) => `<div><strong>@${esc(p.handle)}</strong> — ${esc(p.license)}</div>`).join('')}
+        <h3 class="mp-sheet-h">100% Real Partner-Sanctuary Demo Assets</h3>
+        <p class="mp-sheet-p">Zero AI pet imagery, zero robotic TTS. Open-licensed &amp; own real archives:</p>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink-2);margin-bottom:10px">
+          ${PETS.map((p) => `<div><strong>@${esc(p.handle)}</strong> (${p.species}) — ${esc(p.license)}</div>`).join('')}
           <div><strong>Cat Vocalizations</strong> — Real Mixkit Free-License Cat Meow &amp; Purr Recordings</div>
         </div>
       `)
@@ -1542,10 +2062,31 @@
     }
 
     document.addEventListener('click', (e) => {
-      const acct = e.target.closest('[data-open-account]')
-      if (acct) {
+      const openPet = e.target.closest('[data-open-pet]')
+      if (openPet) {
         closeSheet()
-        setView('profile', acct.getAttribute('data-open-account'))
+        setView('profile', openPet.getAttribute('data-open-pet'))
+        return
+      }
+
+      const openHuman = e.target.closest('[data-open-human]')
+      if (openHuman) {
+        closeSheet()
+        setView('profile', null, { humanId: openHuman.getAttribute('data-open-human') })
+        return
+      }
+
+      const dirF = e.target.closest('[data-dir-filter]')
+      if (dirF) {
+        state.dirFilter = dirF.getAttribute('data-dir-filter')
+        save()
+        renderAccountsDirectory()
+        return
+      }
+
+      const onboard = e.target.closest('[data-open-onboard]')
+      if (onboard) {
+        openOnboardRuleSheet()
         return
       }
 
@@ -1571,7 +2112,53 @@
       const switchPod = e.target.closest('[data-switch-pod]')
       if (switchPod) {
         camAngleIndex = 0
-        setView('pod', switchPod.getAttribute('data-switch-pod'), true)
+        setView('pod', switchPod.getAttribute('data-switch-pod'), { skipScroll: true })
+        return
+      }
+
+      const peekLive = e.target.closest('[data-peek-live]')
+      if (peekLive) {
+        const pid = peekLive.getAttribute('data-peek-live')
+        state.livePeek[pid] = true
+        save()
+        renderPodView()
+        toast('Unlocked 10s Live Preview — claim a seat for 24/7 access!')
+        return
+      }
+
+      const sheetPeek = e.target.closest('[data-sheet-peek]')
+      if (sheetPeek) {
+        const pid = sheetPeek.getAttribute('data-sheet-peek')
+        state.livePeek[pid] = true
+        save()
+        openLiveCamSheet(pid)
+        return
+      }
+
+      const skipRen = e.target.closest('[data-skip-renewal]')
+      if (skipRen) {
+        simulateSkipNextMonth(skipRen.getAttribute('data-skip-renewal'))
+        return
+      }
+
+      const joinQ = e.target.closest('[data-join-queue]')
+      if (joinQ) {
+        const pid = joinQ.getAttribute('data-join-queue')
+        if (!state.waitlist.includes(pid)) state.waitlist.push(pid)
+        save()
+        openFeedSheet(pid)
+        syncBottomPill()
+        toast('Added to seat queue! We alert you the second someone skips renewal.')
+        return
+      }
+
+      const drop10 = e.target.closest('[data-demo-drop10]')
+      if (drop10) {
+        const pid = drop10.getAttribute('data-demo-drop10')
+        state.openedSlot10[pid] = true
+        save()
+        openFeedSheet(pid)
+        toast('Seat #10 didn’t renew — grab Seat #10 before Queue #2!')
         return
       }
 
@@ -1682,7 +2269,7 @@
 
       const confirm = e.target.closest('[data-confirm-feed]')
       if (confirm) {
-        confirmFeed(confirm.getAttribute('data-confirm-feed'))
+        confirmFeed(confirm.getAttribute('data-confirm-feed'), confirm.getAttribute('data-seat-no'))
       }
     })
 
@@ -1713,7 +2300,7 @@
       state.replies[petId].push({
         petId: pet.id,
         text: isFed(petId)
-          ? 'Wait—you’re in my Pod! Everyone else be quiet, my co-parent is always right.'
+          ? `Wait—@${state.meHandle.split('.')[0]} holds one of my 10 seats! Everyone listen to my co-parent.`
           : pet.clapbacks[state.replies[petId].length % pet.clapbacks.length],
       })
       save()
@@ -1733,7 +2320,7 @@
               state.petId = id
               syncBottomPill()
               document.querySelectorAll('.mp-pet-chip').forEach((c) => {
-                c.classList.toggle('active', c.getAttribute('data-open-account') === id)
+                c.classList.toggle('active', c.getAttribute('data-open-pet') === id)
               })
             }
             break
@@ -1751,22 +2338,27 @@
   }
 
   function bootFromHash() {
+    syncHeaderMe()
     const h = (window.location.hash || '').trim()
     if (h.startsWith('#cat=') || h.startsWith('#pet=')) {
       const target = decodeURIComponent(h.split('=')[1] || '')
-      const pet = getPet(target)
-      setView('profile', pet.id, true)
+      setView('profile', getPet(target).id, { skipScroll: true })
       return
     }
-    if (h === '#cats') {
-      setView('cats', null, true)
+    if (h.startsWith('#human=')) {
+      const target = decodeURIComponent(h.split('=')[1] || '')
+      setView('profile', null, { humanId: target, skipScroll: true })
+      return
+    }
+    if (h === '#accounts' || h === '#cats') {
+      setView('cats', null, { skipScroll: true })
       return
     }
     if (h === '#pod') {
-      setView('pod', null, true)
+      setView('pod', null, { skipScroll: true })
       return
     }
-    setView(state.tab || 'today', state.petId, true)
+    setView(state.tab || 'today', state.petId, { skipScroll: true })
   }
 
   window.addEventListener('hashchange', bootFromHash)
