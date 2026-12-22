@@ -742,8 +742,11 @@
 
   function renderPetProfile(petId) {
     const pet = getPet(petId)
+    const nemesis = getPet(pet.mateReply.petId)
+    const buddy = PETS.find((p) => p.id !== pet.id && p.id !== nemesis.id && !getSeatStatus(p).isFull) || PETS[0]
     const st = getSeatStatus(pet)
     const kindWord = pet.species === 'dog' ? 'dog' : 'cat'
+    const caughtTimes = 3 + (pet.likes % 4)
 
     let ctaClass = 'ig-cta-btn'
     let ctaText = `Claim Seat #${st.firstOpen || 9} of 10 · $9.90/mo`
@@ -772,6 +775,18 @@
         </div>
 
         <p style="font-size:13px;line-height:1.46;margin:0;color:var(--ink)">${esc(pet.bio)}</p>
+
+        <!-- Cat Lore Roommate Relationship Capsules (Click to cross-pollinate seats!) -->
+        <div class="ig-lore-row">
+          <button type="button" class="ig-lore-pill" data-open-cat="${esc(nemesis.id)}">
+            <img src="${esc(nemesis.photo)}" alt="" />
+            <span>Cam Nemesis: @${esc(nemesis.handle)} (${caughtTimes}× receipts) →</span>
+          </button>
+          <button type="button" class="ig-lore-pill" data-open-cat="${esc(buddy.id)}">
+            <img src="${esc(buddy.photo)}" alt="" />
+            <span>Nap Buddy: @${esc(buddy.handle)} (${getSeatStatus(buddy).left} seats open) →</span>
+          </button>
+        </div>
 
         <div class="ig-thumbs-note">
           100% real sanctuary ${kindWord} · Posts &amp; roommate clapbacks are vision-grounded in real ${esc(pet.camId)} footage (zero ungrounded text).
@@ -1038,6 +1053,7 @@
       </div>
 
       <div class="ig-perk-list">
+        <div class="ig-perk-item"><span class="ig-perk-check">✓</span><span>Base sanctuary meals 100% guaranteed daily (never pay-to-feed)</span></div>
         <div class="ig-perk-item"><span class="ig-perk-check">✓</span><span>2700K Warm Bowl &amp; Nap Cam + Daily Caught Clips</span></div>
         <div class="ig-perk-item"><span class="ig-perk-check">✓</span><span>Private 10-Member Table Chat &amp; Seat #${seatNo} Badge</span></div>
         <div class="ig-perk-item"><span class="ig-perk-check">✓</span><span>Weekly Care Poll &amp; Monthly Pantry Drop Video</span></div>

@@ -585,6 +585,42 @@ html[data-theme="night"] .ig-jury-btn.voted-guilty {
   white-space: nowrap;
 }
 
+/* Cat Lore Roommate Relationship Pills on Profile (Reddit Fandom Wiki Hook) */
+.ig-lore-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+
+.ig-lore-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-strong);
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.ig-lore-pill img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ig-lore-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Verified Indoor Sanctuary Trust Pill (Reddit r/HelloStreetCat Safety Anchor) */
 .ig-indoor-pill {
   display: inline-flex;
