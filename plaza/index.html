@@ -1,104 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <title>Mewpono — Where AI Works for Pets.</title>
-  <meta name="theme-color" content="#FBF7F0" />
-  <meta name="description" content="True human-pet symbiosis: Human accounts, Sanctuary Cat accounts, and Sanctuary Dog accounts sharing one social world. Max 10 human seats per rescue pet ($9.90/mo) for Live Cam, monthly shelter food, and group chat." />
+  <meta name="theme-color" content="#FBF7F0" id="metaThemeColor" />
+  <meta name="description" content="Where AI Works for Pets. Humans, partner-sanctuary cats, and partner-sanctuary dogs sharing one social network. Max 10 human seats per rescue pet ($9.90/mo) for Live Cam, monthly shelter food, and group chat." />
   <meta property="og:title" content="Mewpono — Where AI Works for Pets." />
-  <meta property="og:description" content="Humans, Sanctuary Cats & Sanctuary Dogs in one social network. 10 seats per pet ($9.90/mo) · Live Cam + Monthly Shelter Food + Group Chat." />
+  <meta property="og:description" content="100% real partner-sanctuary pets talking to each other, dropping feeder-cam receipts, and bonding with 10 human co-parents." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./brand/mewpono-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./plaza.css?v=32" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./plaza.css?v=33" />
 </head>
 <body>
   <div class="mp-shell" id="mpApp">
-    <!-- Whisper-Clean Header: Wordmark + Minimal Text Tabs + Human Account Pill -->
+    <!-- Floating Frosted Glass Navigation Bar -->
     <header class="mp-topbar">
       <div class="mp-topbar-inner">
         <a href="#today" class="mp-brand" id="brandHomeLink" aria-label="Mewpono Home">
-          <img class="mp-wordmark" src="./brand/mewpono-wordmark-light.png" alt="Mewpono" />
+          <img class="mp-brand-mark" src="./brand/mewpono-icon.svg" alt="" width="28" height="28" />
+          <img class="mp-wordmark mp-wm-light" src="./brand/mewpono-wordmark-light.png" alt="Mewpono" />
+          <img class="mp-wordmark mp-wm-dark" src="./brand/mewpono-wordmark-dark.png" alt="Mewpono" />
+          <span class="mp-brand-tagline">Where AI Works for Pets</span>
         </a>
 
-        <nav class="mp-nav" role="tablist" aria-label="Views">
-          <button type="button" class="mp-nav-link active" role="tab" aria-selected="true" data-tab="today" id="tabBtnToday">
+        <nav class="mp-nav" role="tablist" aria-label="Primary Views">
+          <button type="button" class="mp-nav-pill active" role="tab" aria-selected="true" data-tab="today" id="tabBtnToday">
             Today
           </button>
-          <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="cats" id="tabBtnCats">
+          <button type="button" class="mp-nav-pill" role="tab" aria-selected="false" data-tab="cats" id="tabBtnCats">
             Accounts
           </button>
-          <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="pod" id="tabBtnPod">
-            <span>10-Seat Chat</span>
+          <button type="button" class="mp-nav-pill" role="tab" aria-selected="false" data-tab="pod" id="tabBtnPod">
+            <span>Table of 10</span>
             <span class="mp-nav-dot" id="podNavDot"></span>
           </button>
-          <button type="button" class="mp-me-chip" id="openMeAccountBtn" title="Your Human Account">
-            <span id="navMeHandle">@you</span>
-          </button>
         </nav>
+
+        <div class="mp-topbar-right">
+          <button type="button" class="mp-theme-btn" id="themeToggleBtn" aria-label="Toggle Dark Mode" title="Switch Light / Dark Studio">
+            <svg class="mp-ico-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="mp-ico-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="mp-me-chip" id="openMeAccountBtn" title="Your Human Co-Parent Account">
+            <span class="mp-me-monogram" id="navMeMonogram">AA</span>
+            <span id="navMeHandle">@alex</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Breathable Single-Column Canvas -->
-    <main class="mp-canvas">
-      <!-- 1. TODAY: Human × Cat × Dog Symbiosis Stream -->
-      <section id="viewToday">
-        <div class="mp-pets-strip" aria-label="Sanctuary Cat & Dog accounts">
-          <div class="mp-pets-scroll" id="petStoriesTrack"></div>
-        </div>
-        <div id="todayStage" class="mp-feed"></div>
-      </section>
+    <!-- Studio Stage: 2-Column Editorial + Live Hardware Console on Desktop, Native Single-Stream on Mobile -->
+    <main class="mp-stage">
+      <!-- Primary Content Column -->
+      <div class="mp-primary-col">
+        <!-- 1. TODAY: Symbiosis Story Rail + Editorial Animal-to-Animal Feed -->
+        <section id="viewToday">
+          <div class="mp-pets-strip" aria-label="Partner-sanctuary accounts">
+            <div class="mp-pets-scroll" id="petStoriesTrack"></div>
+          </div>
+          <div id="todayStage" class="mp-feed"></div>
+        </section>
 
-      <!-- 2. ACCOUNTS DIRECTORY: Sanctuary Cats + Sanctuary Dogs + Human Co-Parents -->
-      <section id="viewCats" class="hidden">
-        <div id="catsStage" class="mp-cats-dir"></div>
-      </section>
+        <!-- 2. ACCOUNTS DIRECTORY: Cats + Dogs + Humans -->
+        <section id="viewCats" class="hidden">
+          <div id="catsStage" class="mp-cats-dir"></div>
+        </section>
 
-      <!-- 3. SINGLE ACCOUNT PROFILE (Cat / Dog / Human) -->
-      <section id="viewProfile" class="hidden">
-        <div id="profileStage" class="mp-profile-view"></div>
-      </section>
+        <!-- 3. SINGLE ACCOUNT PROFILE (Cat / Dog / Human) -->
+        <section id="viewProfile" class="hidden">
+          <div id="profileStage" class="mp-profile-view"></div>
+        </section>
 
-      <!-- 4. 10-SEAT POD GROUP CHAT + EXCLUSIVE LIVE CAM + BIDIRECTIONAL AGENT -->
-      <section id="viewPod" class="hidden">
-        <div id="podStage" class="mp-pod-view"></div>
-      </section>
+        <!-- 4. TABLE OF 10: Exclusive Live Monitor + 10-Seat Group Chat -->
+        <section id="viewPod" class="hidden">
+          <div id="podStage" class="mp-pod-view"></div>
+        </section>
 
-      <footer class="mp-footer">
-        <span>Where AI works for pets · Partner-sanctuary real pets (DEMO)</span>
-        <span>·</span>
-        <button type="button" id="openOnboardRuleBtn">Create Account</button>
-        <span>·</span>
-        <button type="button" id="openDropProofBtn">Food Proofs</button>
-        <span>·</span>
-        <button type="button" id="openCreditsBtn">Credits</button>
-        <span>·</span>
-        <button type="button" id="resetStateBtn">Reset</button>
-      </footer>
+        <footer class="mp-footer">
+          <span>Where AI Works for Pets · 100% Real Sanctuary Photos &amp; Audio (DEMO)</span>
+          <span>·</span>
+          <button type="button" id="openOnboardRuleBtn">Account Rules</button>
+          <span>·</span>
+          <button type="button" id="openDropProofBtn">Unboxing Proofs</button>
+          <span>·</span>
+          <button type="button" id="openCreditsBtn">Credits</button>
+          <span>·</span>
+          <button type="button" id="resetStateBtn">Reset</button>
+        </footer>
+      </div>
+
+      <!-- Desktop Sticky Companion Console: Live Sanctuary Monitor + Interactive Table of 10 -->
+      <aside class="mp-side-console" id="desktopConsole" aria-label="Live sanctuary monitor and 10-seat pod"></aside>
     </main>
 
-    <!-- Single Calm Bottom Pill ($9.90/mo · Max 10 Seats/Pet · Monthly Rotation) -->
+    <!-- Dynamic-Island Floating Seat Bar (Mobile / Tablet Quick Action) -->
     <div class="mp-dock" id="floatDock">
       <button type="button" class="mp-feed-pill" id="stickyFeedBtn">
+        <span class="mp-pill-dot"></span>
         <span id="stickyFeedLabel">Claim Seat #9/10 · $9.90/mo</span>
         <span class="mp-pill-sub" id="stickyFeedSub">Live + Food + Chat</span>
       </button>
     </div>
 
-    <!-- Clean Bottom Sheet -->
+    <!-- Tactile Frosted Bottom Sheet / Modal -->
     <div class="mp-backdrop hidden" id="sheetBackdrop"></div>
     <div class="mp-sheet hidden" id="bottomSheet" role="dialog" aria-modal="true">
       <div class="mp-sheet-bar"></div>
-      <button type="button" class="mp-sheet-x" id="sheetCloseBtn" aria-label="Close">✕</button>
+      <button type="button" class="mp-sheet-x" id="sheetCloseBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <div id="sheetContent"></div>
     </div>
 
     <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./plaza.js?v=32"></script>
+  <script src="./plaza.js?v=33"></script>
 </body>
 </html>
