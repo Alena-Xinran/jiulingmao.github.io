@@ -1,5 +1,4 @@
-/* Mewpono v30 — Zero-Noise Animal-to-Animal Social Feed
-   100% Real Sanctuary Pets · Ultra-Short Headlines · Direct Pet-to-Pet Banter */
+/* Mewpono v31 — Ultra-Clean Animal Social + Visible @Cat Accounts + Real Cat Audio + Bidirectional $9.90 Pod Group Chat */
 
 :root {
   --bg: #FBF7F0;
@@ -10,7 +9,10 @@
   --ink-3: #9A8C85;
   --coral: #FF7A70;
   --coral-deep: #E55B50;
-  --line: rgba(43, 33, 30, 0.07);
+  --emerald: #199A5E;
+  --emerald-bg: #EAF8F0;
+  --amber-bg: #FFF6E8;
+  --line: rgba(43, 33, 30, 0.075);
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
   --font-hand: 'Caveat', cursive;
@@ -55,24 +57,25 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 96px;
+  padding-bottom: 98px;
 }
 
-/* ── 1. Whisper-Clean Header (No Double Icons, No Pill-in-Pill Box) ── */
+/* ── 1. Whisper-Clean Header ── */
 .mp-topbar {
   position: sticky;
   top: 0;
   z-index: 40;
   width: 100%;
-  background: rgba(251, 247, 240, 0.9);
+  background: rgba(251, 247, 240, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(43, 33, 30, 0.04);
 }
 
 .mp-topbar-inner {
-  max-width: 480px;
+  max-width: 492px;
   margin: 0 auto;
-  padding: 14px 18px 10px;
+  padding: 13px 18px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -93,12 +96,12 @@ body {
 .mp-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .mp-nav-link {
   position: relative;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-3);
   padding: 4px 0;
@@ -134,22 +137,22 @@ body {
 /* ── 2. Breathable Single Column ── */
 .mp-canvas {
   width: 100%;
-  max-width: 480px;
+  max-width: 492px;
   min-width: 0;
   margin: 0 auto;
   padding: 0 16px;
 }
 
-/* ── 3. Pet Avatar Strip ── */
+/* ── 3. Cat Account Avatar Strip (Tapping Opens Cat's @Account!) ── */
 .mp-pets-strip {
   width: 100%;
   overflow: hidden;
-  padding: 6px 0 14px;
+  padding: 10px 0 14px;
 }
 
 .mp-pets-scroll {
   display: flex;
-  gap: 14px;
+  gap: 13px;
   overflow-x: auto;
   padding: 2px 2px 4px;
   scrollbar-width: none;
@@ -163,24 +166,25 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
-  width: 56px;
+  width: 62px;
 }
 
 .mp-pet-ring {
+  position: relative;
   width: 54px;
   height: 54px;
   border-radius: 50%;
   padding: 2px;
-  background: transparent;
-  border: 1.5px solid rgba(43, 33, 30, 0.12);
+  border: 1.8px solid rgba(43, 33, 30, 0.15);
   transition: transform 0.16s ease, border-color 0.16s ease;
 }
 
-.mp-pet-chip.active .mp-pet-ring {
-  border: 2.5px solid var(--coral);
-  transform: scale(1.05);
+.mp-pet-chip.active .mp-pet-ring,
+.mp-pet-chip:hover .mp-pet-ring {
+  border: 2.4px solid var(--coral);
+  transform: scale(1.04);
 }
 
 .mp-pet-ring img {
@@ -191,22 +195,32 @@ body {
   display: block;
 }
 
+.mp-live-pip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 2px solid var(--bg);
+}
+
 .mp-pet-label {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
-.mp-pet-chip.active .mp-pet-label {
+  font-size: 11px;
+  font-weight: 700;
   color: var(--ink);
-  font-weight: 800;
+  max-width: 62px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* ── 4. Ultra-Minimal Pet Card (Zero Badge Clutter) ── */
+/* ── 4. Minimal Pet Card with Visible @Account Header ── */
 .mp-feed {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 26px;
 }
 
 .mp-post {
@@ -219,23 +233,88 @@ body {
 
 .mp-post-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  padding: 0 4px 10px;
+  padding: 0 2px 11px;
+  gap: 10px;
+}
+
+.mp-acct-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-width: 0;
+}
+
+.mp-acct-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 122, 112, 0.55);
+  flex-shrink: 0;
+}
+
+.mp-acct-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mp-acct-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .mp-post-name {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--ink);
   margin: 0;
   letter-spacing: -0.01em;
 }
 
-.mp-post-time {
+.mp-acct-handle {
   font-size: 12px;
+  font-weight: 600;
   color: var(--ink-3);
+}
+
+.mp-acct-sub {
+  font-size: 11px;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mp-live-dot-sm {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+}
+
+.mp-acct-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--bg);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mp-acct-pill:hover {
+  background: var(--soft-bg);
+  color: var(--ink);
 }
 
 /* Clean Unobstructed Real Photo */
@@ -243,7 +322,7 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 410px;
+  max-height: 416px;
   border-radius: 20px;
   overflow: hidden;
   background: #231B18;
@@ -256,22 +335,26 @@ body {
   display: block;
 }
 
-/* Only ONE quiet circular sound icon in the corner — zero text HUD clutter */
+/* Corner Real Cat Mic Button (Plays 100% Real Cat Meow/Purr WAV + Waveform) */
 .mp-sound-dot {
   position: absolute;
   right: 12px;
   bottom: 12px;
   z-index: 4;
-  width: 34px;
   height: 34px;
-  border-radius: 50%;
-  background: rgba(28, 21, 18, 0.48);
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(28, 21, 18, 0.56);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #fff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
   transition: transform 0.14s ease, background 0.16s ease;
 }
 
@@ -279,10 +362,37 @@ body {
   background: var(--coral);
 }
 
+.mp-wave-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.mp-sound-dot.playing .mp-wave-bars {
+  display: inline-flex;
+}
+
+.mp-wave-bars i {
+  width: 2px;
+  background: #fff;
+  border-radius: 2px;
+  animation: mpWave 0.6s ease-in-out infinite alternate;
+}
+
+.mp-wave-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.mp-wave-bars i:nth-child(2) { height: 11px; animation-delay: 0.15s; }
+.mp-wave-bars i:nth-child(3) { height: 7px; animation-delay: 0.3s; }
+
+@keyframes mpWave {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1.1); }
+}
+
 .mp-vo-toast {
   position: absolute;
-  left: 14px;
-  right: 54px;
+  left: 12px;
+  right: 88px;
   bottom: 12px;
   z-index: 4;
   pointer-events: none;
@@ -298,35 +408,42 @@ body {
 
 .mp-vo-toast span {
   display: inline-block;
-  background: rgba(24, 18, 16, 0.8);
+  background: rgba(24, 18, 16, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #FFFDF9;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.38;
-  padding: 6px 11px;
-  border-radius: 12px;
+  padding: 7px 11px;
+  border-radius: 13px;
 }
 
-/* ── Short, Punchy Post Headline (4–7 Words Max!) ── */
+.mp-vo-tag {
+  font-style: normal;
+  font-weight: 800;
+  color: #FFB4AE;
+  margin-right: 4px;
+}
+
+/* ── Short, Punchy Post Headline ── */
 .mp-headline {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 19.5px;
   font-weight: 600;
   line-height: 1.28;
   color: var(--ink);
-  margin: 14px 4px 12px;
+  margin: 13px 4px 11px;
   letter-spacing: -0.015em;
 }
 
-/* ── Centerpiece: Animal-to-Animal Chat Thread ── */
+/* ── Animal-to-Animal Chat Thread ── */
 .mp-thread {
   margin: 0 4px;
-  padding-top: 12px;
+  padding-top: 11px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 }
 
 .mp-msg {
@@ -376,10 +493,9 @@ body {
 .mp-msg-line strong {
   color: var(--ink);
   font-weight: 700;
-  margin-right: 6px;
+  margin-right: 5px;
 }
 
-/* Inline Roommate Cam-Proof Thumbnail (Bella drops the bowl-cam receipt!) */
 .mp-cam-thumb {
   position: relative;
   width: 48px;
@@ -416,7 +532,6 @@ body {
   border-radius: 3px;
 }
 
-/* Quiet Subtle Footer Inside Card */
 .mp-card-foot {
   display: flex;
   align-items: center;
@@ -428,7 +543,7 @@ body {
 .mp-foot-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-3);
@@ -457,7 +572,7 @@ body {
 
 .mp-quick-input {
   flex: 1;
-  max-width: 220px;
+  max-width: 210px;
   display: flex;
   align-items: center;
   background: var(--bg);
@@ -478,12 +593,639 @@ body {
   color: var(--ink-3);
 }
 
-/* ── 5. Single Calm Floating Pill ── */
+/* ── 5. CATS DIRECTORY & SINGLE-CAT @ACCOUNT PAGE ── */
+.mp-cats-dir {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-dir-intro {
+  padding: 2px 4px 6px;
+}
+
+.mp-dir-intro h2 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin: 0 0 4px;
+}
+
+.mp-dir-intro p {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.mp-dir-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-dir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mp-dir-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mp-dir-thumbs img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.mp-profile-view {
+  padding-top: 10px;
+}
+
+.mp-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 12px;
+}
+
+.mp-back-btn {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mp-prof-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.mp-prof-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mp-prof-avatar-btn {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2.5px solid var(--coral);
+  flex-shrink: 0;
+}
+
+.mp-prof-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-prof-live-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  background: var(--emerald);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+
+.mp-prof-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mp-prof-handle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--coral-deep);
+  margin-top: 1px;
+}
+
+.mp-prof-stats {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 7px;
+}
+
+.mp-prof-stats strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.mp-prof-bio {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 13px 0 11px;
+}
+
+.mp-habit-box {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 13px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.mp-habit-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+}
+
+.mp-prof-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-btn-coral {
+  flex: 1;
+  background: var(--coral);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 11px 14px;
+  border-radius: 999px;
+  text-align: center;
+}
+
+.mp-btn-outline {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 10px 13px;
+  border-radius: 999px;
+}
+
+.mp-grid-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 4px 4px 10px;
+}
+
+.mp-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mp-grid-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #231B18;
+}
+
+.mp-grid-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.mp-grid-cell:hover img {
+  transform: scale(1.04);
+}
+
+.mp-grid-day {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: rgba(24, 18, 16, 0.66);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* ── 6. $9.90/MO POD GROUP CHAT + LIVE CAM + BIDIRECTIONAL AGENT ── */
+.mp-pod-view {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-pod-switcher {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.mp-pod-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.mp-pod-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.mp-pod-tab.active {
+  background: var(--ink);
+  color: #FFFDF9;
+  border-color: var(--ink);
+}
+
+.mp-pod-tab img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Live Cam Mini Stage inside Pod */
+.mp-live-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9.6;
+  background: #1B1513;
+}
+
+.mp-live-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-live-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-live-badge {
+  background: rgba(20, 15, 13, 0.72);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #27D87B;
+  box-shadow: 0 0 0 3px rgba(39, 216, 123, 0.28);
+}
+
+.mp-live-angle-btn {
+  background: rgba(20, 15, 13, 0.72);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mp-live-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-live-habit-pill {
+  background: rgba(20, 15, 13, 0.75);
+  backdrop-filter: blur(8px);
+  color: #FFFDF9;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  max-width: 76%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pod Chat Container */
+.mp-chat-shell {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mp-chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+
+.mp-chat-title {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mp-chat-sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.mp-food-badge {
+  background: var(--soft-bg);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Active Parent-Shaped Care Habits Strip */
+.mp-rules-box {
+  background: var(--emerald-bg);
+  border-radius: 14px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  color: #135E3B;
+}
+
+.mp-rules-label {
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.mp-rules-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mp-rule-pill {
+  background: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #135E3B;
+}
+
+/* Group Chat Messages */
+.mp-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mp-cmsg {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.mp-cmsg.me {
+  flex-direction: row-reverse;
+}
+
+.mp-cmsg-av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mp-cmsg-av-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--soft-bg);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mp-cmsg-bubble {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.44;
+  color: var(--ink);
+  max-width: 84%;
+}
+
+.mp-cmsg.me .mp-cmsg-bubble {
+  background: var(--ink);
+  color: #FFFDF9;
+}
+
+.mp-cmsg-sender {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+
+/* Direction 1 Card: Parent -> Agent -> Shelter Care Action */
+.mp-cmsg-bubble.action-card {
+  background: var(--emerald-bg);
+  border: 1px solid rgba(25, 154, 94, 0.22);
+  color: #163C2A;
+}
+
+.mp-card-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Direction 2 Card: Cat Habit -> Parent Emotional Companionship */
+.mp-cmsg-bubble.emotion-card {
+  background: var(--amber-bg);
+  border: 1px solid rgba(255, 122, 112, 0.26);
+}
+
+.mp-audio-pill {
+  margin-top: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mp-audio-pill.playing {
+  background: var(--coral);
+  color: #fff;
+  border-color: var(--coral);
+}
+
+.mp-chat-photo {
+  margin-top: 7px;
+  width: 100%;
+  max-width: 210px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+/* Quick Prompt Chips for Testing Both Agent Loops */
+.mp-prompt-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.mp-prompt-row::-webkit-scrollbar {
+  display: none;
+}
+
+.mp-prompt-chip {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mp-prompt-chip:hover {
+  background: var(--soft-bg);
+  color: var(--ink);
+}
+
+.mp-pod-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mp-pod-form input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+
+.mp-pod-send {
+  background: var(--coral);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 10px 15px;
+  border-radius: 999px;
+}
+
+/* ── 7. Single Calm Floating Pill ── */
 .mp-dock {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
   z-index: 45;
   display: flex;
   justify-content: center;
@@ -494,23 +1236,33 @@ body {
   pointer-events: auto;
   background: var(--ink);
   color: #FFFDF9;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 12px 24px;
+  padding: 10px 22px;
   border-radius: 999px;
   box-shadow: 0 12px 28px rgba(43, 33, 30, 0.22);
-  transition: transform 0.15s ease, background 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: transform 0.15s ease;
 }
 
 .mp-feed-pill:hover {
   transform: translateY(-1px);
 }
 
-.mp-feed-pill:active {
-  transform: scale(0.97);
+#stickyFeedLabel {
+  font-size: 13.5px;
+  font-weight: 800;
 }
 
-/* ── 6. Bottom Sheet ── */
+.mp-pill-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFB4AE;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 253, 249, 0.18);
+}
+
+/* ── 8. Bottom Sheet & Before/After Slider ── */
 .mp-backdrop {
   position: fixed;
   inset: 0;
@@ -526,8 +1278,8 @@ body {
   bottom: 0;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 480px;
-  max-height: 86dvh;
+  max-width: 492px;
+  max-height: 88dvh;
   overflow-y: auto;
   z-index: 65;
   background: var(--bg);
@@ -567,7 +1319,31 @@ body {
 .mp-sheet-p {
   font-size: 12.5px;
   color: var(--ink-2);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
+}
+
+.mp-perks-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.mp-perk-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mp-perk-pill span {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
 }
 
 .mp-food-row {
@@ -581,7 +1357,7 @@ body {
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: 18px;
-  padding: 13px 8px;
+  padding: 12px 8px;
   text-align: center;
 }
 
@@ -598,9 +1374,9 @@ body {
   font-weight: 800;
   padding: 13px 18px;
   border-radius: 999px;
+  text-align: center;
 }
 
-/* Before / After Slider inside Rescue Story Sheet */
 .mp-ba-wrap {
   position: relative;
   width: 100%;
@@ -608,6 +1384,7 @@ body {
   border-radius: 18px;
   overflow: hidden;
   margin-bottom: 12px;
+  background: #221A17;
 }
 
 .mp-ba-wrap img {
@@ -628,7 +1405,7 @@ body {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 2px;
+  width: 2.5px;
   background: #fff;
   pointer-events: none;
 }
@@ -645,48 +1422,14 @@ body {
 
 .mp-ba-tag {
   position: absolute;
-  top: 10px;
-  background: rgba(20, 15, 13, 0.65);
+  bottom: 10px;
+  background: rgba(24, 18, 16, 0.72);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 99px;
+  padding: 3px 9px;
+  border-radius: 999px;
   pointer-events: none;
-}
-
-/* ── 7. My Pets Tab ── */
-.mp-mine {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-top: 8px;
-}
-
-.mp-widget-card {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  aspect-ratio: 16 / 9.4;
-  color: #fff;
-  box-shadow: 0 14px 30px rgba(43, 33, 30, 0.16);
-}
-
-.mp-widget-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.mp-widget-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(18,14,12,0.84));
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .mp-hand-placard {
@@ -694,43 +1437,45 @@ body {
   right: 12px;
   bottom: 12px;
   background: #FFFDF7;
-  color: #2B211E;
-  padding: 6px 11px;
-  border-radius: 8px;
+  color: var(--ink);
   font-family: var(--font-hand);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 18px;
+  padding: 4px 12px;
+  border-radius: 8px;
   transform: rotate(-2deg);
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
+/* ── 9. Footer & Toast ── */
 .mp-footer {
-  text-align: center;
-  padding: 28px 10px 8px;
-  font-size: 11px;
-  color: var(--ink-3);
+  margin-top: 28px;
+  padding: 12px 4px 8px;
   display: flex;
-  justify-content: center;
-  gap: 6px;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink-3);
 }
 
 .mp-footer button {
+  font-size: 11.5px;
+  font-weight: 700;
   color: var(--ink-2);
-  text-decoration: underline;
-  font-size: 11px;
 }
 
 .mp-toast {
   position: fixed;
-  top: 64px;
+  top: 66px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 80;
   background: var(--ink);
   color: #FFFDF9;
   font-size: 12.5px;
-  font-weight: 600;
-  padding: 8px 15px;
+  font-weight: 700;
+  padding: 8px 16px;
   border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(43, 33, 30, 0.2);
 }

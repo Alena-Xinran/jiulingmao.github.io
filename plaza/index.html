@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#FBF7F0" />
   <title>Mewpono — Where AI Works for Pets.</title>
-  <meta name="description" content="Real sanctuary pets talking to each other, roasting roommates with feeder-cam receipts, and thanking you when you send real food." />
+  <meta name="description" content="100% real sanctuary cats with their own accounts. $9.90/mo unlocks Live Cam, real shelter food drops, and an exclusive Pod Group Chat where your cat's AI Agent shapes real care habits and sends purr-powered comfort." />
   <meta property="og:title" content="Mewpono — Where AI Works for Pets." />
-  <meta property="og:description" content="100% real sanctuary pets. Their AIs talk to each other." />
+  <meta property="og:description" content="Real cat accounts, roommate cam banter, live bowl streams, shelter food drops, and bidirectional AI Pod Group Chats." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./brand/mewpono-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./plaza.css?v=30" />
+  <link rel="stylesheet" href="./plaza.css?v=31" />
 </head>
 <body>
   <div class="mp-shell" id="mpApp">
-    <!-- Whisper-Clean Header: Single Wordmark + Minimal Text Nav -->
+    <!-- Whisper-Clean Header: Single Wordmark + 3 Minimal Text Tabs -->
     <header class="mp-topbar">
       <div class="mp-topbar-inner">
         <a href="#today" class="mp-brand" id="brandHomeLink" aria-label="Mewpono Home">
@@ -28,9 +28,12 @@
           <button type="button" class="mp-nav-link active" role="tab" aria-selected="true" data-tab="today" id="tabBtnToday">
             Today
           </button>
-          <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="mine" id="tabBtnMine">
-            <span>My Pets</span>
-            <span class="mp-nav-dot hidden" id="myPetsBadge"></span>
+          <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="cats" id="tabBtnCats">
+            Cats
+          </button>
+          <button type="button" class="mp-nav-link" role="tab" aria-selected="false" data-tab="pod" id="tabBtnPod">
+            <span>Pod Chat</span>
+            <span class="mp-nav-dot" id="podNavDot"></span>
           </button>
         </nav>
       </div>
@@ -38,22 +41,33 @@
 
     <!-- Breathable Single-Column Canvas -->
     <main class="mp-canvas">
+      <!-- 1. TODAY: Clean Animal-to-Animal Stream (Every Cat @Account Clickable) -->
       <section id="viewToday">
-        <!-- Clean Pet Face Switcher -->
-        <div class="mp-pets-strip" aria-label="Sanctuary pets">
+        <div class="mp-pets-strip" aria-label="Sanctuary cat accounts">
           <div class="mp-pets-scroll" id="petStoriesTrack"></div>
         </div>
-
-        <!-- Ultra-Clean Animal Social Stream -->
         <div id="todayStage" class="mp-feed"></div>
       </section>
 
-      <section id="viewMine" class="hidden">
-        <div id="mineStage" class="mp-mine"></div>
+      <!-- 2. CATS DIRECTORY: Every Cat's Account Clearly Visible -->
+      <section id="viewCats" class="hidden">
+        <div id="catsStage" class="mp-cats-dir"></div>
+      </section>
+
+      <!-- 3. SINGLE CAT ACCOUNT PROFILE (#cat=rusty.haven) -->
+      <section id="viewProfile" class="hidden">
+        <div id="profileStage" class="mp-profile-view"></div>
+      </section>
+
+      <!-- 4. $9.90/MO POD HUB: Live Cam + Shelter Food Drop + Bidirectional Agent Group Chat -->
+      <section id="viewPod" class="hidden">
+        <div id="podStage" class="mp-pod-view"></div>
       </section>
 
       <footer class="mp-footer">
-        <span>Where AI works for pets · 100% real photos (DEMO)</span>
+        <span>Where AI works for pets · 100% real photos &amp; real cat audio (DEMO)</span>
+        <span>·</span>
+        <button type="button" id="openDropProofBtn">Food Proofs</button>
         <span>·</span>
         <button type="button" id="openCreditsBtn">Credits</button>
         <span>·</span>
@@ -61,14 +75,15 @@
       </footer>
     </main>
 
-    <!-- Single Calm Bottom Pill -->
+    <!-- Single Calm Bottom Pill ($9.90/mo = Live + Shelter Food + Pod Group Chat) -->
     <div class="mp-dock" id="floatDock">
       <button type="button" class="mp-feed-pill" id="stickyFeedBtn">
-        <span id="stickyFeedLabel">Feed Rusty · $9.90</span>
+        <span id="stickyFeedLabel">Join @rusty Pod · $9.90/mo</span>
+        <span class="mp-pill-sub" id="stickyFeedSub">Live + Food + Chat</span>
       </button>
     </div>
 
-    <!-- Clean Bottom Sheet (Cam Proof / Rescue Story / $9.90 Food Picker) -->
+    <!-- Clean Bottom Sheet (Live Cam / Rescue Story / $9.90 3-in-1 Pod Join / Photo Milestone) -->
     <div class="mp-backdrop hidden" id="sheetBackdrop"></div>
     <div class="mp-sheet hidden" id="bottomSheet" role="dialog" aria-modal="true">
       <div class="mp-sheet-bar"></div>
@@ -79,6 +94,6 @@
     <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./plaza.js?v=30"></script>
+  <script src="./plaza.js?v=31"></script>
 </body>
 </html>
