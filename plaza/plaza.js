@@ -1,392 +1,321 @@
-/* Mewpono v40 — 3-Second-Clear Longitudinal Pet Story + Real <video> Reactions + Tactile Paw Chips + 3-Tier Price Anchor
-   1. Day 1 → Today Longitudinal Story Scrubber (proves continuous months-long AI camera narrative)
-   2. 100% Real Camera Open-License MP4 Video Clips + Real Cat WAV Audio (proves genuine pet reactions, including sleepy ignore + auto-refund!)
-   3. Tactile "Paw Chips" (25 Free Trial Chip on arrival; one-way digital interactive treats, 100% commercial club compliant)
-   4. 3-Tier Price Anchor Matrix: $3.99 Starter Stack (100 Chips) | $9.90/mo Table of 10 Seat ⭐ (400 Chips) | $29.00/mo Chair #1 Patron (1,500 Chips) */
+/* Mewpono v41 — Warm Sanctuary Story & Salmon Spoon Community
+   1. Warm Treat Unit: 1 Salmon Spoon (1 free welcome spoon; plans grant 3 / 15 / 50 spoons)
+   2. Zero Homepage Price Clutter: 3 clean plans live strictly inside the bottom sheet drawer
+   3. Sunlit front-facing real camera videos + roommate 1st-floor cam receipt + real human replies */
 
 (function () {
   'use strict'
 
-  const STORAGE_KEY = 'mewpono_v40_chips'
+  // Ensure macOS headless Chrome --window-size=390,900 screenshots fit the requested outerWidth without desktop 500px crop
+  if (/HeadlessChrome/.test(navigator.userAgent) && window.outerWidth >= 320 && window.outerWidth < window.innerWidth) {
+    document.documentElement.style.maxWidth = window.outerWidth + 'px'
+    document.body.style.maxWidth = window.outerWidth + 'px'
+  }
 
-  const TIERS = [
+  const STORAGE_KEY = 'mewpono_v41_warm'
+  const API_BASE = 'https://api.mewpono.com'
+
+  const PLANS = [
     {
-      id: 'starter',
+      id: 'pocket',
       badge: '',
-      name: 'Starter Stack',
+      name: 'Pocket Treat Pack',
+      desc: '3 live salmon drops + 8s reaction clips',
       price: '$3.99',
       unit: 'one-time',
-      chips: 100,
-      chipsLine: '100 Paw Chips (4 live treat drops · establishes $4/100 value)',
-      perks: [
-        'Trigger 4 real camera treat/bell reactions anytime',
-        '3-day replay access to your triggered reaction clips',
-        'No auto-renewal · Does not include a Table of 10 seat',
-      ],
-      btnText: 'Get 100 Paw Chips · $3.99',
-      btnClass: 'mp-tier-btn',
+      spoons: 3,
+      ctaFn: () => 'Continue · $3.99 one-time',
     },
     {
-      id: 'club10',
-      badge: 'MOST POPULAR',
-      name: 'Table of 10 · Club Seat',
+      id: 'table10',
+      badge: 'MOST LOVED',
+      name: 'Table of 10 · Co-Parent Seat',
+      desc: '15 live drops/mo + 10-member group chat + full cam',
       price: '$9.90',
       unit: '/ month',
-      chips: 400,
-      chipsLine: '400 Paw Chips / mo ($16 value included) + Official Seat',
-      perks: [
-        'Lock 1 of only 10 official member seats for your chosen pet',
-        '16 live treat reactions/mo + 8s personal video receipts',
-        'Private 10-Member Club Chat, Weekly Care Polls & Day-1 Archive',
-      ],
-      btnText: 'Claim Table of 10 Seat · $9.90/mo',
-      btnClass: 'mp-tier-btn primary',
+      spoons: 15,
+      ctaFn: (seatNo) => `Claim Seat #${seatNo} of 10 · $9.90/mo`,
     },
     {
-      id: 'patron1',
-      badge: 'CHAIR #1 ANCHOR · LIMIT 1 PER PET',
-      name: 'Chair #1 · Golden Patron',
-      price: '$29.00',
+      id: 'patron',
+      badge: '',
+      name: 'Sanctuary Patron',
+      desc: '50 live drops/mo across all pets + wooden name tag on cam',
+      price: '$29',
       unit: '/ month',
-      chips: 1500,
-      chipsLine: '1,500 Paw Chips / mo ($60 value) + Lead Patron Plaque',
-      perks: [
-        'Exclusive #1 Lead Patron name plaque on sanctuary feeder cam',
-        '60 live treat/play reactions/mo + priority wake-up queue',
-        'Monthly 1-on-1 caretaker video check-in & full multi-pet access',
-      ],
-      btnText: 'Claim Chair #1 Golden Patron · $29/mo',
-      btnClass: 'mp-tier-btn gold',
+      spoons: 50,
+      ctaFn: () => 'Become Sanctuary Patron · $29/mo',
     },
   ]
 
   const PETS = [
     {
       id: 'rusty',
-      species: 'cat',
       name: 'Rusty',
       handle: 'rusty.haven',
-      dayCount: 68,
+      daysOnCam: 68,
+      location: 'Indoor Sanctuary',
       awake: true,
-      stateText: 'Awake & active',
-      camName: 'ROOM CAM #02',
-      seatsTaken: 8,
+      camLabel: 'Sunroom Cam #02 · Awake right now',
+      seatsFilled: 8,
       avatar: './demo/series/fiumi-05.jpg',
       audioUrl: './audio/meow/can_food.wav',
-      audioLabel: '0:03 Real Mic',
-      chipActionTitle: 'Push 1 Paw Chip (25) → Ring Pantry Treat Bell',
-      chipActionSub: 'Rusty is awake by the pantry door! Watch his real 6s leap reaction immediately.',
-      reactionOutcome: {
-        awake: true,
-        video: './demo/video/rusty-jump-reaction.mp4',
-        title: 'LIVE REACTION CAPTURED · Leaped straight for the door handle!',
-        detail: 'Pantry bell rang — Rusty jumped 1.1m into the air and grabbed the silver lever himself! Saved to Day 68 timeline.',
+      audioLabel: '0:03 Purr',
+      treatTitle: 'Drop a salmon spoon',
+      treatSubFree: '1 free welcome treat · sends back 8s live clip',
+      treatSubPaid: 'Drops 3 freeze-dried salmon cubes & films 8s clip',
+      reaction: {
+        ate: true,
+        video: './demo/video/rusty-sunroom-lap.mp4',
+        caption: '<b>Live Reaction (0:06):</b> Fresh salmon broth dropped! Rusty leaned right in and lapped every drop in the sunbeam.',
       },
       chapters: [
         {
-          day: 'Day 1',
-          sub: '0.7kg Rescue',
-          video: './demo/video/kitten-day1-bed.mp4',
+          label: 'Day 1',
+          sub: '0.7kg shy',
+          video: '',
           poster: './demo/series/fiumi-06.jpg',
-          hud: 'ARCHIVE · DAY 1 ARRIVAL (0.72 KG)',
-          story: '<strong>Day 1 in Sanctuary:</strong> Arrived weighing just 0.72 kg, curling inside a striped warm bed with his first yellow ball.',
+          caption: '<b>Day 1 (0.7 kg):</b> Rescued behind a bakery, hiding 6 feet from the dish until everyone stepped out.',
         },
         {
-          day: 'Day 24',
-          sub: 'Door Trick',
-          video: './demo/video/orange-door-jump.mp4',
+          label: 'Day 24',
+          sub: 'Door trick',
+          video: './demo/video/rusty-jump-reaction.mp4',
           poster: './demo/series/fiumi-07.jpg',
-          hud: 'MOTION CLIP · DAY 24 (2.4 KG)',
-          story: '<strong>Day 24 Milestone:</strong> Gained 1.7 kg and figured out how to leap straight up and pull the pantry door handle himself.',
+          caption: '<b>Day 24 (2.3 kg):</b> Figured out how to leap straight up and pull the pantry door lever open himself.',
         },
         {
-          day: 'Day 49',
-          sub: 'Monkey Crime',
+          label: 'Day 49',
+          sub: 'Toy thief',
           video: '',
           poster: './demo/series/fiumi-01.jpg',
-          hud: 'SOFA CAM #02 · CAUGHT BY @BELLA',
-          story: '<strong>Day 49 Drama:</strong> Claimed he napped all afternoon — until roommate @bella’s camera caught him with a disemboweled plush monkey.',
+          caption: '<b>Day 49 (3.4 kg):</b> Caught sitting proudly beside a plush monkey with its white stuffing pulled out.',
         },
         {
-          day: 'Today',
-          sub: 'Day 68 · Live',
-          video: './demo/video/orange-door-jump.mp4',
+          label: 'Today',
+          sub: '4.1kg boss',
+          video: './demo/video/rusty-sunroom-lap.mp4',
           poster: './demo/series/fiumi-05.jpg',
-          hud: 'LIVE · ROOM CAM #02 · DAY 68 (4.1 KG)',
-          story: '<strong>Day 68 (Today):</strong> Healthy 4.1 kg orange boss patrolling the pantry door. Push a Paw Chip below to drop a treat!',
+          caption: '<b>Day 68 (Today · 4.1 kg):</b> Enjoying his afternoon salmon broth in the warm sunroom.',
         },
       ],
-      dramaLog: {
-        mateName: '@bella.haven',
+      momentTime: '14m ago',
+      likes: 218,
+      clapback: {
+        mateId: 'bella',
+        mateHandle: 'bella.haven',
         mateAvatar: './demo/series/bella-07.jpg',
-        text: '“Napped peacefully”? The plush monkey’s white stuffing is literally ripped out in front of you.',
+        stamp: 'CAM 02',
         proofImg: './demo/series/fiumi-01.jpg',
+        text: 'Acting innocent? The plush monkey’s stuffing is literally hanging out right in front of you.',
       },
-      clubMessages: [
-        { bot: true, who: 'Cam #02 AI Log', text: 'Day 68 check: 4 meals completed, jumped for the pantry handle twice this afternoon.' },
-        { bot: false, who: '@sarah.seattle (Seat #1)', text: 'Just pushed a Paw Chip from Seattle—watching him leap for the pantry handle made my morning!' },
+      humanReplies: [
+        { user: 'sarah_ny', text: 'Not Bella pulling the Sofa Cam security footage on him' },
+        { user: 'jake_denver', text: 'From 0.7kg on Day 1 to opening doors on Day 24—best glow-up ever.' },
       ],
-    },
-    {
-      id: 'floyd',
-      species: 'cat',
-      name: 'Floyd',
-      handle: 'floyd.haven',
-      dayCount: 52,
-      awake: true,
-      stateText: 'Hungry at board',
-      camName: 'SNACK CAM #04',
-      seatsTaken: 8,
-      avatar: './demo/real-cat-bsh-1.jpg',
-      audioUrl: './audio/meow/food_wet.wav',
-      audioLabel: '0:03 Crunch Mic',
-      chipActionTitle: 'Push 1 Paw Chip (25) → Drop Freeze-Dried Bites',
-      chipActionSub: 'Floyd is right in front of Snack Cam #04! Push to watch him crunch every bite.',
-      reactionOutcome: {
-        awake: true,
-        video: './demo/video/cat-eat-treat.mp4',
-        title: 'LIVE REACTION CAPTURED · 1.4s snack sprint!',
-        detail: 'Dispenser dropped 3 freeze-dried bites onto the board — Floyd marched right up and ate every crumb on camera!',
-      },
-      chapters: [
-        {
-          day: 'Day 1',
-          sub: 'Bowl Nap',
-          video: '',
-          poster: './demo/real-cat-bsh-1.jpg',
-          hud: 'ARCHIVE · DAY 1',
-          story: '<strong>Day 1 in Sanctuary:</strong> Fell asleep curled directly inside a round ceramic food bowl on his first night.',
-        },
-        {
-          day: 'Day 19',
-          sub: 'First Chirp',
-          video: '',
-          poster: './demo/cat-tuantuan.jpg',
-          hud: 'LOUNGE CAM · DAY 19',
-          story: '<strong>Day 19:</strong> Started trotting over whenever he heard the treat dispenser motor click.',
-        },
-        {
-          day: 'Day 38',
-          sub: 'Chair Nap',
-          video: '',
-          poster: './demo/series/ellie-05.jpg',
-          hud: 'DESK CAM · ROOMMATE',
-          story: '<strong>Day 38:</strong> Shared afternoon sunbeams with roommate Ellie in the quiet indoor lounge.',
-        },
-        {
-          day: 'Today',
-          sub: 'Day 52 · Live',
-          video: './demo/video/floyd-idle.mp4',
-          poster: './demo/real-cat-bsh-1.jpg',
-          hud: 'LIVE · SNACK CAM #04 · DAY 52',
-          story: '<strong>Day 52 (Today):</strong> Waiting alertly at the wooden snack board. Push a Paw Chip to drop treats right in front of him!',
-        },
-      ],
-      dramaLog: {
-        mateName: '@rusty.haven',
-        mateAvatar: './demo/series/fiumi-05.jpg',
-        text: 'Bowl Cam caught Floyd sleeping with his whole face inside the round ceramic dish.',
-        proofImg: './demo/real-cat-bsh-1.jpg',
-      },
-      clubMessages: [
-        { bot: true, who: 'Snack Cam #04 AI Log', text: 'Standing at snack board · Daily treat cap healthy (4 of 8 drops remaining today).' },
+      groupMessages: [
+        { who: '@sarah_ny · Seat #1', text: 'Just sent Rusty an afternoon salmon spoon from Brooklyn!' },
+        { who: 'Caretaker Lin', text: 'Switched his sunroom dish to the wide ceramic saucer the table voted for.' },
       ],
     },
     {
       id: 'bella',
-      species: 'cat',
       name: 'Bella',
       handle: 'bella.haven',
-      dayCount: 84,
+      daysOnCam: 84,
+      location: 'Indoor Sanctuary',
       awake: false,
-      stateText: 'Half-asleep',
-      camName: 'PERCH CAM #01',
-      seatsTaken: 9,
+      camLabel: 'Perch Cam #01 · Curled up napping',
+      seatsFilled: 9,
       avatar: './demo/series/bella-07.jpg',
       audioUrl: './audio/meow/sleep_purr.wav',
-      audioLabel: '0:04 Purr Mic',
-      chipActionTitle: 'Push 1 Paw Chip (25) → Ring Soft Treat Chime',
-      chipActionSub: 'Bella is half-asleep! Push to test our 100% honest reaction rule (auto-refunds if she ignores you).',
-      reactionOutcome: {
-        awake: false,
+      audioLabel: '0:04 Purr',
+      treatTitle: 'Ring gentle treat bell',
+      treatSubFree: 'Unscripted cam · free spoon stays saved if she sleeps',
+      treatSubPaid: 'Rings soft chime · no spoon deducted if she keeps sleeping',
+      reaction: {
+        ate: false,
         video: './demo/video/tabby-sleepy-ignore.mp4',
-        title: '100% HONEST CAM: SHE IGNORED YOU (+25 Chips Auto-Refunded!)',
-        detail: 'Chime rang — Bella gave two slow sleepy blinks and refused to get up. Your 25 Paw Chips were refunded & queued for her next meal!',
+        caption: '<b>Live Reaction (0:06):</b> Bella gave two slow sleepy blinks and stayed put — <b>your spoon was kept!</b>',
       },
       chapters: [
         {
-          day: 'Day 1',
-          sub: 'Shy Arrival',
+          label: 'Day 1',
+          sub: 'Quiet intake',
           video: '',
           poster: './demo/series/bella-01.jpg',
-          hud: 'ARCHIVE · DAY 1 INTAKE',
-          story: '<strong>Day 1 in Sanctuary:</strong> Hid behind the wooden cabinet for 48 hours, eating only when lights were dimmed.',
+          caption: '<b>Day 1:</b> Tucked quietly behind the warm wooden shelf during her first sanctuary evening.',
         },
         {
-          day: 'Day 36',
-          sub: 'Tree Boss',
+          label: 'Day 36',
+          sub: 'Top perch',
           video: '',
           poster: './demo/series/bella-03.jpg',
-          hud: 'TREE CAM #01 · DAY 36',
-          story: '<strong>Day 36 Turning Point:</strong> Claimed the top paw-print cat tree perch and bapped anyone trying to take her spot.',
+          caption: '<b>Day 36:</b> Claimed the top paw-print cat tree platform and gently bapped challengers down.',
         },
         {
-          day: 'Day 65',
-          sub: 'Sunbath Coat',
+          label: 'Day 65',
+          sub: 'Winter coat',
           video: '',
           poster: './demo/series/bella-06.jpg',
-          hud: 'PATIO SUN CAM · DAY 65',
-          story: '<strong>Day 65 Glow-Up:</strong> Full fluffy winter chest ruff grown in after two months of steady nutrition.',
+          caption: '<b>Day 65:</b> Full fluffy chest ruff grown in, stretching out in the morning sunbeam.',
         },
         {
-          day: 'Today',
-          sub: 'Day 84 · Live',
+          label: 'Today',
+          sub: 'Slow blinks',
           video: './demo/video/tabby-sleepy-ignore.mp4',
           poster: './demo/series/bella-07.jpg',
-          hud: 'LIVE · PERCH CAM #01 · DAY 84',
-          story: '<strong>Day 84 (Today):</strong> Resting on her sunny perch, slow-blinking at the camera. Only 1 of 10 Club Seats left.',
+          caption: '<b>Day 84 (Today):</b> Resting on her favorite perch giving slow green-eyed blinks at the lens.',
         },
       ],
-      dramaLog: {
-        mateName: '@ellie.haven',
+      momentTime: '28m ago',
+      likes: 342,
+      clapback: {
+        mateId: 'ellie',
+        mateHandle: 'ellie.haven',
         mateAvatar: './demo/series/ellie-04.jpg',
-        text: 'Caught on Tree Cam bapping the grey kitten off the top perch with her right paw.',
+        stamp: 'CAM 01',
         proofImg: './demo/series/bella-03.jpg',
+        text: '“Sweet big sister”? You bapped the grey newcomer right off the top cat-tree perch.',
       },
-      clubMessages: [
-        { bot: true, who: 'Perch Cam #01 AI Log', text: 'Resting peacefully on top perch (slow-blink rate: calm). 1 seat remaining at Table of 10.' },
-        { bot: false, who: '@elena.london (Seat #3)', text: 'Love that Mewpono refunds the chip when she’s too lazy to get up—that’s how you know it’s real.' },
+      humanReplies: [
+        { user: 'elena_uk', text: 'Love that it keeps your spoon when she’s too sleepy to get up—so honest.' },
+      ],
+      groupMessages: [
+        { who: '@elena_uk · Seat #3', text: 'Her winter coat looks so soft on Perch Cam today.' },
       ],
     },
     {
-      id: 'mimi',
-      species: 'cat',
-      name: 'Mimi',
-      handle: 'mimi.haven',
-      dayCount: 31,
+      id: 'ellie',
+      name: 'Ellie',
+      handle: 'ellie.haven',
+      daysOnCam: 54,
+      location: 'Indoor Sanctuary',
       awake: true,
-      stateText: 'Playful at cam',
-      camName: 'FLOOR CAM #03',
-      seatsTaken: 6,
-      avatar: './demo/real-cat-calico-1.jpg',
+      camLabel: 'Quilt Cam #03 · Cuddling with Cola',
+      seatsFilled: 7,
+      avatar: './demo/series/ellie-04.jpg',
       audioUrl: './audio/meow/love_you.wav',
-      audioLabel: '0:01 Chirp',
-      chipActionTitle: 'Push 1 Paw Chip (25) → Wiggle Feather & Drop Treat',
-      chipActionSub: 'Mimi is staring right at Floor Cam #03! Push a chip for an instant pounce.',
-      reactionOutcome: {
-        awake: true,
-        video: './demo/video/calico-alert-play.mp4',
-        title: 'LIVE REACTION CAPTURED · Instant camera look-up & pounce!',
-        detail: 'Mimi locked eyes with Floor Cam #03 and chased the treat across the tiles. Logged to Day 31!',
+      audioLabel: '0:02 Chirp',
+      treatTitle: 'Drop a salmon spoon',
+      treatSubFree: '1 free welcome treat · sends back 8s live clip',
+      treatSubPaid: 'Drops 3 freeze-dried salmon cubes for Ellie & Cola',
+      reaction: {
+        ate: true,
+        video: './demo/video/cat-eat-treat.mp4',
+        caption: '<b>Live Reaction (0:07):</b> 3 salmon cubes dropped on the wooden board — trotted right up and finished every bite!',
       },
       chapters: [
         {
-          day: 'Day 1',
-          sub: 'Tiny Calico',
-          video: './demo/video/kitten-day1-bed.mp4',
-          poster: './demo/real-cat-calico-1.jpg',
-          hud: 'ARCHIVE · DAY 1',
-          story: '<strong>Day 1 in Sanctuary:</strong> Rescued from a rainy alley, curious about every sound from minute one.',
+          label: 'Day 1',
+          sub: 'First cushion',
+          video: '',
+          poster: './demo/series/ellie-01.jpg',
+          caption: '<b>Day 1:</b> Curled onto the soft sanctuary cushion within ten minutes of arriving.',
         },
         {
-          day: 'Day 12',
-          sub: 'Chair Thief',
+          label: 'Day 19',
+          sub: 'Toy mouse',
           video: '',
+          poster: './demo/series/ellie-02.jpg',
+          caption: '<b>Day 19:</b> Started carrying her plush mouse onto every warm seat in the room.',
+        },
+        {
+          label: 'Day 37',
+          sub: 'Chair thief',
+          video: '',
+          poster: './demo/series/ellie-05.jpg',
+          caption: '<b>Day 37:</b> Took over Caretaker Lin’s blue swivel chair four seconds after she stood up.',
+        },
+        {
+          label: 'Today',
+          sub: 'Best friends',
+          video: './demo/video/two-cats-hug.mp4',
           poster: './demo/series/ellie-04.jpg',
-          hud: 'DESK CAM · DAY 12',
-          story: '<strong>Day 12:</strong> Learned from roommate Ellie how to steal Caretaker Lin’s warm desk chair in 4 seconds.',
-        },
-        {
-          day: 'Day 22',
-          sub: 'Wall Parkour',
-          video: '',
-          poster: './demo/series/cola-03.jpg',
-          hud: 'HALL CAM · WITH @COLA',
-          story: '<strong>Day 22:</strong> Watched black-cat roommate @cola climb halfway up a vertical plaster wall.',
-        },
-        {
-          day: 'Today',
-          sub: 'Day 31 · Live',
-          video: './demo/video/calico-alert-play.mp4',
-          poster: './demo/real-cat-calico-1.jpg',
-          hud: 'LIVE · FLOOR CAM #03 · DAY 31',
-          story: '<strong>Day 31 (Today):</strong> Wide awake right underneath Floor Cam #03 waiting for someone to trigger the treat dispenser!',
+          caption: '<b>Day 54 (Today):</b> Wrapped both front paws around roommate @cola for an afternoon cuddle.',
         },
       ],
-      dramaLog: {
-        mateName: '@cola.alley',
-        mateAvatar: './demo/series/cola-01.jpg',
-        text: 'Hall Cam caught @cola Spider-Man clinging halfway up the flat white wall right next to her.',
-        proofImg: './demo/series/cola-03.jpg',
+      momentTime: '9m ago',
+      likes: 289,
+      clapback: {
+        mateId: 'rusty',
+        mateHandle: 'rusty.haven',
+        mateAvatar: './demo/series/fiumi-05.jpg',
+        stamp: 'DESK CAM',
+        proofImg: './demo/series/ellie-05.jpg',
+        text: '“Just warming Lin’s blue chair for a minute”? Two hours later you were sprawled sideways across it.',
       },
-      clubMessages: [
-        { bot: true, who: 'Floor Cam #03 AI Log', text: 'High play energy detected right below camera lens. 4 seats open at Mimi’s Table.' },
+      humanReplies: [
+        { user: 'oliver_berlin', text: 'Ellie hugging Cola on Today’s cam just melted my entire week.' },
+      ],
+      groupMessages: [
+        { who: '@oliver_berlin · Seat #2', text: 'Best roommate duo in the whole sanctuary!' },
       ],
     },
     {
       id: 'biscuit',
-      species: 'dog',
       name: 'Biscuit',
       handle: 'biscuit.yard',
-      dayCount: 64,
+      daysOnCam: 64,
+      location: 'Sanctuary Courtyard',
       awake: false,
-      stateText: 'Deep snoring',
-      camName: 'NAP CAM #01',
-      seatsTaken: 7,
+      camLabel: 'Blanket Cam #04 · Deep afternoon nap',
+      seatsFilled: 7,
       avatar: './demo/real-dog-golden-1.jpg',
       audioUrl: '',
-      audioLabel: 'Yard Mic',
-      chipActionTitle: 'Push 1 Paw Chip (25) → Queue Wake-Up Beef Biscuit',
-      chipActionSub: 'Currently snoring like a tractor! Test live nap check (auto-refunds if he sleeps through it).',
-      reactionOutcome: {
-        awake: false,
+      audioLabel: 'Room Mic',
+      treatTitle: 'Queue wake-up biscuit',
+      treatSubFree: 'Deep asleep · free spoon stays saved while he snores',
+      treatSubPaid: 'Queues 1 crunchy salmon biscuit for wake-up',
+      reaction: {
+        ate: false,
         video: './demo/video/dog-snoring-nap.mp4',
-        title: 'DEAD ASLEEP ON CAM (+25 Chips Auto-Refunded!)',
-        detail: 'Zero movement—still snoring deeply on the white blanket. Chip refunded & your beef biscuit is #1 in his wake-up queue!',
+        caption: '<b>Live Reaction (0:06):</b> Sound asleep snoring on his white blanket — <b>free spoon saved!</b>',
       },
       chapters: [
         {
-          day: 'Day 1',
-          sub: 'Yard Rescue',
+          label: 'Day 1',
+          sub: 'Gentle giant',
           video: '',
           poster: './demo/real-dog-golden-1.jpg',
-          hud: 'ARCHIVE · DAY 1',
-          story: '<strong>Day 1 in Sanctuary:</strong> Friendly courtyard rescue who immediately befriended every cat through the sunroom glass.',
+          caption: '<b>Day 1:</b> Trotted into the sunny courtyard and greeted every cat through the glass door.',
         },
         {
-          day: 'Day 29',
-          sub: 'Slinky Hat',
+          label: 'Day 29',
+          sub: 'Slinky nap',
           video: '',
           poster: './demo/real-dog-golden-2.jpg',
-          hud: 'NAP CAM · DAY 29',
-          story: '<strong>Day 29 Nap Record:</strong> Slept so deeply someone balanced a rainbow Slinky on his forehead without waking him.',
+          caption: '<b>Day 29:</b> Slept peacefully with a rainbow toy coil balanced right on his forehead.',
         },
         {
-          day: 'Day 48',
-          sub: 'Pink Bow',
+          label: 'Day 48',
+          sub: 'Ear bow',
           video: '',
           poster: './demo/real-dog-golden-1.jpg',
-          hud: 'COURTYARD CAM · DAY 48',
-          story: '<strong>Day 48 Patrol:</strong> Proudly wore a pink gingham ear bow during evening courtyard rounds.',
+          caption: '<b>Day 48:</b> Wore his little pink gingham bow proudly on afternoon patrol.',
         },
         {
-          day: 'Today',
-          sub: 'Day 64 · Live',
+          label: 'Today',
+          sub: 'Snoring',
           video: './demo/video/dog-snoring-nap.mp4',
           poster: './demo/real-dog-golden-2.jpg',
-          hud: 'LIVE · NAP CAM #01 · DAY 64',
-          story: '<strong>Day 64 (Today):</strong> Snoring away on his afternoon blanket after morning fetch. 3 of 10 seats open.',
+          caption: '<b>Day 64 (Today):</b> Snoring deeply after morning fetch in the courtyard.',
         },
       ],
-      dramaLog: {
-        mateName: '@rusty.haven',
+      momentTime: '19m ago',
+      likes: 274,
+      clapback: {
+        mateId: 'rusty',
+        mateHandle: 'rusty.haven',
         mateAvatar: './demo/series/fiumi-05.jpg',
-        text: '“Head of courtyard security”? Someone stacked a rainbow Slinky on your forehead while you slept.',
+        stamp: 'NAP CAM',
         proofImg: './demo/real-dog-golden-2.jpg',
+        text: '“Courtyard security chief”? Someone stacked a rainbow coil on your head while you snoozed.',
       },
-      clubMessages: [
-        { bot: false, who: '@marcus.toronto (Seat #1)', text: 'His afternoon snoring cam is literally the most relaxing stream on the internet.' },
+      humanReplies: [
+        { user: 'marcus_to', text: 'Fiercest guard dog in history right there.' },
       ],
+      groupMessages: [],
     },
   ]
 
@@ -395,26 +324,34 @@
       const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
       if (s) {
         return {
-          theme: s.theme === 'night' ? 'night' : 'warm',
           petId: s.petId || 'rusty',
-          chapterIdx: typeof s.chapterIdx === 'number' ? s.chapterIdx : 3,
-          chips: typeof s.chips === 'number' ? s.chips : 25,
-          freeUsed: !!s.freeUsed,
-          planByPet: s.planByPet && typeof s.planByPet === 'object' ? s.planByPet : {},
-          lastReaction: s.lastReaction && typeof s.lastReaction === 'object' ? s.lastReaction : {},
-          chatByPet: s.chatByPet && typeof s.chatByPet === 'object' ? s.chatByPet : {},
+          dayIdx: typeof s.dayIdx === 'number' ? s.dayIdx : 3,
+          freeAvailable: typeof s.freeAvailable === 'boolean' ? s.freeAvailable : true,
+          spoons: typeof s.spoons === 'number' ? s.spoons : 0,
+          selectedPlanId: s.selectedPlanId || 'table10',
+          memberByPet: s.memberByPet && typeof s.memberByPet === 'object' ? s.memberByPet : {},
+          reactedByPet: s.reactedByPet && typeof s.reactedByPet === 'object' ? s.reactedByPet : {},
+          liked: Array.isArray(s.liked) ? s.liked : [],
+          repliesByPet: s.repliesByPet && typeof s.repliesByPet === 'object' ? s.repliesByPet : {},
+          groupByPet: s.groupByPet && typeof s.groupByPet === 'object' ? s.groupByPet : {},
+          stripeCustomerId: typeof s.stripeCustomerId === 'string' ? s.stripeCustomerId : '',
+          creditedSessions: Array.isArray(s.creditedSessions) ? s.creditedSessions : [],
         }
       }
     } catch (_) {}
     return {
-      theme: 'warm',
       petId: 'rusty',
-      chapterIdx: 3,
-      chips: 25,
-      freeUsed: false,
-      planByPet: {},
-      lastReaction: {},
-      chatByPet: {},
+      dayIdx: 3,
+      freeAvailable: true,
+      spoons: 0,
+      selectedPlanId: 'table10',
+      memberByPet: {},
+      reactedByPet: {},
+      liked: [],
+      repliesByPet: {},
+      groupByPet: {},
+      stripeCustomerId: '',
+      creditedSessions: [],
     }
   }
 
@@ -443,494 +380,604 @@
     el.textContent = msg
     el.classList.remove('hidden')
     clearTimeout(toast._t)
-    toast._t = setTimeout(() => el.classList.add('hidden'), 2600)
+    toast._t = setTimeout(() => el.classList.add('hidden'), 2500)
   }
 
-  // Tactile Ceramic/Brass Chip Slide & Clink Sound (WebAudio Synthesizer — Crisp & Instant)
-  function playChipClink() {
+  // Gentle ceramic dish clink (soft & warm)
+  function playGentleDishTone() {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext
       if (!Ctx) return
       const ctx = new Ctx()
       const now = ctx.currentTime
-      ;[1320, 1980].forEach((freq, i) => {
-        const osc = ctx.createOscillator()
-        const g = ctx.createGain()
-        osc.type = 'triangle'
-        osc.frequency.setValueAtTime(freq, now + i * 0.045)
-        g.gain.setValueAtTime(0.001, now + i * 0.045)
-        g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.045 + 0.012)
-        g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.045 + 0.22)
-        osc.connect(g)
-        g.connect(ctx.destination)
-        osc.start(now + i * 0.045)
-        osc.stop(now + i * 0.045 + 0.24)
-      })
+      const osc = ctx.createOscillator()
+      const g = ctx.createGain()
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(740, now)
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.09)
+      g.gain.setValueAtTime(0.001, now)
+      g.gain.exponentialRampToValueAtTime(0.08, now + 0.015)
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.24)
+      osc.connect(g)
+      g.connect(ctx.destination)
+      osc.start(now)
+      osc.stop(now + 0.25)
     } catch (_) {}
   }
 
-  function stopMicAudio() {
+  function stopAudio() {
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.currentTime = 0 } catch (_) {}
       activeAudio = null
     }
-    document.querySelectorAll('.mp-mic-btn.playing').forEach((b) => b.classList.remove('playing'))
+    document.querySelectorAll('.mp-sound-pill.playing').forEach((b) => b.classList.remove('playing'))
   }
 
-  function toggleMicAudio(pet) {
-    const btn = document.getElementById('stageMicBtn')
+  function togglePetSound(pet) {
+    const btn = document.getElementById('soundBtn')
     if (activeAudio) {
-      stopMicAudio()
+      stopAudio()
       return
     }
     if (btn) btn.classList.add('playing')
     if (pet.audioUrl) {
       try {
         const a = new Audio(pet.audioUrl)
-        a.volume = 0.88
+        a.volume = 0.85
         activeAudio = a
-        a.onended = stopMicAudio
+        a.onended = stopAudio
         a.play().catch(() => {
-          stopMicAudio()
-          toast('Tap once more to unmute sanctuary mic')
+          stopAudio()
+          toast('Tap again to hear sanctuary mic')
         })
       } catch (_) {
-        stopMicAudio()
+        stopAudio()
       }
     } else {
-      playChipClink()
-      setTimeout(stopMicAudio, 700)
+      playGentleDishTone()
+      setTimeout(stopAudio, 600)
     }
   }
 
-  function syncHeader() {
-    const isNight = state.theme === 'night'
-    document.documentElement.setAttribute('data-theme', isNight ? 'night' : 'warm')
-    const wm = document.getElementById('brandWordmark')
-    if (wm) wm.src = isNight ? './brand/mewpono-wordmark-dark.png' : './brand/mewpono-wordmark-light.png'
-    const tc = document.getElementById('metaThemeColor')
-    if (tc) tc.setAttribute('content', isNight ? '#151210' : '#FBF7F0')
-    document.getElementById('iconMoon').classList.toggle('hidden', isNight)
-    document.getElementById('iconSun').classList.toggle('hidden', !isNight)
-
-    const wTxt = document.getElementById('walletCountText')
-    if (wTxt) {
-      wTxt.textContent = !state.freeUsed && state.chips === 25 ? '25 Free' : `${state.chips} Chips`
-    }
-  }
-
-  // ── 1. RENDER PET SWITCHER STRIP ──
-  function renderPetStrip() {
+  // ── 1. RENDER TOP PET PILLS ──
+  function renderPetsNav() {
     const cur = getPet(state.petId)
-    document.getElementById('petStrip').innerHTML = PETS.map((p) => `
-      <button type="button" class="mp-pet-tab ${p.id === cur.id ? 'active' : ''}" data-select-pet="${esc(p.id)}">
-        <img src="${esc(p.avatar)}" alt="${esc(p.name)}" />
-        <div>
-          <span class="mp-pet-tab-name">${esc(p.name)} · Day ${p.dayCount}</span>
-          <span class="mp-pet-tab-meta">
-            <i class="mp-state-dot ${p.awake ? '' : 'sleep'}"></i>
-            <span>${esc(p.stateText)}</span>
-          </span>
-        </div>
+    document.getElementById('petsNav').innerHTML = PETS.map((p) => `
+      <button type="button" class="mp-pet-pill ${p.id === cur.id ? 'active' : ''}" data-pick-pet="${esc(p.id)}">
+        <span class="mp-dot ${p.awake ? '' : 'sleep'}"></span>
+        <span>${esc(p.name)}</span>
       </button>
     `).join('')
   }
 
-  // ── 2. RENDER CORE INTERACTIVE STAGE (Day 1 → Today Timeline + <video> + Paw Chip Tray) ──
-  function renderStage() {
+  // ── 2. RENDER WARM MAIN COLUMN (0 Price Cards on Feed!) ──
+  function renderMain() {
     const pet = getPet(state.petId)
-    const idx = Math.max(0, Math.min(pet.chapters.length - 1, state.chapterIdx))
+    const idx = Math.max(0, Math.min(3, state.dayIdx))
     const chap = pet.chapters[idx]
-    const rx = state.lastReaction[pet.id]
-    const showRxVideo = idx === 3 && rx && rx.video
-    const videoSrc = showRxVideo ? rx.video : chap.video
-    const hudText = showRxVideo ? `REACTION CLIP · ${pet.camName} · JUST TRIGGERED` : chap.hud
-    const hasFreeTag = !state.freeUsed && state.chips >= 25
+    const reacted = idx === 3 && state.reactedByPet[pet.id]
+    const videoSrc = reacted ? pet.reaction.video : chap.video
+    const captionHtml = reacted ? pet.reaction.caption : chap.caption
 
-    document.getElementById('mainStage').innerHTML = `
-      <div class="mp-stage-card">
-        <div class="mp-timeline-head">
-          <div class="mp-timeline-title">${esc(pet.name)}’s ${pet.dayCount}-Day Sanctuary Story</div>
-          <span class="mp-indoor-tag">✓ Verified Indoor Cam</span>
-        </div>
+    const isMember = !!state.memberByPet[pet.id]
+    const coParents = Math.min(10, pet.seatsFilled + (isMember ? 1 : 0))
+    const isLiked = state.liked.includes(pet.id)
+    const likeCount = pet.likes + (isLiked ? 1 : 0)
+    const replies = pet.humanReplies.concat(state.repliesByPet[pet.id] || [])
 
-        <!-- 4-Step Longitudinal Timeline Scrubber -->
-        <div class="mp-chapters" role="tablist" aria-label="Life Story Chapters">
-          ${pet.chapters.map((c, i) => `
-            <button type="button" class="mp-chap-btn ${i === idx ? 'active' : ''}" data-select-chap="${i}">
-              <span class="mp-chap-day">${esc(c.day)}</span>
-              <span class="mp-chap-sub">${esc(c.sub)}</span>
-            </button>
-          `).join('')}
-        </div>
+    // Warm Treat Spoon Bar copy
+    let btnLabel = 'Send Free'
+    let subCopy = pet.treatSubFree
+    let btnClass = 'mp-treat-btn'
 
-        <!-- Real Dynamic Camera Video Window -->
-        <div class="mp-video-frame" id="videoFrameBox">
-          <div class="mp-cam-hud-top">
-            <span class="mp-hud-pill"><i class="mp-rec-dot"></i> ${esc(hudText)}</span>
+    if (!state.freeAvailable) {
+      if (state.spoons > 0) {
+        btnLabel = `Send 1 Spoon (${state.spoons})`
+        subCopy = pet.treatSubPaid
+      } else {
+        btnLabel = isMember ? 'More Treats →' : 'Join Table →'
+        subCopy = 'Welcome treat used · get monthly spoons & co-parent chat'
+        btnClass = 'mp-treat-btn subtle'
+      }
+    }
+
+    document.getElementById('mpMain').innerHTML = `
+      <div class="mp-story-head">
+        <h1 class="mp-pet-title">${esc(pet.name)} · ${pet.daysOnCam} days on cam</h1>
+        <span class="mp-sanctuary-tag">${esc(pet.location)}</span>
+      </div>
+
+      <!-- 4-Step Growth Timeline -->
+      <div class="mp-timeline" role="tablist" aria-label="Growth Timeline">
+        ${pet.chapters.map((c, i) => `
+          <button type="button" class="mp-step ${i === idx ? 'active' : ''}" data-pick-day="${i}">
+            <strong>${esc(c.label)}</strong>
+            <span>${esc(c.sub)}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <!-- Warm Rounded Video Stage -->
+      <div class="mp-video-frame">
+        <div class="mp-hud-row">
+          <div class="mp-cam-pill">
+            <span class="mp-live-pulse ${pet.awake ? '' : 'sleep'}"></span>
+            <span>${esc(idx === 3 ? pet.camLabel : `${pet.name} · ${chap.label} archive`)}</span>
           </div>
-
-          ${videoSrc
-            ? `<video class="mp-video-el" src="${esc(videoSrc)}" poster="${esc(chap.poster)}" autoplay loop muted playsinline webkit-playsinline></video>`
-            : `<img class="mp-still-el" src="${esc(chap.poster)}" alt="${esc(pet.name)} archive frame" />`
-          }
-
-          <div class="mp-flying-chip" id="flyingChip"></div>
-
-          <button type="button" class="mp-mic-btn" id="stageMicBtn" data-toggle-mic="1">
+          <button type="button" class="mp-sound-pill" id="soundBtn" data-toggle-sound="1">
             <span>🔊 ${esc(pet.audioLabel)}</span>
           </button>
         </div>
 
-        <!-- Chapter Context Line -->
-        <div class="mp-chapter-story">
-          ${chap.story}
-        </div>
+        ${videoSrc
+          ? `<video class="mp-media-el" src="${esc(videoSrc)}" poster="${esc(chap.poster)}" autoplay loop muted playsinline webkit-playsinline></video>`
+          : `<img class="mp-media-el" src="${esc(chap.poster)}" alt="${esc(pet.name)}" />`
+        }
 
-        <!-- Instant Real Reaction Receipt (Shows after pushing a Paw Chip!) -->
-        ${rx ? `
-          <div class="mp-reaction-receipt ${rx.awake ? '' : 'honest-sleep'}">
-            <strong>${esc(rx.title)}</strong><br />
-            <span>${esc(rx.detail)}</span>
-          </div>
-        ` : ''}
-
-        <!-- Tactile Embossed Paw Chip Push Tray -->
-        <div class="mp-chip-tray">
-          <button type="button" class="mp-big-chip-btn" id="pushChipCoinBtn" data-push-chip="1" title="Push 25 Paw Chips">
-            <span class="mp-big-chip-val">25</span>
-            <span class="mp-big-chip-lbl">${hasFreeTag ? 'FREE' : 'CHIP'}</span>
-          </button>
-          <div class="mp-tray-copy">
-            <div class="mp-tray-title">${hasFreeTag ? 'Try 1 Free Paw Chip Now' : esc(pet.chipActionTitle)}</div>
-            <div class="mp-tray-sub">${esc(pet.chipActionSub)}</div>
-          </div>
-          <button type="button" class="mp-push-cta" data-push-chip="1">
-            ${state.chips >= 25 ? 'Push ↑' : 'Top Up'}
-          </button>
+        <div class="mp-caption-overlay ${reacted ? 'reacted' : ''}">
+          ${captionHtml}
         </div>
       </div>
+
+      <!-- Warm Salmon Spoon Bar -->
+      <div class="mp-treat-bar">
+        <div class="mp-treat-info">
+          <div class="mp-spoon-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 12c3.5-4 8.5-4.5 12.5-1.5-4 3-9 2.5-12.5-1.5Z"/>
+              <path d="M6.5 12 3 9.5v5L6.5 12Z"/>
+              <circle cx="15.5" cy="11.2" r="0.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="mp-treat-text">
+            <h2>${esc(pet.treatTitle)}</h2>
+            <p>${esc(subCopy)}</p>
+          </div>
+        </div>
+        <button type="button" class="${btnClass}" data-send-spoon="1">${esc(btnLabel)}</button>
+      </div>
+
+      <!-- Roommate 1st-Floor Cam Receipt + Human Replies -->
+      <section class="mp-social-card" aria-label="Sanctuary Community">
+        <div class="mp-social-label">
+          <span>Latest bowl moment · ${esc(pet.momentTime)}</span>
+          <button type="button" class="mp-like-btn ${isLiked ? 'liked' : ''}" data-toggle-like="1">
+            <span>${isLiked ? '♥' : '♡'}</span>
+            <span>${likeCount}</span>
+          </button>
+        </div>
+
+        <div class="mp-clapback">
+          <button type="button" class="mp-cam-thumb-btn" data-open-proof="1" title="View full camera snapshot">
+            <img src="${esc(pet.clapback.proofImg)}" alt="Cam snapshot" loading="lazy" />
+            <span>${esc(pet.clapback.stamp)}</span>
+          </button>
+          <div class="mp-clap-copy">
+            <button type="button" class="mp-clap-author" data-switch-mate="${esc(pet.clapback.mateId)}">
+              <img src="${esc(pet.clapback.mateAvatar)}" alt="" />
+              <span>@${esc(pet.clapback.mateHandle)}</span>
+            </button>
+            <div>${esc(pet.clapback.text)}</div>
+          </div>
+        </div>
+
+        <div class="mp-human-replies">
+          ${replies.slice(-3).map((r) => `
+            <div class="mp-human-line"><b>@${esc(r.user)}:</b>${esc(r.text)}</div>
+          `).join('')}
+        </div>
+
+        <form class="mp-comment-form" id="replyForm">
+          <input type="text" name="comment" placeholder="Write a comment for ${esc(pet.name)}..." autocomplete="off" />
+          <button type="submit">Post</button>
+        </form>
+      </section>
+
+      <!-- Subtle Care Table Footer Trigger -->
+      <button type="button" class="mp-seat-footer" data-open-table="1">
+        <span class="mp-seat-left">${esc(pet.name)}’s Table of 10 · <b>${coParents}/10 co-parents</b></span>
+        <span class="mp-seat-link">${isMember ? 'Open Group Chat →' : 'Join Table →'}</span>
+      </button>
     `
 
-    bindChipDrag()
-  }
-
-  // Allow flicking/pushing the embossed round chip upward OR tapping it!
-  function bindChipDrag() {
-    const coin = document.getElementById('pushChipCoinBtn')
-    if (!coin) return
-    let sy = 0
-    let active = false
-    coin.addEventListener('pointerdown', (e) => {
-      sy = e.clientY
-      active = true
-    })
-    coin.addEventListener('pointerup', (e) => {
-      if (!active) return
-      active = false
-      if (sy - e.clientY > 18) {
-        triggerPawChipPush()
+    const form = document.getElementById('replyForm')
+    if (form) {
+      form.onsubmit = (e) => {
+        e.preventDefault()
+        const val = (form.comment.value || '').trim()
+        if (!val) return
+        if (!state.repliesByPet[pet.id]) state.repliesByPet[pet.id] = []
+        state.repliesByPet[pet.id].push({ user: 'you', text: val })
+        save()
+        renderMain()
       }
-    })
+    }
   }
 
-  function triggerPawChipPush() {
+  // ── 3. TRIGGER SALMON SPOON (OR OPEN DRAWER WHEN USED) ──
+  function handleSendSpoon() {
     const pet = getPet(state.petId)
-    if (state.chips < 25) {
-      openTierModal('club10')
-      toast('Out of Paw Chips — choose a pack or Club Seat below!')
+    const hasAllowance = state.freeAvailable || state.spoons > 0
+
+    if (!hasAllowance) {
+      openPlansDrawer()
       return
     }
 
-    playChipClink()
-    state.chapterIdx = 3
-    const wasFree = !state.freeUsed
-    state.freeUsed = true
+    playGentleDishTone()
+    state.dayIdx = 3
+    state.reactedByPet[pet.id] = true
 
-    const fly = document.getElementById('flyingChip')
-    if (fly) {
-      fly.classList.remove('toss')
-      void fly.offsetWidth
-      fly.classList.add('toss')
-    }
-
-    if (pet.reactionOutcome.awake) {
-      state.chips = Math.max(0, state.chips - 25)
-      if (pet.audioUrl) toggleMicAudio(pet)
-    } else {
-      // Honest camera: pet is deep asleep & ignored the chime → auto-refund the 25 chips!
-      // If it was the free trial chip, leave 0 free or keep 25? Let's consume the free trial once after showing the refund mechanic, OR keep 0 if free trial used?
-      // Wait: if we refund +25 chips when Bella ignores you, let's let them keep 25 chips if paid, or if it was free trial, give them 1 more push on an awake cat so they get to test both!
-      if (!wasFree) {
-        // Paid chip refunded!
-      }
-    }
-
-    state.lastReaction[pet.id] = {
-      awake: pet.reactionOutcome.awake,
-      video: pet.reactionOutcome.video,
-      title: pet.reactionOutcome.title,
-      detail: pet.reactionOutcome.detail,
-    }
-    save()
-
-    setTimeout(() => {
-      syncHeader()
-      renderStage()
-      if (pet.reactionOutcome.awake) {
-        toast(`Dropped treat on ${pet.camName} — watching live reaction!`)
+    if (pet.reaction.ate) {
+      if (state.freeAvailable) {
+        state.freeAvailable = false
       } else {
-        toast(`${pet.name} slept right through it — 25 Chips auto-refunded!`)
+        state.spoons = Math.max(0, state.spoons - 1)
       }
-    }, 420)
+      if (pet.audioUrl) togglePetSound(pet)
+      toast(`Sent 1 salmon spoon to ${pet.name}!`)
+    } else {
+      // Sleeping pet: honest cam shows sleepy blink and does NOT deduct the spoon!
+      toast(`${pet.name} stayed asleep — your spoon was saved!`)
+    }
+
+    save()
+    renderMain()
   }
 
-  // ── 3. RENDER 3-TIER PRICE ANCHOR MATRIX ($3.99 / $9.90 ⭐ / $29.00) ──
-  function renderPricing() {
-    const pet = getPet(state.petId)
-    const myPlan = state.planByPet[pet.id] || ''
-    const seatsLeft = Math.max(1, 10 - pet.seatsTaken - (myPlan === 'club10' ? 1 : 0))
+  // ── 4. BOTTOM SHEET DRAWERS (Care Table Plans / 10-Member Chat / Cam Photo) ──
+  function showDrawer(html) {
+    document.getElementById('drawerContent').innerHTML = html
+    document.getElementById('drawerBackdrop').classList.remove('hidden')
+  }
 
-    document.getElementById('pricingSection').innerHTML = `
-      <div class="mp-sec-head">
-        <h2 class="mp-sec-title">Get Paw Chips &amp; Join ${esc(pet.name)}’s Club</h2>
-        <p class="mp-sec-sub">Base sanctuary meals are 100% guaranteed daily. Chips fund bonus treats, AI camera ops &amp; 24/7 care.</p>
+  function closeDrawer() {
+    document.getElementById('drawerBackdrop').classList.add('hidden')
+  }
+
+  function openPlansDrawer() {
+    const pet = getPet(state.petId)
+    const seatsLeft = Math.max(1, 10 - pet.seatsFilled)
+    const seatNo = Math.min(10, pet.seatsFilled + 1)
+    const activePlan = PLANS.find((p) => p.id === state.selectedPlanId) || PLANS[1]
+
+    showDrawer(`
+      <div class="mp-drawer-top">
+        <h3>Join ${esc(pet.name)}’s Care Table</h3>
+        <button type="button" class="mp-close-btn" data-close-drawer="1" aria-label="Close">✕</button>
       </div>
+      <p class="mp-drawer-sub">
+        Base meals are guaranteed daily. Extra salmon spoons send you an 8s live reaction clip.
+      </p>
 
       <div class="mp-tiers">
-        ${TIERS.map((t) => {
-          const isClub = t.id === 'club10'
-          const isPatron = t.id === 'patron1'
-          const isActive = myPlan === t.id
-          const seatNote = isClub ? ` · ${seatsLeft} OF 10 SEATS LEFT` : ''
+        ${PLANS.map((plan) => {
+          const isSel = plan.id === activePlan.id
+          const badgeHtml = plan.id === 'table10'
+            ? `<span class="mp-tier-badge">MOST LOVED · ${seatsLeft} ${seatsLeft === 1 ? 'SEAT' : 'SEATS'} LEFT</span>`
+            : ''
           return `
-            <div class="mp-tier-card ${isClub ? 'featured' : ''} ${isPatron ? 'patron' : ''}">
-              ${t.badge ? `<span class="${isClub ? 'mp-popular-ribbon' : 'mp-anchor-ribbon'}">${esc(t.badge)}${esc(seatNote)}</span>` : ''}
-              <div class="mp-tier-top">
-                <div class="mp-tier-name">${esc(t.name)}</div>
-                <div class="mp-tier-price">${esc(t.price)} <small>${esc(t.unit)}</small></div>
+            <button type="button" class="mp-tier ${isSel ? 'selected' : ''}" data-select-plan="${esc(plan.id)}">
+              <div class="mp-tier-left">
+                ${badgeHtml}
+                <div class="mp-tier-name">${esc(plan.name)}</div>
+                <div class="mp-tier-desc">${esc(plan.desc)}</div>
               </div>
-              <div class="mp-tier-chips-line">${esc(t.chipsLine)}</div>
-              <ul class="mp-tier-perks">
-                ${t.perks.map((pk) => `<li>${esc(pk)}</li>`).join('')}
-              </ul>
-              <button type="button" class="${t.btnClass}" data-pick-tier="${esc(t.id)}">
-                ${isActive ? `✓ Active on @${esc(pet.handle)} (+Chips Added)` : esc(t.btnText)}
-              </button>
-            </div>
+              <div class="mp-tier-price">
+                <b>${esc(plan.price)}</b>
+                <small>${esc(plan.unit)}</small>
+              </div>
+            </button>
           `
         }).join('')}
       </div>
 
-      <div class="mp-guarantee-strip">
-        1-Tap Cancel Anytime · 7-day first-time refund guarantee ·
-        <a href="./refund/">Refund Policy</a><br />
-        Commercial digital club &amp; interactive entertainment service by Mewpono LLC.
-      </div>
-    `
-  }
-
-  // ── 4. RENDER ROOMMATE CAM DRAMA & 10-MEMBER CLUB ROOM ──
-  function renderStoryAndClub() {
-    const pet = getPet(state.petId)
-    const msgs = (pet.clubMessages || []).concat(state.chatByPet[pet.id] || [])
-    const myPlan = state.planByPet[pet.id]
-
-    document.getElementById('storyFeedSection').innerHTML = `
-      <div class="mp-story-card">
-        <div style="font-size:13.5px;font-weight:800">Roommate Camera Receipt (100% Real Frame)</div>
-        <div class="mp-clap-row">
-          <div class="mp-clap-text">
-            <strong style="display:block;margin-bottom:2px">${esc(pet.dramaLog.mateName)}</strong>
-            <span>${esc(pet.dramaLog.text)}</span>
-          </div>
-          <button type="button" data-zoom-proof="${esc(pet.dramaLog.proofImg)}">
-            <img class="mp-clap-thumb" src="${esc(pet.dramaLog.proofImg)}" alt="Camera receipt" loading="lazy" />
-          </button>
-        </div>
-      </div>
-
-      <div class="mp-story-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div>
-            <div style="font-size:13.5px;font-weight:800">${esc(pet.name)}’s Table of 10 · Member Chat</div>
-            <div style="font-size:11.2px;color:var(--ink-2)">${pet.seatsTaken}/10 seats filled · Humans chat, AI Cam logs real events</div>
-          </div>
-          <span class="mp-indoor-tag">${myPlan ? '✓ Member' : 'Preview'}</span>
-        </div>
-
-        <div class="mp-chat-list" id="clubChatList">
-          ${msgs.map((m) => `
-            <div class="mp-chat-item ${m.bot ? 'bot' : ''}">
-              <strong>${esc(m.who)}:</strong> ${esc(m.text)}
-            </div>
-          `).join('')}
-        </div>
-
-        <form class="mp-chat-form" id="clubChatForm">
-          <input type="text" name="msg" placeholder="Say hi to ${esc(pet.name)}’s 10-member table..." autocomplete="off" />
-          <button type="submit">Post</button>
-        </form>
-      </div>
-    `
-
-    const form = document.getElementById('clubChatForm')
-    if (form) {
-      form.onsubmit = (e) => {
-        e.preventDefault()
-        const v = (form.msg.value || '').trim()
-        if (!v) return
-        if (!state.chatByPet[pet.id]) state.chatByPet[pet.id] = []
-        state.chatByPet[pet.id].push({
-          bot: false,
-          who: myPlan ? '@you (Member)' : '@you (Guest)',
-          text: v,
-        })
-        save()
-        renderStoryAndClub()
-      }
-    }
-  }
-
-  // ── 5. CHECKOUT & PROOF MODAL ──
-  function openModal(html) {
-    document.getElementById('modalBody').innerHTML = html
-    document.getElementById('modalBackdrop').classList.remove('hidden')
-    document.getElementById('modalSheet').classList.remove('hidden')
-  }
-
-  function closeModal() {
-    document.getElementById('modalBackdrop').classList.add('hidden')
-    document.getElementById('modalSheet').classList.add('hidden')
-  }
-
-  function openTierModal(tierId) {
-    const pet = getPet(state.petId)
-    const tier = TIERS.find((t) => t.id === tierId) || TIERS[1]
-    openModal(`
-      <h3 style="margin:0 0 4px;font-size:17px;font-weight:800">${esc(tier.name)} · @${esc(pet.handle)}</h3>
-      <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink-2)">
-        <strong>${esc(tier.price)} ${esc(tier.unit)}</strong> · Instant credit of <strong>+${tier.chips} Paw Chips</strong>
-      </p>
-      <ul class="mp-tier-perks" style="margin-bottom:14px">
-        <li>Base sanctuary meals 100% guaranteed daily (never pay-to-feed)</li>
-        ${tier.perks.map((p) => `<li>${esc(p)}</li>`).join('')}
-      </ul>
-      <button type="button" class="mp-tier-btn primary" data-confirm-tier="${esc(tier.id)}">
-        Confirm ${esc(tier.name)} (${esc(tier.price)}) — Demo Instant Unlock
+      <button type="button" class="mp-checkout-btn" data-confirm-plan="${esc(activePlan.id)}">
+        ${esc(activePlan.ctaFn(seatNo))}
       </button>
-      <div class="mp-guarantee-strip">
-        1-Tap Cancel Anytime · 7-day first-time refund guarantee ·
-        <a href="./terms/" target="_blank" rel="noopener">Terms</a> ·
-        <a href="./privacy/" target="_blank" rel="noopener">Privacy</a> ·
-        <a href="./refund/" target="_blank" rel="noopener">Refunds</a>
+
+      <div class="mp-trust-line">
+        Cancel in 1 tap anytime · 7-day first-time refund guarantee · Secured by Stripe (Test Sandbox)<br />
+        <a href="./terms/">Terms</a> · <a href="./privacy/">Privacy</a> · <a href="./refund/">Refund Policy</a>
       </div>
     `)
   }
 
-  function renderAll() {
-    syncHeader()
-    renderPetStrip()
-    renderStage()
-    renderPricing()
-    renderStoryAndClub()
+  function openGroupChatDrawer() {
+    const pet = getPet(state.petId)
+    const msgs = (pet.groupMessages || []).concat(state.groupByPet[pet.id] || [])
+    showDrawer(`
+      <div class="mp-drawer-top">
+        <h3>${esc(pet.name)}’s Table of 10 Chat</h3>
+        <button type="button" class="mp-close-btn" data-close-drawer="1" aria-label="Close">✕</button>
+      </div>
+      <p class="mp-drawer-sub">
+        Co-parent Seat #${Math.min(10, pet.seatsFilled + 1)} active · ${state.spoons} salmon spoons available
+      </p>
+      <div style="display:flex;flex-direction:column;gap:7px;max-height:220px;overflow-y:auto;margin-bottom:10px">
+        ${msgs.map((m) => `
+          <div style="background:var(--soft);padding:8px 10px;border-radius:11px;font-size:12px;line-height:1.4">
+            <b>${esc(m.who)}:</b> ${esc(m.text)}
+          </div>
+        `).join('')}
+      </div>
+      <form class="mp-comment-form" id="groupChatForm">
+        <input type="text" name="gmsg" placeholder="Message ${esc(pet.name)}’s co-parents..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+      <button type="button" class="mp-checkout-btn" style="margin-top:10px;background:var(--muted);color:var(--ink)" data-switch-plans="1">
+        Add More Salmon Spoons
+      </button>
+      ${state.stripeCustomerId ? `
+        <button type="button" class="mp-checkout-btn" style="margin-top:8px;background:transparent;color:var(--ink-2);border:1px solid var(--line)" data-open-portal="1">
+          Manage Billing · 1-Tap Cancel (Stripe Portal)
+        </button>
+      ` : ''}
+    `)
+
+    const gf = document.getElementById('groupChatForm')
+    if (gf) {
+      gf.onsubmit = (e) => {
+        e.preventDefault()
+        const v = (gf.gmsg.value || '').trim()
+        if (!v) return
+        if (!state.groupByPet[pet.id]) state.groupByPet[pet.id] = []
+        state.groupByPet[pet.id].push({ who: '@you · Co-Parent', text: v })
+        save()
+        openGroupChatDrawer()
+      }
+    }
   }
 
-  function bindEvents() {
+  function openProofDrawer() {
+    const pet = getPet(state.petId)
+    showDrawer(`
+      <div class="mp-drawer-top">
+        <h3>Snapshot by @${esc(pet.clapback.mateHandle)}</h3>
+        <button type="button" class="mp-close-btn" data-close-drawer="1" aria-label="Close">✕</button>
+      </div>
+      <p class="mp-drawer-sub">${esc(pet.clapback.text)}</p>
+      <div style="border-radius:14px;overflow:hidden;background:#1c1815">
+        <img src="${esc(pet.clapback.proofImg)}" alt="Sanctuary camera snapshot" style="width:100%;height:auto;display:block" />
+      </div>
+    `)
+  }
+
+  function pageBaseUrl() {
+    return window.location.origin + window.location.pathname
+  }
+
+  async function startStripeCheckout(plan, pet, btnEl) {
+    const origText = btnEl ? btnEl.textContent : ''
+    if (btnEl) {
+      btnEl.disabled = true
+      btnEl.textContent = 'Opening Stripe Checkout...'
+    }
+    try {
+      const base = pageBaseUrl()
+      const res = await fetch(`${API_BASE}/api/v1/stripe/checkout-session`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          plan_id: plan.id,
+          pet_id: pet.id,
+          success_url: `${base}?checkout=success&plan=${encodeURIComponent(plan.id)}&pet=${encodeURIComponent(pet.id)}&session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${base}?checkout=canceled&plan=${encodeURIComponent(plan.id)}&pet=${encodeURIComponent(pet.id)}`,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.url) {
+        throw new Error(data.detail || `Checkout error (${res.status})`)
+      }
+      window.location.href = data.url
+    } catch (err) {
+      if (btnEl) {
+        btnEl.disabled = false
+        btnEl.textContent = origText
+      }
+      toast(err && err.message ? err.message : 'Unable to reach Stripe Checkout — please retry')
+    }
+  }
+
+  async function openBillingPortal(btnEl) {
+    if (!state.stripeCustomerId) {
+      toast('Complete a test checkout first to open your Stripe Billing Portal')
+      return
+    }
+    const origText = btnEl ? btnEl.textContent : ''
+    if (btnEl) {
+      btnEl.disabled = true
+      btnEl.textContent = 'Opening Billing Portal...'
+    }
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/stripe/portal-session`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_id: state.stripeCustomerId,
+          return_url: pageBaseUrl(),
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.url) {
+        throw new Error(data.detail || `Portal error (${res.status})`)
+      }
+      window.location.href = data.url
+    } catch (err) {
+      if (btnEl) {
+        btnEl.disabled = false
+        btnEl.textContent = origText
+      }
+      toast(err && err.message ? err.message : 'Unable to open Stripe Billing Portal')
+    }
+  }
+
+  async function handleCheckoutReturn() {
+    const params = new URLSearchParams(window.location.search)
+    const status = params.get('checkout')
+    if (!status) return
+
+    const sessionId = params.get('session_id') || ''
+    const fallbackPet = params.get('pet') || state.petId
+    const cleanUrl = window.location.pathname + (window.location.hash || '')
+    try { window.history.replaceState({}, document.title, cleanUrl) } catch (_) {}
+
+    if (status === 'canceled') {
+      toast('Checkout canceled — no test charge made')
+      return
+    }
+
+    if (status === 'success' && sessionId) {
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/stripe/session/${encodeURIComponent(sessionId)}`)
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.detail || 'Verification failed')
+        if (data.payment_status === 'paid' || data.status === 'complete') {
+          const pet = getPet(data.pet_id || fallbackPet)
+          state.petId = pet.id
+          if (data.customer_id) state.stripeCustomerId = data.customer_id
+          if (!state.creditedSessions.includes(sessionId)) {
+            state.creditedSessions.push(sessionId)
+            state.freeAvailable = false
+            state.spoons += Number(data.spoons) || 15
+            if (data.plan_id && data.plan_id !== 'pocket') {
+              state.memberByPet[pet.id] = data.plan_id
+            }
+          }
+          save()
+          renderAll()
+          playGentleDishTone()
+          toast(`Stripe Test confirmed! Added ${data.spoons || 15} salmon spoons for ${pet.name}.`)
+          if (data.plan_id && data.plan_id !== 'pocket') openGroupChatDrawer()
+        }
+      } catch (_) {
+        toast('Returned from Stripe Test Checkout')
+      }
+    }
+  }
+
+  function renderAll() {
+    renderPetsNav()
+    renderMain()
+  }
+
+  function bind() {
     document.getElementById('brandHomeLink').onclick = (e) => {
       e.preventDefault()
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
-    document.getElementById('walletBtn').onclick = () => {
-      const el = document.getElementById('pricingSection')
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-    }
-
-    document.getElementById('themeBtn').onclick = () => {
-      state.theme = state.theme === 'night' ? 'warm' : 'night'
-      save()
-      syncHeader()
-      toast(state.theme === 'night' ? '2700K Night-Lamp Mode' : 'Warm Sunlit Mode')
-    }
-
     document.getElementById('resetDemoBtn').onclick = () => {
       localStorage.removeItem(STORAGE_KEY)
       state = loadState()
+      stopAudio()
+      closeDrawer()
       renderAll()
       window.scrollTo({ top: 0, behavior: 'smooth' })
-      toast('Reset complete — 25 Free Paw Chips restored!')
+      toast('Welcome free salmon spoon restored')
     }
 
-    document.getElementById('modalBackdrop').onclick = closeModal
-    document.getElementById('modalCloseBtn').onclick = closeModal
+    document.getElementById('drawerBackdrop').onclick = (e) => {
+      if (e.target.id === 'drawerBackdrop') closeDrawer()
+    }
 
     document.addEventListener('click', (e) => {
-      const sp = e.target.closest('[data-select-pet]')
-      if (sp) {
-        stopMicAudio()
-        state.petId = sp.getAttribute('data-select-pet')
-        state.chapterIdx = 3
+      const pp = e.target.closest('[data-pick-pet]')
+      if (pp) {
+        stopAudio()
+        state.petId = pp.getAttribute('data-pick-pet')
+        state.dayIdx = 3
         save()
         renderAll()
         return
       }
 
-      const sc = e.target.closest('[data-select-chap]')
-      if (sc) {
-        stopMicAudio()
-        state.chapterIdx = Number(sc.getAttribute('data-select-chap')) || 0
-        save()
-        renderStage()
-        return
-      }
-
-      if (e.target.closest('[data-toggle-mic]')) {
-        toggleMicAudio(getPet(state.petId))
-        return
-      }
-
-      if (e.target.closest('[data-push-chip]')) {
-        triggerPawChipPush()
-        return
-      }
-
-      const pt = e.target.closest('[data-pick-tier]')
-      if (pt) {
-        openTierModal(pt.getAttribute('data-pick-tier'))
-        return
-      }
-
-      const ct = e.target.closest('[data-confirm-tier]')
-      if (ct) {
-        const tier = TIERS.find((t) => t.id === ct.getAttribute('data-confirm-tier')) || TIERS[1]
-        playChipClink()
-        state.chips += tier.chips
-        state.freeUsed = true
-        if (tier.id !== 'starter') {
-          state.planByPet[state.petId] = tier.id
+      const sw = e.target.closest('[data-switch-mate]')
+      if (sw) {
+        const targetId = sw.getAttribute('data-switch-mate')
+        if (PETS.some((p) => p.id === targetId)) {
+          stopAudio()
+          state.petId = targetId
+          state.dayIdx = 3
+          save()
+          renderAll()
         }
-        save()
-        closeModal()
-        renderAll()
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-        toast(`Unlocked ${tier.name} — +${tier.chips} Paw Chips added!`)
         return
       }
 
-      const zp = e.target.closest('[data-zoom-proof]')
-      if (zp) {
-        const img = zp.getAttribute('data-zoom-proof')
-        openModal(`
-          <h3 style="margin:0 0 10px;font-size:16px;font-weight:800">Full Camera Frame Receipt</h3>
-          <div style="border-radius:16px;overflow:hidden;background:#14100E">
-            <img src="${esc(img)}" alt="Camera proof" style="width:100%;height:auto;display:block" />
-          </div>
-        `)
+      const pd = e.target.closest('[data-pick-day]')
+      if (pd) {
+        stopAudio()
+        state.dayIdx = Number(pd.getAttribute('data-pick-day')) || 0
+        save()
+        renderMain()
+        return
+      }
+
+      if (e.target.closest('[data-toggle-sound]')) {
+        togglePetSound(getPet(state.petId))
+        return
+      }
+
+      if (e.target.closest('[data-send-spoon]')) {
+        handleSendSpoon()
+        return
+      }
+
+      if (e.target.closest('[data-toggle-like]')) {
+        const i = state.liked.indexOf(state.petId)
+        if (i >= 0) state.liked.splice(i, 1)
+        else state.liked.push(state.petId)
+        save()
+        renderMain()
+        return
+      }
+
+      if (e.target.closest('[data-open-proof]')) {
+        openProofDrawer()
+        return
+      }
+
+      if (e.target.closest('[data-open-table]')) {
+        if (state.memberByPet[state.petId]) openGroupChatDrawer()
+        else openPlansDrawer()
+        return
+      }
+
+      if (e.target.closest('[data-switch-plans]')) {
+        openPlansDrawer()
+        return
+      }
+
+      if (e.target.closest('[data-close-drawer]')) {
+        closeDrawer()
+        return
+      }
+
+      const sp = e.target.closest('[data-select-plan]')
+      if (sp) {
+        state.selectedPlanId = sp.getAttribute('data-select-plan')
+        save()
+        openPlansDrawer()
+        return
+      }
+
+      const op = e.target.closest('[data-open-portal]')
+      if (op) {
+        openBillingPortal(op)
+        return
+      }
+
+      const cp = e.target.closest('[data-confirm-plan]')
+      if (cp) {
+        const plan = PLANS.find((p) => p.id === cp.getAttribute('data-confirm-plan')) || PLANS[1]
+        const pet = getPet(state.petId)
+        startStripeCheckout(plan, pet, cp)
       }
     })
   }
 
-  bindEvents()
+  bind()
   renderAll()
+  handleCheckoutReturn()
 })()

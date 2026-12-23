@@ -4,98 +4,63 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <title>Mewpono — Where AI Works for Pets.</title>
-  <meta name="theme-color" content="#FBF7F0" id="metaThemeColor" />
-  <meta name="description" content="Follow real sanctuary pets from Day 1 on 24/7 AI cameras. Push a Paw Chip to trigger real freeze-dried treats and watch live video reactions." />
-  <meta property="og:title" content="Mewpono — Real Pets. Live AI Cameras. Real Reactions." />
-  <meta property="og:description" content="Scrub 60+ days of real rescue pet growth, push a free Paw Chip, and watch genuine live camera reactions." />
+  <meta name="theme-color" content="#FBF8F3" id="metaThemeColor" />
+  <meta name="description" content="Follow real sanctuary cats and dogs from Day 1 on 24/7 indoor cameras. Drop a welcome salmon spoon and join a Table of 10." />
+  <meta property="og:title" content="Mewpono — Where AI Works for Pets." />
+  <meta property="og:description" content="Real sanctuary pets filmed from Day 1. Send a free welcome salmon spoon and watch their live 8s camera reaction." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./brand/mewpono-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./plaza.css?v=40" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./plaza.css?v=41" />
 </head>
 <body>
-  <div class="mp-page" id="mpPage">
-    <!-- Clean Sticky Header: Brand Left + Live Paw Chip Wallet Right -->
+  <div class="mp-shell" id="mpShell">
+    <!-- Clean Boutique Top Bar: Brand Left + Pet Switcher Pills Right (Zero Coin Counter!) -->
     <header class="mp-topbar">
       <div class="mp-topbar-inner">
-        <div class="mp-brand-left">
-          <a href="#top" class="mp-brand-link" id="brandHomeLink" aria-label="Mewpono Home">
-            <img id="brandWordmark" src="./brand/mewpono-wordmark-light.png" alt="Mewpono" />
-          </a>
-          <span class="mp-demo-badge">DEMO</span>
-        </div>
+        <a href="#top" class="mp-brand" id="brandHomeLink" aria-label="Mewpono Home">
+          <img id="brandWordmark" src="./brand/mewpono-wordmark-light.png" alt="Mewpono" />
+          <span class="mp-demo-tag">DEMO</span>
+        </a>
 
-        <div class="mp-top-right">
-          <button type="button" class="mp-wallet-pill" id="walletBtn" title="Your Paw Chips balance">
-            <span class="mp-chip-coin" aria-hidden="true"><i></i></span>
-            <span id="walletCountText">25 Free</span>
-            <span class="mp-wallet-plus">+</span>
-          </button>
-          <button type="button" class="mp-theme-btn" id="themeBtn" aria-label="Switch warm day or 2700K night lamp">
-            <svg id="iconMoon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </button>
-        </div>
+        <nav class="mp-pets-nav" id="petsNav" aria-label="Sanctuary Pets"></nav>
       </div>
     </header>
 
-    <!-- Single Clear Centered Column (Zero Floating Bottom Bar Occlusion, Zero Overflow) -->
-    <main class="mp-container">
-      <!-- 3-Second Plain-English Value Proposition -->
-      <section class="mp-intro" aria-label="How Mewpono Works">
-        <h1 class="mp-intro-title">Real sanctuary pets on 24/7 AI cameras.</h1>
-        <p class="mp-intro-sub">Follow each pet’s real growth from Day 1 — and push a <strong>Paw Chip</strong> to drop a treat &amp; watch their live reaction.</p>
-      </section>
+    <!-- Single Warm Centered Column (Zero Price Table Clutter on Homepage!) -->
+    <main class="mp-main" id="mpMain"></main>
 
-      <!-- Pet Switcher Strip (Clear Plain Words: Day Count & Live Wake/Sleep State) -->
-      <nav class="mp-pet-strip" id="petStrip" aria-label="Choose a Sanctuary Pet"></nav>
+    <!-- Quiet Legal & Support Footer -->
+    <footer class="mp-footer" aria-label="Legal and Support">
+      <nav class="mp-footer-links" aria-label="Legal Documents">
+        <a href="./terms/">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="./privacy/">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="./refund/">Refunds</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:support@mewpono.com">support@mewpono.com</a>
+      </nav>
+      <div class="mp-footer-sub">
+        <span>© 2027 Mewpono LLC</span>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="mp-reset-btn" id="resetDemoBtn">Reset free spoon</button>
+      </div>
+    </footer>
 
-      <!-- Core Interactive Stage: Day 1 → Today Story Scrubber + Real <video> + Tactile Paw Chip Tray -->
-      <section id="mainStage"></section>
-
-      <!-- 3-Tier Price Anchor Matrix ($3.99 Starter / $9.90 Most Popular Table of 10 / $29.00 Chair #1 Anchor) -->
-      <section id="pricingSection" class="mp-section"></section>
-
-      <!-- Longitudinal Story Feed & 10-Member Club Room (Roommate Cam Receipts + Real Humans) -->
-      <section id="storyFeedSection" class="mp-section"></section>
-
-      <!-- Global Commercial & Legal Compliance Footer -->
-      <footer class="mp-footer" aria-label="Legal and Support">
-        <div class="mp-footer-title">
-          <strong>Mewpono</strong> · Digital Pet Club Membership &amp; Interactive Paw Chips
-        </div>
-        <nav class="mp-footer-links" aria-label="Legal Links">
-          <a href="./terms/">Terms of Service</a>
-          <span aria-hidden="true">·</span>
-          <a href="./privacy/">Privacy Policy</a>
-          <span aria-hidden="true">·</span>
-          <a href="./refund/">Refund &amp; Cancellation Policy</a>
-        </nav>
-        <div class="mp-footer-meta">
-          <a href="mailto:support@mewpono.com">support@mewpono.com</a>
-          <span aria-hidden="true">·</span>
-          <span>© 2027 Mewpono LLC</span>
-          <span aria-hidden="true">·</span>
-          <button type="button" class="mp-reset-link" id="resetDemoBtn">Reset Free Chip Demo</button>
-        </div>
-      </footer>
-    </main>
-
-    <!-- Clean Modal Sheet for Checkout Confirmation & Full Photo/Video Proof -->
-    <div class="mp-backdrop hidden" id="modalBackdrop"></div>
-    <div class="mp-modal hidden" id="modalSheet" role="dialog" aria-modal="true">
-      <div class="mp-modal-handle"></div>
-      <button type="button" class="mp-modal-close" id="modalCloseBtn" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div id="modalBody"></div>
+    <!-- Bottom Sheet Drawer: Care Table Plans / Full Cam Receipt / 10-Member Chat -->
+    <div class="mp-drawer-backdrop hidden" id="drawerBackdrop">
+      <div class="mp-drawer" id="drawerSheet" role="dialog" aria-modal="true">
+        <div class="mp-handle"></div>
+        <div id="drawerContent"></div>
+      </div>
     </div>
 
     <div class="mp-toast hidden" id="mpToast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="./plaza.js?v=40"></script>
+  <script src="./plaza.js?v=42"></script>
 </body>
 </html>

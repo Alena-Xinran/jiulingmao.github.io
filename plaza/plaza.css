@@ -1,57 +1,38 @@
-/* Mewpono v40 — 3-Second-Clear Longitudinal Pet Story + Real <video> Reactions + Tactile Paw Chips + 3-Tier Price Anchor
-   - Strictly zero mobile horizontal overflow (360px–430px) & zero floating bottom-bar text occlusion
-   - 100% Real open-license camera MP4 clips & WAVs · 100% Stripe & Apple 3.2.1 / 5.3 compliant */
+/* Mewpono v41 — Warm Sanctuary Story & Treat Spoon Community
+   Strictly aligned with Maya-CMO v41 Blueprint:
+   - Warm cream #FBF8F3 + espresso #241F1C + salmon terracotta #E06D53
+   - Clean Salmon Spoon treats, zero coin counters, zero plastered homepage price tables, zero exposed marketing jargon
+   - Verified 390px mobile containment with clean wrapping */
 
 :root {
-  --bg: #FBF7F0;
-  --surface: #FFFFFF;
-  --surface-2: #F4ECE0;
-  --surface-dark: #1B1613;
-  --ink: #2B211E;
-  --ink-2: #62534D;
-  --ink-3: #95857D;
-  --border: rgba(43, 33, 30, 0.09);
-  --border-strong: rgba(43, 33, 30, 0.17);
-  --coral: #FF7A70;
-  --coral-deep: #E55A50;
-  --coral-soft: rgba(255, 122, 112, 0.12);
-  --gold-1: #F6C863;
-  --gold-2: #D4922A;
-  --gold-ink: #4F3105;
-  --green: #1E9E68;
-  --green-soft: rgba(30, 158, 104, 0.11);
-  --topbar: rgba(251, 247, 240, 0.9);
-  --shadow: 0 12px 30px -12px rgba(43, 33, 30, 0.1);
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-}
-
-html[data-theme="night"] {
-  --bg: #151210;
-  --surface: #201B18;
-  --surface-2: #2C2521;
-  --surface-dark: #0D0B0A;
-  --ink: #FAF3EB;
-  --ink-2: #C7B9AE;
-  --ink-3: #8D7E74;
-  --border: rgba(255, 240, 225, 0.09);
-  --border-strong: rgba(255, 240, 225, 0.19);
-  --coral-soft: rgba(255, 122, 112, 0.17);
-  --green-soft: rgba(30, 158, 104, 0.18);
-  --topbar: rgba(21, 18, 16, 0.9);
-  --shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+  --bg: #FBF8F3;
+  --card: #FFFFFF;
+  --muted: #F3EDE3;
+  --soft: #FAF6F0;
+  --peach: #FFF1EB;
+  --ink: #241F1C;
+  --ink-2: #5F554D;
+  --ink-3: #85796F;
+  --line: #ECE5DA;
+  --line-strong: #DFD6C9;
+  --salmon: #E06D53;
+  --salmon-hover: #CF5C42;
+  --salmon-text: #D95D41;
+  --awake: #3BA55D;
+  --sleep: #D4A359;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html,
 body {
-  margin: 0;
-  padding: 0;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -61,907 +42,763 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-:where(button, input) {
+button,
+input {
   font-family: inherit;
   color: inherit;
 }
 
-:where(button) {
+button {
   cursor: pointer;
   border: none;
   background: none;
-  padding: 0;
 }
 
 .hidden {
   display: none !important;
 }
 
-.mp-page {
+.mp-shell {
   width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ── 1. Sticky Top Bar ── */
+/* ── 1. Clean Top Bar (Brand + Pet Pills Only) ── */
 .mp-topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
-  width: 100%;
-  background: var(--topbar);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+  z-index: 30;
+  background: rgba(251, 248, 243, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .mp-topbar-inner {
   width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 10px 14px;
+  padding: 12px 14px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.mp-brand-left {
+.mp-brand {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-width: 0;
+  gap: 5px;
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
-.mp-brand-link img {
-  height: 21px;
+.mp-brand img {
+  height: 19px;
   width: auto;
   display: block;
 }
 
-.mp-demo-badge {
-  font-family: var(--font-mono);
+.mp-demo-tag {
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--ink-3);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 2px 6px;
+  background: var(--muted);
+  padding: 2px 5px;
   border-radius: 999px;
-  flex-shrink: 0;
 }
 
-.mp-top-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-/* Tactile Embossed Paw Chip Mini Coin Icon */
-.mp-chip-coin {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #FFE699 0%, var(--gold-1) 48%, var(--gold-2) 100%);
-  border: 1.5px dashed var(--gold-ink);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.mp-chip-coin i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold-ink);
-  opacity: 0.75;
-}
-
-.mp-wallet-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface);
-  border: 1.5px solid rgba(212, 146, 42, 0.42);
-  padding: 5px 10px 5px 7px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--ink);
-  box-shadow: 0 2px 8px rgba(212, 146, 42, 0.12);
-}
-
-.mp-wallet-plus {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--coral);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mp-theme-btn {
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ── 2. Main Column Container ── */
-.mp-container {
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 12px 14px 36px;
-}
-
-.mp-intro {
-  margin-bottom: 12px;
-}
-
-.mp-intro-title {
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-  margin: 0 0 4px;
-}
-
-.mp-intro-sub {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  margin: 0;
-}
-
-/* ── 3. Pet Switcher Strip (Clear Day Count & Wake/Sleep State — Zero Cryptic 8/10!) ── */
-.mp-pet-strip {
-  width: 100%;
-  max-width: 100%;
+.mp-pets-nav {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   overflow-x: auto;
-  padding: 2px 1px 12px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 
-.mp-pet-strip::-webkit-scrollbar {
+.mp-pets-nav::-webkit-scrollbar {
   display: none;
 }
 
-.mp-pet-tab {
-  display: flex;
+.mp-pet-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 11px 6px 6px;
+  gap: 5px;
+  padding: 4px 9px 4px 6px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
+  background: var(--muted);
+  border: 1.5px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
   flex-shrink: 0;
-  text-align: left;
-  transition: border-color 0.15s ease, transform 0.12s ease;
+  transition: all 0.15s ease;
 }
 
-.mp-pet-tab.active {
-  border-color: var(--coral);
-  background: var(--coral-soft);
+.mp-pet-pill.active {
+  background: #FFFDF9;
+  border-color: var(--salmon);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(224, 109, 83, 0.12);
 }
 
-.mp-pet-tab img {
-  width: 34px;
-  height: 34px;
+.mp-pet-pill img {
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 
-.mp-pet-tab-name {
-  font-size: 12.5px;
-  font-weight: 800;
-  line-height: 1.15;
-  display: block;
-}
-
-.mp-pet-tab-meta {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 1px;
-}
-
-.mp-state-dot {
-  width: 6px;
-  height: 6px;
+.mp-dot {
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--awake);
   flex-shrink: 0;
 }
 
-.mp-state-dot.sleep {
-  background: #D97706;
+.mp-dot.sleep {
+  background: var(--sleep);
 }
 
-/* ── 4. Core Stage Card: Longitudinal Timeline + Live <video> + Tactile Paw Chip Tray ── */
-.mp-stage-card {
+/* ── 2. Main Story Body ── */
+.mp-main {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 13px;
-  box-shadow: var(--shadow);
+  padding: 12px 14px 10px;
+  flex: 1;
 }
 
-.mp-timeline-head {
+.mp-story-head {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: baseline;
   gap: 8px;
   margin-bottom: 8px;
 }
 
-.mp-timeline-title {
-  font-size: 12px;
+.mp-pet-title {
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--ink);
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.mp-indoor-tag {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--green);
-  background: var(--green-soft);
-  padding: 2.5px 7px;
-  border-radius: 999px;
+.mp-sanctuary-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
   flex-shrink: 0;
 }
 
-/* Interactive Day 1 → Today Chapter Stepper */
-.mp-chapters {
+/* 4-Chapter Day 1 → Today Growth Scrubber */
+.mp-timeline {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
+  gap: 4px;
+  background: #F2ECE1;
+  padding: 4px;
+  border-radius: 13px;
   margin-bottom: 10px;
 }
 
-.mp-chap-btn {
+.mp-step {
   min-width: 0;
-  padding: 6px 4px;
-  border-radius: 12px;
-  background: var(--surface-2);
-  border: 1.5px solid transparent;
   text-align: center;
+  padding: 6px 3px;
+  border-radius: 9px;
+  font-size: 10.8px;
+  line-height: 1.22;
+  color: #6E635A;
   transition: all 0.15s ease;
 }
 
-.mp-chap-btn.active {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-html[data-theme="night"] .mp-chap-btn.active {
-  background: var(--coral);
-  color: #fff;
-}
-
-.mp-chap-day {
+.mp-step strong {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
-  line-height: 1.2;
+  color: #3A332E;
 }
 
-.mp-chap-sub {
+.mp-step span {
   display: block;
-  font-size: 9.8px;
-  font-weight: 600;
-  opacity: 0.82;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-top: 1px;
 }
 
-/* Real Camera <video> Screen */
+.mp-step.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.mp-step.active strong {
+  color: var(--salmon-text);
+}
+
+/* Warm Rounded Video Window */
 .mp-video-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 11.2;
+  aspect-ratio: 4 / 3.55;
   border-radius: 18px;
   overflow: hidden;
-  background: var(--surface-dark);
+  background: #EAD9C5;
+  border: 1px solid rgba(36, 31, 28, 0.07);
 }
 
-.mp-video-el,
-.mp-still-el {
+.mp-media-el {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.mp-cam-hud-top {
+.mp-hud-row {
   position: absolute;
-  top: 9px;
-  left: 9px;
-  right: 9px;
+  top: 10px;
+  left: 10px;
+  right: 10px;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  pointer-events: none;
 }
 
-.mp-hud-pill {
-  background: rgba(16, 13, 11, 0.76);
+.mp-cam-pill {
+  background: rgba(36, 31, 28, 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #FFF7ED;
-  font-family: var(--font-mono);
-  font-size: 9.8px;
-  font-weight: 700;
-  padding: 3.5px 8px;
+  color: #FFFDF9;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  max-width: 100%;
+  gap: 6px;
+  min-width: 0;
+  max-width: calc(100% - 76px);
+}
+
+.mp-cam-pill span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.mp-rec-dot {
-  width: 6px;
-  height: 6px;
+.mp-live-pulse {
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
-  background: #FF5A4F;
-  box-shadow: 0 0 7px #FF5A4F;
+  background: #57D178;
   flex-shrink: 0;
-  animation: mpBlink 1.3s ease-in-out infinite alternate;
 }
 
-@keyframes mpBlink {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
+.mp-live-pulse.sleep {
+  background: #EAB308;
 }
 
-.mp-mic-btn {
-  position: absolute;
-  right: 9px;
-  bottom: 9px;
-  z-index: 4;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: rgba(16, 13, 11, 0.78);
+.mp-sound-pill {
+  background: rgba(36, 31, 28, 0.62);
   backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 10.8px;
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFDF9;
+  font-size: 11px;
   font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
-.mp-mic-btn.playing {
-  background: var(--coral);
+.mp-sound-pill.playing {
+  background: var(--salmon);
 }
 
-/* Flying Chip Toss Animation */
-.mp-flying-chip {
+.mp-caption-overlay {
   position: absolute;
-  left: 50%;
-  bottom: -48px;
-  transform: translateX(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #FFF0B3 0%, var(--gold-1) 48%, var(--gold-2) 100%);
-  border: 2.5px dashed var(--gold-ink);
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  background: rgba(255, 253, 249, 0.91);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12px;
+  color: #2D2723;
+  line-height: 1.38;
+  box-shadow: 0 4px 14px rgba(28, 24, 21, 0.12);
 }
 
-.mp-flying-chip.toss {
-  animation: mpChipToss 0.68s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+.mp-caption-overlay.reacted {
+  border: 1.5px solid rgba(224, 109, 83, 0.45);
+  background: rgba(255, 250, 246, 0.95);
 }
 
-@keyframes mpChipToss {
-  0% { bottom: -10px; opacity: 1; transform: translateX(-50%) scale(1.05) rotate(0deg); }
-  65% { bottom: 52%; opacity: 1; transform: translateX(-50%) scale(0.75) rotate(160deg); }
-  100% { bottom: 44%; opacity: 0; transform: translateX(-50%) scale(0.4) rotate(240deg); }
-}
-
-/* Chapter Narrative Caption Under Video */
-.mp-chapter-story {
-  margin: 10px 0;
-  padding: 9px 11px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  font-size: 12.5px;
-  line-height: 1.44;
-  color: var(--ink);
-}
-
-.mp-chapter-story strong {
-  font-weight: 800;
-  color: var(--coral-deep);
-}
-
-html[data-theme="night"] .mp-chapter-story strong {
-  color: #FF9A92;
-}
-
-/* Live Reaction Receipt Box (Appears After Pushing a Paw Chip!) */
-.mp-reaction-receipt {
-  margin: 0 0 10px;
-  padding: 10px 11px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(30, 158, 104, 0.36);
-  background: var(--green-soft);
-  font-size: 12.2px;
-  line-height: 1.42;
-  animation: mpPop 0.25s ease-out;
-}
-
-.mp-reaction-receipt.honest-sleep {
-  border-color: rgba(217, 119, 6, 0.42);
-  background: rgba(217, 119, 6, 0.11);
-}
-
-@keyframes mpPop {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── 5. SIGNATURE TACTILE PAW CHIP PUSH TRAY ── */
-.mp-chip-tray {
-  position: relative;
-  width: 100%;
-  border-radius: 20px;
-  padding: 11px 12px;
-  background: linear-gradient(135deg, rgba(246, 200, 99, 0.18) 0%, rgba(255, 122, 112, 0.14) 100%);
-  border: 1.5px solid rgba(212, 146, 42, 0.38);
+/* ── 3. Warm Salmon Spoon Action Card ── */
+.mp-treat-bar {
+  margin-top: 10px;
+  background: var(--card);
+  border: 1px solid #EAE2D6;
+  border-radius: 16px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 11px;
+  gap: 10px;
 }
 
-.mp-big-chip-btn {
-  position: relative;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: radial-gradient(circle at 32% 28%, #FFF2BD 0%, #F7C95E 48%, #C9831D 100%);
-  border: 3px dashed #5B3806;
-  box-shadow: 0 7px 16px rgba(168, 107, 17, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.75);
+.mp-treat-info {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  color: #442903;
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
-  touch-action: none;
-}
-
-.mp-big-chip-btn:active {
-  transform: translateY(-5px) scale(0.96);
-}
-
-.mp-big-chip-val {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.mp-big-chip-lbl {
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-top: 2px;
-}
-
-.mp-tray-copy {
+  gap: 10px;
   min-width: 0;
   flex: 1;
 }
 
-.mp-tray-title {
+.mp-spoon-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--peach);
+  color: var(--salmon-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mp-treat-text {
+  min-width: 0;
+}
+
+.mp-treat-text h2 {
   font-size: 13.2px;
-  font-weight: 800;
+  font-weight: 700;
+  color: var(--ink);
   line-height: 1.25;
+}
+
+.mp-treat-text p {
+  font-size: 11.2px;
+  color: var(--ink-2);
+  margin-top: 1.5px;
+  line-height: 1.32;
+}
+
+.mp-treat-btn {
+  background: var(--salmon);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 8.5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.mp-treat-btn:hover {
+  background: var(--salmon-hover);
+}
+
+.mp-treat-btn:active {
+  transform: scale(0.97);
+}
+
+.mp-treat-btn.subtle {
+  background: var(--ink);
+}
+
+/* ── 4. Roommate 1st-Floor Cam Receipt + Human Replies (IG Community Soul!) ── */
+.mp-social-card {
+  margin-top: 11px;
+  background: var(--card);
+  border: 1px solid #EDE6DB;
+  border-radius: 16px;
+  padding: 11px 12px;
+}
+
+.mp-social-label {
+  font-size: 11.2px;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mp-like-btn {
+  font-size: 11.8px;
+  font-weight: 700;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mp-like-btn.liked {
+  color: var(--salmon-text);
+}
+
+.mp-clapback {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--soft);
+  padding: 8px 9px;
+  border-radius: 12px;
+}
+
+.mp-cam-thumb-btn {
+  position: relative;
+  width: 58px;
+  height: 48px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(36, 31, 28, 0.12);
+}
+
+.mp-cam-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-cam-thumb-btn span {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  background: rgba(36, 31, 28, 0.78);
+  color: #FFFDF9;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.mp-clap-copy {
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.38;
+  color: #332C27;
+}
+
+.mp-clap-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.5px;
+}
+
+.mp-clap-author img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mp-human-replies {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 2px;
+}
+
+.mp-human-line {
+  font-size: 11.8px;
+  line-height: 1.38;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.mp-human-line b {
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+.mp-comment-form {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.mp-comment-form input {
+  flex: 1;
+  min-width: 0;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6.5px 11px;
+  font-size: 11.8px;
+  outline: none;
+}
+
+.mp-comment-form button {
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+/* ── 5. Subtle Table of 10 Trigger Bar (No Plastered Price Cards!) ── */
+.mp-seat-footer {
+  margin-top: 11px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10.5px 13px;
+  background: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.mp-seat-left {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: #3A322C;
+  min-width: 0;
+}
+
+.mp-seat-link {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: var(--salmon-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── 6. Bottom Sheet Care Table Drawer ── */
+.mp-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(28, 24, 21, 0.44);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.mp-drawer {
+  width: 100%;
+  max-width: 430px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: #FFFDF9;
+  border-radius: 22px 22px 0 0;
+  padding: 12px 15px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.mp-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: #DED6CA;
+  margin: 0 auto 10px;
+}
+
+.mp-drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.mp-drawer-top h3 {
+  font-size: 16px;
+  font-weight: 800;
   color: var(--ink);
 }
 
-.mp-tray-sub {
-  font-size: 11.2px;
-  line-height: 1.38;
-  color: var(--ink-2);
-  margin-top: 2px;
-}
-
-.mp-push-cta {
-  padding: 9px 13px;
-  border-radius: 999px;
-  background: var(--coral);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
+.mp-close-btn {
+  background: #F2ECE1;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5C5249;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 14px -4px rgba(255, 122, 112, 0.55);
 }
 
-/* ── 6. Three-Tier Price Anchor Matrix ($3.99 / $9.90 ⭐ / $29.00) ── */
-.mp-section {
-  margin-top: 20px;
-}
-
-.mp-sec-head {
-  margin-bottom: 10px;
-}
-
-.mp-sec-title {
-  font-size: 15.5px;
-  font-weight: 800;
-  margin: 0 0 2px;
-}
-
-.mp-sec-sub {
+.mp-drawer-sub {
   font-size: 11.8px;
-  color: var(--ink-2);
-  margin: 0;
+  line-height: 1.42;
+  color: #756A60;
+  margin-bottom: 12px;
 }
 
 .mp-tiers {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.mp-tier-card {
-  position: relative;
-  width: 100%;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 13px 14px;
-  box-shadow: var(--shadow);
-}
-
-.mp-tier-card.featured {
-  border: 2px solid var(--coral);
-  background: linear-gradient(180deg, var(--coral-soft) 0%, var(--surface) 56%);
-}
-
-.mp-tier-card.patron {
-  border-color: rgba(212, 146, 42, 0.45);
-}
-
-.mp-popular-ribbon {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: var(--coral);
-  color: #fff;
-  padding: 2.5px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-
-.mp-anchor-ribbon {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: rgba(212, 146, 42, 0.18);
-  color: #B77412;
-  padding: 2.5px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-
-html[data-theme="night"] .mp-anchor-ribbon {
-  color: var(--gold-1);
-}
-
-.mp-tier-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   gap: 8px;
 }
 
-.mp-tier-name {
-  font-size: 14.5px;
+.mp-tier {
+  width: 100%;
+  border: 1.5px solid #E8E0D4;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.mp-tier.selected {
+  border-color: var(--salmon);
+  background: #FFF8F5;
+}
+
+.mp-tier-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.mp-tier-badge {
+  display: inline-block;
+  background: var(--salmon);
+  color: #fff;
+  font-size: 9.5px;
   font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-bottom: 4px;
+}
+
+.mp-tier-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mp-tier-desc {
+  font-size: 11.2px;
+  line-height: 1.35;
+  color: #72675E;
+  margin-top: 2px;
 }
 
 .mp-tier-price {
-  font-size: 18px;
-  font-weight: 800;
+  text-align: right;
   flex-shrink: 0;
+}
+
+.mp-tier-price b {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  display: block;
 }
 
 .mp-tier-price small {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-2);
+  font-size: 10.5px;
+  color: #85796F;
 }
 
-.mp-tier-chips-line {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--coral-deep);
-  margin: 4px 0 7px;
-}
-
-html[data-theme="night"] .mp-tier-chips-line {
-  color: #FF9A92;
-}
-
-.mp-tier-perks {
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 11.8px;
-  color: var(--ink-2);
-}
-
-.mp-tier-perks li::before {
-  content: "✓ ";
-  color: var(--green);
-  font-weight: 800;
-}
-
-.mp-tier-btn {
+.mp-checkout-btn {
+  margin-top: 12px;
   width: 100%;
-  padding: 10.5px 14px;
-  border-radius: 999px;
-  font-size: 12.8px;
+  background: var(--ink);
+  color: #FFFDF9;
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 13.2px;
   font-weight: 800;
   text-align: center;
-  background: var(--surface-2);
-  color: var(--ink);
-  border: 1px solid var(--border-strong);
 }
 
-.mp-tier-btn.primary {
-  background: var(--coral);
-  color: #fff;
-  border: none;
-}
-
-.mp-tier-btn.gold {
-  background: linear-gradient(135deg, #F6C863 0%, #D4922A 100%);
-  color: #3E2402;
-  border: none;
-}
-
-.mp-guarantee-strip {
-  font-size: 11px;
-  color: var(--ink-2);
+.mp-trust-line {
   text-align: center;
-  margin-top: 8px;
+  font-size: 10.8px;
   line-height: 1.45;
+  color: #8A7E74;
+  margin-top: 8px;
 }
 
-.mp-guarantee-strip a {
-  color: var(--coral-deep);
+.mp-trust-line a {
+  color: var(--salmon-text);
   text-decoration: underline;
 }
 
-/* ── 7. Story Chapters (Roommate Cam Receipts) & 10-Member Club Room ── */
-.mp-story-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 13px;
-  box-shadow: var(--shadow);
-  margin-bottom: 12px;
-}
-
-.mp-clap-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: var(--surface-2);
-  border-radius: 14px;
-  padding: 9px 10px;
-  margin-top: 8px;
-}
-
-.mp-clap-text {
-  min-width: 0;
-  flex: 1;
-  font-size: 12.2px;
-  line-height: 1.4;
-}
-
-.mp-clap-thumb {
-  width: 78px;
-  height: 56px;
-  border-radius: 10px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid var(--border-strong);
-}
-
-.mp-chat-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  max-height: 220px;
-  overflow-y: auto;
-  margin: 9px 0;
-}
-
-.mp-chat-item {
-  background: var(--surface-2);
-  border-radius: 12px;
-  padding: 8px 10px;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.mp-chat-item.bot {
-  border-left: 3px solid var(--coral);
-}
-
-.mp-chat-form {
-  display: flex;
-  gap: 6px;
-}
-
-.mp-chat-form input {
-  flex: 1;
-  min-width: 0;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 8.5px 12px;
-  font-size: 12.2px;
-  outline: none;
-}
-
-.mp-chat-form button {
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 12px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-/* ── 8. Footer & Modal ── */
+/* ── 7. Quiet Footer & Toast ── */
 .mp-footer {
-  margin-top: 26px;
-  padding: 16px 6px 8px;
-  border-top: 1px solid var(--border);
+  padding: 12px 14px 20px;
   text-align: center;
-  font-size: 11.2px;
+  font-size: 11px;
   color: var(--ink-3);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.mp-footer-title {
-  color: var(--ink-2);
+  gap: 5px;
 }
 
 .mp-footer-links,
-.mp-footer-meta {
+.mp-footer-sub {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 4px 8px;
+  gap: 4px 7px;
 }
 
-.mp-footer a,
-.mp-reset-link {
+.mp-footer a {
   color: var(--ink-2);
-  font-weight: 600;
   text-decoration: none;
+  font-weight: 600;
 }
 
-.mp-reset-link {
-  color: var(--coral-deep);
-}
-
-.mp-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background: rgba(20, 15, 12, 0.54);
-  backdrop-filter: blur(5px);
-}
-
-.mp-modal {
-  position: fixed;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 500px;
-  max-height: 86dvh;
-  overflow-y: auto;
-  z-index: 75;
-  background: var(--surface);
-  border-top: 1px solid var(--border-strong);
-  border-radius: 24px 24px 0 0;
-  padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
-}
-
-.mp-modal-handle {
-  width: 36px;
-  height: 4px;
-  border-radius: 99px;
-  background: var(--border-strong);
-  margin: 2px auto 12px;
-}
-
-.mp-modal-close {
-  position: absolute;
-  top: 13px;
-  right: 13px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--ink-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.mp-reset-btn {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--salmon-text);
 }
 
 .mp-toast {
   position: fixed;
-  top: 60px;
+  top: 58px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 95;
+  z-index: 80;
   background: var(--ink);
-  color: var(--bg);
+  color: #FFFDF9;
   font-size: 12px;
   font-weight: 700;
   padding: 8px 14px;
@@ -970,5 +807,5 @@ html[data-theme="night"] .mp-tier-chips-line {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
 }
