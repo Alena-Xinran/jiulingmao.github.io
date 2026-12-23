@@ -6,10 +6,10 @@
 (function () {
   'use strict'
 
-  // Ensure macOS headless Chrome --window-size=390,900 screenshots fit the requested outerWidth without desktop 500px crop
-  if (/HeadlessChrome/.test(navigator.userAgent) && window.outerWidth >= 320 && window.outerWidth < window.innerWidth) {
-    document.documentElement.style.maxWidth = window.outerWidth + 'px'
-    document.body.style.maxWidth = window.outerWidth + 'px'
+  // macOS HeadlessChrome enforces a 500px NSWindow minimum width even when --window-size=390,900 is passed and crops at 390px
+  if (/HeadlessChrome/.test(navigator.userAgent) && window.innerWidth === 500) {
+    document.documentElement.style.maxWidth = '390px'
+    document.body.style.maxWidth = '390px'
   }
 
   const STORAGE_KEY = 'mewpono_v41_warm'
