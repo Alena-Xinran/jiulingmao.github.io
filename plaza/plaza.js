@@ -1,7 +1,7 @@
-/* Mewpono v41 — Warm Sanctuary Story & Salmon Spoon Community
-   1. Warm Treat Unit: 1 Salmon Spoon (1 free welcome spoon; plans grant 3 / 15 / 50 spoons)
-   2. Zero Homepage Price Clutter: 3 clean plans live strictly inside the bottom sheet drawer
-   3. Sunlit front-facing real camera videos + roommate 1st-floor cam receipt + real human replies */
+/* Mewpono v43 — Real sanctuary pets, life diary kept by AI, shared by 10 equal co-parents
+   1. Warm Treat Unit: 1 Salmon Spoon (1 free welcome spoon; monthly 15 / quarterly 45)
+   2. Only two plans, both 1-of-10 shared seats (no one can own a pet alone): Monthly $9.90 · Quarterly $27.90 + free desk doll
+   3. Sunlit real camera videos + roommate 1st-floor cam receipt + real human replies */
 
 (function () {
   'use strict'
@@ -12,39 +12,29 @@
     document.body.style.maxWidth = '390px'
   }
 
-  const STORAGE_KEY = 'mewpono_v41_warm'
+  const STORAGE_KEY = 'mewpono_v43_coparent'
   const API_BASE = 'https://api.mewpono.com'
 
+  // Only two plans. Both are 1 of 10 equal shared seats — nobody can own a pet alone.
   const PLANS = [
     {
-      id: 'pocket',
-      badge: '',
-      name: 'Pocket Treat Pack',
-      desc: '3 live salmon drops + 8s reaction clips',
-      price: '$3.99',
-      unit: 'one-time',
-      spoons: 3,
-      ctaFn: () => 'Continue · $3.99 one-time',
-    },
-    {
-      id: 'table10',
-      badge: 'MOST LOVED',
-      name: 'Table of 10 · Co-Parent Seat',
-      desc: '15 live drops/mo + 10-member group chat + full cam',
+      id: 'monthly',
+      name: 'Monthly',
       price: '$9.90',
       unit: '/ month',
       spoons: 15,
-      ctaFn: (seatNo) => `Claim Seat #${seatNo} of 10 · $9.90/mo`,
+      perks: ['1 of 10 co-parent seats', '15 salmon spoons each month', '10-member family chat'],
+      ctaFn: (seatNo, pet) => `Join ${pet.name}’s Table · Seat #${seatNo} · $9.90/mo`,
     },
     {
-      id: 'patron',
-      badge: '',
-      name: 'Sanctuary Patron',
-      desc: '50 live drops/mo across all pets + wooden name tag on cam',
-      price: '$29',
-      unit: '/ month',
-      spoons: 50,
-      ctaFn: () => 'Become Sanctuary Patron · $29/mo',
+      id: 'quarterly',
+      name: 'Quarterly',
+      price: '$27.90',
+      unit: '/ 3 months',
+      spoons: 45,
+      gift: true,
+      perks: ['Everything in Monthly', '45 salmon spoons per quarter', 'Free desk doll of your pet'],
+      ctaFn: (seatNo, pet) => `Join ${pet.name}’s Table + Desk Doll · $27.90`,
     },
   ]
 
@@ -328,7 +318,7 @@
           dayIdx: typeof s.dayIdx === 'number' ? s.dayIdx : 3,
           freeAvailable: typeof s.freeAvailable === 'boolean' ? s.freeAvailable : true,
           spoons: typeof s.spoons === 'number' ? s.spoons : 0,
-          selectedPlanId: s.selectedPlanId || 'table10',
+          selectedPlanId: PLANS.some((p) => p.id === s.selectedPlanId) ? s.selectedPlanId : 'quarterly',
           memberByPet: s.memberByPet && typeof s.memberByPet === 'object' ? s.memberByPet : {},
           reactedByPet: s.reactedByPet && typeof s.reactedByPet === 'object' ? s.reactedByPet : {},
           liked: Array.isArray(s.liked) ? s.liked : [],
@@ -344,7 +334,7 @@
       dayIdx: 3,
       freeAvailable: true,
       spoons: 0,
-      selectedPlanId: 'table10',
+      selectedPlanId: 'quarterly',
       memberByPet: {},
       reactedByPet: {},
       liked: [],
@@ -486,6 +476,7 @@
         <h1 class="mp-pet-title">${esc(pet.name)} · ${pet.daysOnCam} days on cam</h1>
         <span class="mp-sanctuary-tag">${esc(pet.location)}</span>
       </div>
+      <p class="mp-diary-line">Real sanctuary ${pet.id === 'biscuit' ? 'dog' : 'cat'}. AI keeps ${esc(pet.name)}’s diary from the camera, so you never miss a day.</p>
 
       <!-- 4-Step Growth Timeline -->
       <div class="mp-timeline" role="tablist" aria-label="Growth Timeline">
@@ -575,7 +566,10 @@
 
       <!-- Subtle Care Table Footer Trigger -->
       <button type="button" class="mp-seat-footer" data-open-table="1">
-        <span class="mp-seat-left">${esc(pet.name)}’s Table of 10 · <b>${coParents}/10 co-parents</b></span>
+        <span class="mp-seat-left">
+          <span class="mp-seat-dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < coParents ? 'on' : ''}"></i>`).join('')}</span>
+          ${esc(pet.name)}’s Table of 10 · <b>${coParents}/10 co-parents</b>
+        </span>
         <span class="mp-seat-link">${isMember ? 'Open Group Chat →' : 'Join Table →'}</span>
       </button>
     `
@@ -643,42 +637,46 @@
 
     showDrawer(`
       <div class="mp-drawer-top">
-        <h3>Join ${esc(pet.name)}’s Care Table</h3>
+        <h3>Join ${esc(pet.name)}’s Table of 10</h3>
         <button type="button" class="mp-close-btn" data-close-drawer="1" aria-label="Close">✕</button>
       </div>
       <p class="mp-drawer-sub">
-        Base meals are guaranteed daily. Extra salmon spoons send you an 8s live reaction clip.
+        Every pet is shared by 10 equal co-parents — nobody owns a pet alone. ${seatsLeft} ${seatsLeft === 1 ? 'seat' : 'seats'} left for ${esc(pet.name)}.
       </p>
 
-      <div class="mp-tiers">
+      <div class="mp-plan-pair">
         ${PLANS.map((plan) => {
           const isSel = plan.id === activePlan.id
-          const badgeHtml = plan.id === 'table10'
-            ? `<span class="mp-tier-badge">MOST LOVED · ${seatsLeft} ${seatsLeft === 1 ? 'SEAT' : 'SEATS'} LEFT</span>`
-            : ''
           return `
-            <button type="button" class="mp-tier ${isSel ? 'selected' : ''}" data-select-plan="${esc(plan.id)}">
-              <div class="mp-tier-left">
-                ${badgeHtml}
-                <div class="mp-tier-name">${esc(plan.name)}</div>
-                <div class="mp-tier-desc">${esc(plan.desc)}</div>
-              </div>
-              <div class="mp-tier-price">
-                <b>${esc(plan.price)}</b>
-                <small>${esc(plan.unit)}</small>
-              </div>
+            <button type="button" class="mp-plan ${isSel ? 'selected' : ''}" data-select-plan="${esc(plan.id)}">
+              ${plan.gift ? '<span class="mp-plan-flag">+ Desk doll</span>' : ''}
+              <span class="mp-plan-name">${esc(plan.name)}</span>
+              <span class="mp-plan-price"><b>${esc(plan.price)}</b> <small>${esc(plan.unit)}</small></span>
+              <span class="mp-plan-perks">
+                ${plan.perks.map((pk) => `<span>${esc(pk)}</span>`).join('')}
+              </span>
             </button>
           `
         }).join('')}
       </div>
 
+      ${activePlan.gift ? `
+        <div class="mp-doll-card">
+          <img src="${esc(pet.avatar)}" alt="${esc(pet.name)}" />
+          <div>
+            <b>${esc(pet.name)} desk doll · free with Quarterly</b>
+            <span>A small plush of ${esc(pet.name)} with your co-parent seat card. Ships worldwide after Day 7, with tracking.</span>
+          </div>
+        </div>
+      ` : ''}
+
       <button type="button" class="mp-checkout-btn" data-confirm-plan="${esc(activePlan.id)}">
-        ${esc(activePlan.ctaFn(seatNo))}
+        ${esc(activePlan.ctaFn(seatNo, pet))}
       </button>
 
       <div class="mp-trust-line">
-        Cancel in 1 tap anytime · 7-day first-time refund guarantee · Secured by Stripe (Test Sandbox)<br />
-        <a href="./terms/">Terms</a> · <a href="./privacy/">Privacy</a> · <a href="./refund/">Refund Policy</a>
+        Base meals are guaranteed daily · Cancel in 1 tap anytime · 7-day first-time refund<br />
+        <a href="./terms/">Terms</a> · <a href="./privacy/">Privacy</a> · <a href="./refund/">Refund Policy</a> · Stripe test mode
       </div>
     `)
   }
@@ -840,7 +838,7 @@
             state.creditedSessions.push(sessionId)
             state.freeAvailable = false
             state.spoons += Number(data.spoons) || 15
-            if (data.plan_id && data.plan_id !== 'pocket') {
+            if (data.plan_id) {
               state.memberByPet[pet.id] = data.plan_id
             }
           }
@@ -848,7 +846,7 @@
           renderAll()
           playGentleDishTone()
           toast(`Stripe Test confirmed! Added ${data.spoons || 15} salmon spoons for ${pet.name}.`)
-          if (data.plan_id && data.plan_id !== 'pocket') openGroupChatDrawer()
+          if (data.plan_id) openGroupChatDrawer()
         }
       } catch (_) {
         toast('Returned from Stripe Test Checkout')

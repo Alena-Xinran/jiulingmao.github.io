@@ -196,6 +196,152 @@ button {
   flex-shrink: 0;
 }
 
+.mp-diary-line {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-2);
+  margin: -3px 0 9px;
+}
+
+/* Table of 10 seat dots */
+.mp-seat-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.mp-seat-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.mp-seat-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--salmon);
+  background: transparent;
+}
+
+.mp-seat-dots i.on {
+  background: var(--salmon);
+}
+
+/* Monthly vs Quarterly two-card picker */
+.mp-plan-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mp-plan {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 11px 11px;
+  border-radius: 14px;
+  border: 1.5px solid #E8E0D4;
+  background: #FFFFFF;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.mp-plan.selected {
+  border-color: var(--salmon);
+  background: #FFF8F5;
+}
+
+.mp-plan-flag {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  background: var(--salmon);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.mp-plan-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.mp-plan-price b {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mp-plan-price small {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.mp-plan-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.mp-plan-perks span {
+  font-size: 11px;
+  line-height: 1.32;
+  color: #72675E;
+}
+
+.mp-plan-perks span::before {
+  content: "✓ ";
+  color: var(--awake);
+  font-weight: 800;
+}
+
+.mp-doll-card {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: var(--peach);
+  border: 1px solid #F3D9CE;
+}
+
+.mp-doll-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(224, 109, 83, 0.22);
+  flex-shrink: 0;
+}
+
+.mp-doll-card div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-doll-card b {
+  font-size: 12.2px;
+  color: var(--ink);
+}
+
+.mp-doll-card span {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
 /* 4-Chapter Day 1 → Today Growth Scrubber */
 .mp-timeline {
   width: 100%;
