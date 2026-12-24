@@ -33,7 +33,7 @@
       unit: '/ 3 months',
       spoons: 45,
       gift: true,
-      perks: ['Everything in Monthly', '45 salmon spoons per quarter', 'Free desk doll of your pet'],
+      perks: ['Everything in Monthly', '45 salmon spoons per quarter', 'Free desk doll with your first quarter'],
       ctaFn: (seatNo, pet) => `Join ${pet.name}’s Table + Desk Doll · $27.90`,
     },
   ]
@@ -649,7 +649,7 @@
           const isSel = plan.id === activePlan.id
           return `
             <button type="button" class="mp-plan ${isSel ? 'selected' : ''}" data-select-plan="${esc(plan.id)}">
-              ${plan.gift ? '<span class="mp-plan-flag">+ Desk doll</span>' : ''}
+              ${plan.gift ? '<span class="mp-plan-flag">+ Desk doll · 1st quarter</span>' : ''}
               <span class="mp-plan-name">${esc(plan.name)}</span>
               <span class="mp-plan-price"><b>${esc(plan.price)}</b> <small>${esc(plan.unit)}</small></span>
               <span class="mp-plan-perks">
@@ -664,8 +664,8 @@
         <div class="mp-doll-card">
           <img src="${esc(pet.avatar)}" alt="${esc(pet.name)}" />
           <div>
-            <b>${esc(pet.name)} desk doll · free with Quarterly</b>
-            <span>A small plush of ${esc(pet.name)} with your co-parent seat card. Ships worldwide after Day 7, with tracking.</span>
+            <b>${esc(pet.name)} desk doll · free with your first quarter</b>
+            <span>A small plush of ${esc(pet.name)} with your co-parent seat card. Ships worldwide after Day 7, with tracking. One doll per seat; renews at $27.90 every 3 months without a new doll.</span>
           </div>
         </div>
       ` : ''}
